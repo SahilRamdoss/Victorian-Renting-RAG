@@ -42,5 +42,26 @@ services:
         condition: service_healthy
     restart: unless-stopped
 
+  frontend:
+    build: ./frontend
+    command: npm run dev
+    env_file: .env
+    environment:
+      API_URL: http://chatbot:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      chatbot:
+        condition: service_healthy
+    restart: unless-stopped
+
+  adminer:
+    image: adminer
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres_pg:
+        condition: service_healthy
+
 volumes:
   pgdata:

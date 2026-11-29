@@ -60,11 +60,15 @@ def run_ingestion():
     log.info("%d of %d pages need updating", len(to_fetch), len(sitemap))
 
     pages = []
-    for url, lastmod in to_fetch:
+    for i, (url, lastmod) in enumerate(to_fetch, start=1):
         try:
             response = requests.get(url, headers=HEADERS, timeout=30)
             response.raise_for_status()
+            if "Page-Not-Found" in response.url or "Server-Error" in response.url:
+                log.warning("Skipping %s: redirected to an error page", url)
+                continue
             pages.append((url, response.text, lastmod))
+            log.info("Fetched %d/%d: %s", i, len(to_fetch), url)
         except requests.RequestException as e:
             log.warning("Skipping %s: %s", url, e)
         sleep(CRAWL_DELAY)
@@ -77,7 +81,7 @@ if __name__ == "__main__":
     scheduler.add_job(
         run_ingestion,
         CronTrigger(day_of_week="sun", hour=3, minute=0),
-        next_run_time=datetime.now(MELBOURNE),
+        # next_run_time= datetime.now(MELBOURNE),
         max_instances=1,
         coalesce=True,
     )

@@ -5,7 +5,8 @@ import * as React from "react"
 export type ChatMessage = {
   id: string
   role: "user" | "assistant"
-  content: string
+  content: string,
+  sources: Array<string>
 }
 
 export function useChat() {
@@ -17,7 +18,7 @@ export function useChat() {
     setError(null)
     setMessages((prev) => [
       ...prev,
-      { id: crypto.randomUUID(), role: "user", content: text },
+      { id: crypto.randomUUID(), role: "user", content: text, sources: [] },
     ])
     setIsLoading(true)
 
@@ -29,10 +30,10 @@ export function useChat() {
       })
       if (!res.ok) throw new Error(`Request failed (${res.status})`)
 
-      const data: { answer: string } = await res.json()
+      const data: { response: string, sources: Array<string> } = await res.json()
       setMessages((prev) => [
         ...prev,
-        { id: crypto.randomUUID(), role: "assistant", content: data.answer },
+        { id: crypto.randomUUID(), role: "assistant", content: data.response, sources: data.sources },
       ])
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong")

@@ -1,13 +1,12 @@
-FROM node:22
+FROM node:22-slim
 
-WORKDIR /frontend
+WORKDIR /app
 
-COPY root/package.json root/package-lock.json ./root
-
-WORKDIR /frontend/root
-
-RUN ["npm", "ci"]
+COPY root/package.json root/package-lock.json ./
+RUN npm ci
 
 COPY root/ .
+RUN npm run build
 
-CMD ["npm", "run", "dev"]
+EXPOSE 3000
+CMD ["npm", "run", "start"]

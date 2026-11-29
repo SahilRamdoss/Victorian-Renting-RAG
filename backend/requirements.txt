@@ -8,3 +8,4 @@ langchain_openai
 langchain_text_splitters
 langchain_classic
 apscheduler>=3.10,<4
+bs4

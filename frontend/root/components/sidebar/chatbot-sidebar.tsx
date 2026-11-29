@@ -51,7 +51,7 @@ export function AppSidebar({ chatbotName, user }: AppSidebarProps) {
           <span className="truncate text-base font-semibold">{chatbotName}</span>
         </div>
 
-        {/* New chat + search */}
+        {/* New chat and search */}
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton onClick={handleNewChat} className="hover:cursor-pointer">

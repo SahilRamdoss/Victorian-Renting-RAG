@@ -6,6 +6,10 @@ from app.models import Document, Chunk
 from bs4 import BeautifulSoup
 from app.modules.ingestion import Ingester
 from app.core.embedder import embedder
+import logging
+
+
+log = logging.getLogger("ingestion")
 
 
 class DB_Worker:
@@ -26,19 +30,25 @@ class DB_Worker:
             existing = {doc.url: doc for doc in db.scalars(select(Document))}
 
             for url, html, lastmod in pages:
-                doc = existing.get(url)
-                if doc is None:
-                    doc = Document(url=url, title=self.__extract_title(html), lastmod=lastmod)
-                    db.add(doc)
-                else:
-                    doc.title = self.__extract_title(html)
-                    doc.lastmod = lastmod
-                    doc.fetched_last = func.now()
-                doc.chunks = self.__build_chunks(html, url)
+                try:
+                    doc = existing.get(url)
+                    if doc is None:
+                        doc = Document(url=url, title=self.__extract_title(html), lastmod=lastmod)
+                        db.add(doc)
+                    else:
+                        doc.title = self.__extract_title(html)
+                        doc.lastmod = lastmod
+                        doc.fetched_last = func.now()
+                    doc.chunks = self.__build_chunks(html, url)
+                    db.commit()
+                    log.info("Saved %s (%d chunks)", url, len(doc.chunks))
+                except Exception:
+                    db.rollback()
+                    log.exception("Failed to process %s; will retry next run", url)
 
             for url in existing.keys() - sitemap_urls:
                 db.delete(existing[url])
-
+                log.info("Deleted %s (no longer in sitemap)", url)
             db.commit()
 
     def __extract_title(self, html:str) -> str:
@@ -46,9 +56,11 @@ class DB_Worker:
         return soup.title.get_text(strip=True) if soup.title else ""
 
     def __build_chunks(self, html: str, url: str) -> list[Chunk]:
-        lc_chunks = self.__ingester.create_chunks(html=html, url=url)
-        texts = [c.page_content for c in lc_chunks]
-        vectors = self.__embedder.embed_documents(texts)
+        lc_chunks = [c for c in self.__ingester.create_chunks(html=html, url=url)
+                    if c.page_content.strip()]
+        if not lc_chunks:
+            return []
+        vectors = self.__embedder.embed_documents([c.page_content for c in lc_chunks])
         return [
             Chunk(content=c.page_content, meta=c.metadata, embedding=v)
             for c, v in zip(lc_chunks, vectors)
