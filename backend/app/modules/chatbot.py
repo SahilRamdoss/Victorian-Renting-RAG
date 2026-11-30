@@ -8,12 +8,14 @@ from app.models import Chunk
 from app.schema import ChatbotResponse
 from sqlalchemy import select
 from langchain_core.documents import Document
+from app.modules.tokenbudget import TokenBudget
 
 class ChatBot:
 
     def __init__(self, llm_model: str, embedder:Embeddings, temperature: float):
         self.__llm = init_chat_model(model=llm_model, temperature=temperature)
         self.__embedder = embedder
+        self.__budgeter = TokenBudget(5000)
         self.__prompt = ChatPromptTemplate.from_messages([
             ("system", """
                 You are a polite and helpful assistant who answers questions based on Victorian renting laws in Australia.
@@ -35,8 +37,12 @@ class ChatBot:
 
         self.rag_chain = self.__prompt | self.__llm | StrOutputParser()
 
-
     def ask(self, db: Session, user_query: UserQuery, k: int = 4) -> ChatbotResponse:
+        within_budget, token_count = self.__budgeter.check_budget(user_query.query)
+
+        if not within_budget:
+            return ChatbotResponse(response="Query exceeds token limit. Kindly shorten your query.", sources=set())
+
         search_vector = self.__embedder.embed_query(user_query.query)
         context = ""
 
@@ -55,6 +61,9 @@ class ChatBot:
             sources.add(chunk.document.url)
 
         model_reponse = self.rag_chain.invoke({"context": context, "query": user_query.query})
+
+        output_tokens = self.__budgeter.get_token_count(model_reponse)
+        self.__budgeter.record_usage(token_count, output_tokens)
 
         return ChatbotResponse(response=model_reponse, sources=sources)
 

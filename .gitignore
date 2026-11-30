@@ -5,6 +5,7 @@ __pycache__
 chroma_db
 raw_data
 __init__.py
+tests
 
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
