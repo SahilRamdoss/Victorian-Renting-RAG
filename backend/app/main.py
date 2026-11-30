@@ -10,6 +10,7 @@ from app.core.db import get_db
 from sqlalchemy import text
 from app.core.embedder import embedder
 from app.modules.chatbot import ChatBot
+import os
 
 
 @asynccontextmanager
@@ -22,6 +23,9 @@ async def lifespan(app:FastAPI):
 app = FastAPI(lifespan=lifespan)
 
 chatbot = ChatBot(llm_model="openai:gpt-5.4-nano", embedder=embedder, temperature=0)
+
+os.environ["LANGSMITH_TRACING"] = "true"
+os.environ["LANGSMITH_PROJECT"] = "victorian-rental-rag-chatbot"
 
 @app.post("/chat")
 def query_chatbot(user_query: UserQuery, db: Annotated[Session, Depends(get_db)]):

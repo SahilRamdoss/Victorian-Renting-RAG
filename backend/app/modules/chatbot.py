@@ -7,7 +7,7 @@ from sqlalchemy.orm import Session, selectinload
 from app.models import Chunk
 from app.schema import ChatbotResponse
 from sqlalchemy import select
-from langchain_core.documents import Document
+from langsmith import traceable
 from app.modules.tokenbudget import TokenBudget
 
 class ChatBot:
@@ -37,6 +37,7 @@ class ChatBot:
 
         self.rag_chain = self.__prompt | self.__llm | StrOutputParser()
 
+    @traceable(name="chatbot-query")
     def ask(self, db: Session, user_query: UserQuery, k: int = 4) -> ChatbotResponse:
         within_budget, token_count = self.__budgeter.check_budget(user_query.query)
 
