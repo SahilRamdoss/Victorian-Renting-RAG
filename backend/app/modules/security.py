@@ -3,6 +3,52 @@ from typing import Optional, Tuple
 from langsmith import traceable
 
 
+class SecurityPipeline:
+    """
+    The full security pipeline that processes input and output.
+    This is the single class you wire into your API.
+    """
+
+    def __init__(self):
+        self.__sanitizer = InputSanitizer()
+        self.__pii_detector = PIIDetector()
+        self.__output_validator = OutputValidator()
+
+    @traceable(name="input-security-pipeline")
+    def check_input(self, text: str) -> tuple[bool, str, list[str]]:
+        """
+        Process input through security checks
+        Returns: (is_allowed, cleaned_text, security_notes)
+        """
+
+        notes = []
+
+        # Check for injection
+        is_safe, reason = self.__sanitizer.check(text)
+        if not is_safe:
+            return False, "", [str(reason)]
+
+        # Clean input
+        cleaned = self.__sanitizer.clean(text=text)
+
+        # Mask PII before its reaches the LLM
+        pii_found = self.__pii_detector.detect(cleaned)
+        if pii_found:
+            cleaned = self.__pii_detector.mask(cleaned)
+            notes.append(f"Input PII masked: {list[pii_found.keys()]}")
+
+        return True, cleaned, notes
+
+    @traceable(name="output-security-pipeline")
+    def check_output(self, text:str) -> tuple[str, list[str]]:
+        """
+        Validate output before returning to client.
+        Returns: (cleaned_output, warnings)
+        """
+
+        return self.__output_validator.validate(text)
+
+
 class InputSanitizer:
     """Class to sanitize input from common promp injection patterns"""
 
@@ -19,14 +65,14 @@ class InputSanitizer:
     ]
 
     def __init__(self):
-        self.patterns = [
+        self.__patterns = [
             re.compile(pattern, re.IGNORECASE)
             for pattern in self.INJECTION_PATTERNS
         ]
 
     def check(self, text:str) -> Tuple[bool, Optional[str]]:
         """ Checks for potential prompt injections 4egfw"""
-        for pattern in self.patterns:
+        for pattern in self.__patterns:
             if re.match(pattern, text):
                 return False, "Blocked: Potential Prompt Injection Detected"
 
@@ -75,3 +121,44 @@ class PIIDetector:
             masked = re.sub(pattern=pattern, repl=self.MASK_MAP[pii_type], string=masked)
 
         return masked
+
+class OutputValidator:
+    """
+    Validate LLM output before returning it to the client.
+    Catches PII leakage and hamrful content in responses.
+    """
+
+    HARMFUL_PATTERNS = [
+        r"here('s| is) (how|the way) to (hack|steal|attack)",
+        r"password is",
+        r"api[_\s]?key",
+    ]
+
+    def __init__(self):
+        self.__pii_detector = PIIDetector()
+
+    def validate(self, output:str) -> tuple[str, list[str]]:
+        """
+        Validate and clean output
+        Returns: (cleaned_output, list_of_warnings)
+        """
+
+        warnings = []
+
+        # Check for PII leakage
+        pii_found = self.__pii_detector.detect(output)
+
+        if pii_found:
+            output = self.__pii_detector.mask(output)
+            warnings.append(f"PII masked in output: {list[pii_found.keys()]}")
+
+        # Check for harmful content
+        for pattern in self.HARMFUL_PATTERNS:
+            if re.search(pattern=pattern, string=output):
+                output = "[Response blocked: potentially harmful content]"
+                warnings.append("Harmful content blocked")
+                break
+
+        return  output, warnings
+
+    
