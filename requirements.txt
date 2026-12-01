@@ -13,3 +13,6 @@ rank_bm25
 apscheduler>=3.10,<4
 tiktoken
 langsmith
+langgraph
+slowapi
+pytest
