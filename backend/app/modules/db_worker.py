@@ -5,7 +5,7 @@ from sqlalchemy import select, func
 from app.models import Document, Chunk
 from bs4 import BeautifulSoup
 from app.modules.ingestion import Ingester
-from app.core.embedder import embedder
+from app.core.config import get_settings
 import logging
 
 
@@ -16,7 +16,7 @@ class DB_Worker:
 
     def __init__(self):
         self.__ingester = Ingester()
-        self.__embedder = embedder
+        self.__embedder = get_settings().embedding_model
 
     def get_lastmods(self) -> dict[str, date]:
         with Sessionlocal() as db:

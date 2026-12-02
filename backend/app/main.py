@@ -8,7 +8,7 @@ from typing import Annotated
 from sqlalchemy.orm import Session
 from app.core.db import get_db
 from sqlalchemy import text
-from app.core.embedder import embedder
+from app.core.config import get_settings
 from app.modules.chatbot import ChatBot
 import os
 
@@ -22,7 +22,7 @@ async def lifespan(app:FastAPI):
 
 app = FastAPI(lifespan=lifespan)
 
-chatbot = ChatBot(llm_model="openai:gpt-5.4-nano", embedder=embedder, temperature=0)
+chatbot = ChatBot(llm_model="openai:gpt-5.4-nano", embedder=get_settings().embedding_model, temperature=0)
 
 os.environ["LANGSMITH_TRACING"] = "true"
 os.environ["LANGSMITH_PROJECT"] = "victorian-rental-rag-chatbot"

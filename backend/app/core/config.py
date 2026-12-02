@@ -1,15 +1,17 @@
 from pydantic_settings import BaseSettings
 from functools import lru_cache
+from langchain_openai import OpenAIEmbeddings
 
 class Settings(BaseSettings):
     # Database Configurations
     database_url: str = ""
-    embedding_dim: int = 1536
 
     # LLM configurations
     openai_api_key: str
     primary_model: str = "openai:gpt-5.4-nano"
     fallback_model: str = "openai:gpt-5-mini"
+    embedding_model: OpenAIEmbeddings = OpenAIEmbeddings(model="text-embedding-3-small")
+    embedding_dim: int = 1536
 
     # Langsmith
     langchain_tracing: bool = True

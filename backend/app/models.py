@@ -4,7 +4,7 @@ from sqlalchemy import String, ForeignKey, DateTime, Index, func, Date
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from pgvector.sqlalchemy import Vector
-from app.core.config import settings
+from app.core.config import get_settings
 
 class Base(DeclarativeBase):
     pass
@@ -30,7 +30,7 @@ class Chunk(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     doc_id: Mapped[int] = mapped_column(ForeignKey("documents.id", ondelete="CASCADE"))
     content: Mapped[str] = mapped_column(String)
-    embedding = mapped_column(Vector(settings.embedding_dim))
+    embedding = mapped_column(Vector(get_settings().embedding_dim))
     meta: Mapped[dict] = mapped_column("metadata", JSONB, default=dict)
     document: Mapped["Document"] = relationship(back_populates="chunks")
 
@@ -41,3 +41,10 @@ class Chunk(Base):
             postgresql_ops={"embedding": "vector_cosine_ops"},
         ),
     )
+
+class Cache(Base):
+
+    __tablename__ = "Cache"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    
