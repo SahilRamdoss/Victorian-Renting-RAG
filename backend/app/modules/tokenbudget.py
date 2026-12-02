@@ -25,6 +25,7 @@ class TokenBudget:
         self.__usage["total_output"] += output_tokens
         self.__usage["requests"] += 1
 
+    @property
     def get_stats(self) -> dict:
         return {
             **self.__usage,
