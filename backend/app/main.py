@@ -3,14 +3,13 @@ from fastapi import FastAPI, Depends
 from app.core.db import engine
 from app.models import Base
 from app import models
-from app.schema import UserQuery
 from typing import Annotated
 from sqlalchemy.orm import Session
 from app.core.db import get_db
 from sqlalchemy import text
 from app.core.config import get_settings
 from app.modules.chatbot import ChatBotAgent
-from app.schema import ChatbotResponse
+from app.schema import ChatbotResponse, UserQuery, HealthResponse, MetricsResponse, ErrorResponse
 import os
 
 

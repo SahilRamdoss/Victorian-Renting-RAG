@@ -5,7 +5,6 @@ from sqlalchemy.orm import Session, selectinload
 from app.models import Chunk
 from app.schema import ChatbotResponse
 from sqlalchemy import select
-from langsmith import traceable
 from app.modules.tokenbudget import TokenBudget
 from typing import TypedDict, Annotated, Optional
 from langchain_core.messages import AIMessage, HumanMessage, BaseMessage
@@ -18,6 +17,7 @@ from langgraph.graph import START,END
 from langsmith import traceable
 from pydantic import SecretStr
 from langchain_openai import OpenAIEmbeddings
+from langchain_core.runnables import RunnableConfig
 
 
 # output_tokens = self.__budgeter.get_token_count(model_reponse)
@@ -27,13 +27,11 @@ from langchain_openai import OpenAIEmbeddings
 class AgentState(TypedDict):
     messages: Annotated[list[BaseMessage], add_messages]
     retries: int 
-    db: Session
     k: int
     model_used: str
     extra_data: dict
     error: Optional[str]
-    primary: bool
-    fallback: bool
+    attempt_failed: bool
 
 class ChatBotAgent:
     def __init__(self):
@@ -143,13 +141,14 @@ class ChatBotAgent:
         def check_cache(state: AgentState) -> dict:
             """Check if a response for the query has been cached"""
             try:
-                cached_response = self.__cache.get(str(state["messages"][0].content))
+                cached_entry = self.__cache.get(str(state["messages"][0].content))
 
-                if cached_response:
+                if cached_entry:
+                    cached_response, cached_sources = cached_entry
                     return {
                         "messages": [AIMessage(content=cached_response)],
                         "model_used": "cache",
-                        "extra_data": {**state["extra_data"], "in_cache": True}
+                        "extra_data": {**state["extra_data"], "in_cache": True, "sources": cached_sources}
                     }
 
                 return {
@@ -162,13 +161,17 @@ class ChatBotAgent:
                 }
 
 
-        def get_context(state: AgentState) -> dict:
+        def get_context(state: AgentState, config: RunnableConfig) -> dict:
             try:
                 query = str(state["messages"][0].content)
                 search_vector = self.__embedder.embed_query(query)
                 context = ""
                 sources:set[str] = set()
-                db = state["db"]
+                configurable = config.get("configurable") or  {}
+                db: Session | None = configurable.get("db")
+
+                if db is None:
+                    raise ValueError("A database session must be passed via config['configurable']['db']")
 
                 stmt = (
                     select(Chunk)
@@ -203,38 +206,24 @@ class ChatBotAgent:
 
                 model_response = self.__primary_rag_chain.invoke({"context": context, "query": query})
 
-                try:
-                    self.__cache.set(str(query), model_response)
-                except Exception:
-                    pass
-
                 return {
                     "messages": [AIMessage(content=model_response)],
-                    "primary": False,
-                    "fallback": False
+                    "attempt_failed": False
                 }
 
             except Exception as e:
 
                 retries = state["retries"] + 1
 
-                if retries < self.__max_primary_model_retries:
+                if retries < self.__max_retries:
                     return {
                         "retries": retries,
-                        "primary": True,
-                        "fallback": False
-                    }
-                elif retries < self.__max_retries:
-                    return {
-                        "retries": retries,
-                        "primary": False,
-                        "fallback": True
+                        "attempt_failed": True
                     }
                 else:
                     return {
                         "retries": retries,
-                        "primary": False,
-                        "fallback": False,
+                        "attempt_failed": True,
                         "error": str(e)
                     }
 
@@ -245,14 +234,9 @@ class ChatBotAgent:
 
                 model_response = self.__fallback_rag_chain.invoke({"context": context, "query": query})
 
-                try:
-                    self.__cache.set(str(query), model_response)
-                except Exception:
-                    pass
-
                 return {
                     "messages": [AIMessage(content=model_response)],
-                    "fallback": False
+                    "attempt_failed": False
                 }
 
             except Exception as e:
@@ -262,14 +246,36 @@ class ChatBotAgent:
                 if retries < self.__max_retries:
                     return {
                         "retries": retries,
-                        "fallback": True
+                        "attempt_failed": True
                     }
                 else:
                     return {
                         "retries": retries,
-                        "fallback": False,
+                        "attempt_failed": True,
                         "error": str(e)
                     }
+
+        def validate_output(state: AgentState) -> dict:
+            try:
+                last = state["messages"][-1]
+                validated_output, warnings = self.__security_pipeline.check_output(str(last.content))
+
+                try:
+                    if not warnings:
+                        self.__cache.set(
+                            str(state["messages"][0].content),
+                            validated_output,
+                            state["extra_data"].get("sources") or [""],
+                        )
+                except Exception as e:
+                    warnings.append(str(e))
+
+                return {
+                    "messages": [AIMessage(content=validated_output, id=last.id)],
+                    "extra_data": {**state["extra_data"], "warnings": warnings},
+                }
+            except Exception as e:
+                return {"error": str(e)}
 
 
         def handle_error(state: AgentState) -> dict:
@@ -308,54 +314,74 @@ class ChatBotAgent:
         # DECISION BOXES
         #######################
         def route_after_check_budget(state:AgentState) -> str:
-            if state.get("error") is None:
-                if state["extra_data"]["within_budget"]:
-                    return "within_budget"
-                return "out_of_budget"
-            return "error"
+            try: 
+                if state.get("error") is None:
+                    if state["extra_data"]["within_budget"]:
+                        return "within_budget"
+                    return "out_of_budget"
+                return "error"
+            except Exception:
+                return "error"
 
         def route_after_input_security_check(state: AgentState) -> str:
-            if state.get("error") is None:
-                if state["extra_data"]["safe"]:
-                    return "safe"
-                return "not_safe"
-            return "error"
+            try:
+                if state.get("error") is None:
+                    if state["extra_data"]["safe"]:
+                        return "safe"
+                    return "not_safe"
+                return "error"
+            except Exception:
+                return "error"
 
         def route_after_check_cache(state: AgentState) -> str:
-            if state.get("error") is None:
-                if state["extra_data"]["in_cache"]:
-                    return "in_cache"
-                return "not_in_cache"
-            return "error"
+            try:
+                if state.get("error") is None:
+                    if state["extra_data"]["in_cache"]:
+                        return "in_cache"
+                    return "not_in_cache"
+                return "error"
+            except Exception:
+                return "error"
 
         def route_after_get_context(state: AgentState) -> str:
-            if state.get("error"):
+            try:
+                if state.get("error"):
+                    return "error"
+
+                return "success"
+            except:
                 return "error"
 
-            return "success"
+        def route_after_use_model(state:AgentState) -> str:
+            try:
+                if not state.get("attempt_failed"):
+                    return "success"
+                elif state["retries"] < self.__max_primary_model_retries:
+                    return "retry_primary"
+                elif state["retries"] < self.__max_retries:
+                    return "fallback"
 
-        def route_after_use_primary_model(state:AgentState) -> str:
-            if state.get("error"):
                 return "error"
-            elif state.get("primary"):
-                return "primary"
-            elif state.get("fallback"):
-                return "fallback"
-
-            return "success"
-
-        def route_after_use_fallback_model(state:AgentState) -> str:
-            if state.get("error"):
+            except:
                 return "error"
-            elif state.get("fallback"):
-                return "fallback"
 
-            return "success"
+        def route_after_validate_output(state:AgentState) -> str:
+            try:
+                if state.get("error"):
+                    return "error"
+
+                return "validated"
+            except:
+                return "error"
+        
 
         def route_after_failure(state:AgentState) -> str:
-            if state.get("error") is None:
-                return "No error"
-            else:
+            try:
+                if state.get("error") is None:
+                    return "No error"
+                else:
+                    return "error"
+            except:
                 return "error"
 
         # Graph initialization
@@ -368,6 +394,7 @@ class ChatBotAgent:
         graph.add_node("get_context", get_context)
         graph.add_node("use_primary_model", use_primary_model)
         graph.add_node("use_fallback_model", use_fallback_model)
+        graph.add_node("validate_output", validate_output)
         graph.add_node("handle_failures", handle_failures)
         graph.add_node("handle_error", handle_error)
 
@@ -402,14 +429,20 @@ class ChatBotAgent:
 
         graph.add_conditional_edges(
             "use_primary_model",
-            route_after_use_primary_model,
-            {"success": END, "error": "handle_error", "primary": "use_primary_model", "fallback": "use_fallback_model"}
+            route_after_use_model,
+            {"success": "validate_output", "error": "handle_error", "retry_primary": "use_primary_model", "fallback": "use_fallback_model"}
         )
 
         graph.add_conditional_edges(
             "use_fallback_model",
-            route_after_use_fallback_model,
-            {"success": END, "error": "handle_error", "fallback": "use_fallback_model"}
+            route_after_use_model,
+            {"success": "validate_output", "error": "handle_error", "fallback": "use_fallback_model", "retry_primary": "handle_error"}
+        )
+
+        graph.add_conditional_edges(
+            "validate_output",
+            route_after_validate_output,
+            {"validated": END, "error": "handle_error"}
         )
 
         graph.add_conditional_edges(
@@ -420,23 +453,26 @@ class ChatBotAgent:
 
         return graph
 
-    @traceable(name="ChatBotAgent")
+    @traceable(name="ChatBotAgent", process_inputs=lambda inputs: {"query": inputs.get("query")})
     def invoke(self, query: str, db:Session) -> ChatbotResponse:
         result = self.__graph.invoke(input = {
             "messages": [HumanMessage(content=query)],
-            "retries": 3,
-            "db":db,
+            "retries": 0,
             "k":4,
             "model_used": "",
             "extra_data": dict(),
             "error": None,
-            "primary": False,
-            "fallback": False,
+            "attempt_failed": False
+        },
+        config={
+            "configurable":{
+                "db":db
+            }
         })
 
         return ChatbotResponse(
             response=str(result["messages"][-1].content),
-            sources= result["extra_data"]["sources"] if "sources" in result["extra_data"] else {""},
+            sources= set(result["extra_data"]["sources"]) if "sources" in result["extra_data"] else {""},
             model_used=result.get("model_used", "unknown"),
             error=result.get("error")
         )

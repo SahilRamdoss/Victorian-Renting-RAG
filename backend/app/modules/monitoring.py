@@ -104,3 +104,12 @@ class MetricsCollector:
             "total_output_tokens": self.metrics["tokens_output"],
             "cache_hit_rate": f"{cache_hit_rate:.2%}",
         }
+
+class RequestTimer:
+
+    def __enter__(self):
+        self.start = time.time()
+        return self
+
+    def __exit__(self, *args):
+        self.elapsed_ms = (time.time() - self.start) * 1000

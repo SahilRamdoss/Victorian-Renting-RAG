@@ -26,9 +26,9 @@ class CachingLayer:
         self.__exact_match_cache = ExactMatchingCache()
         self.__semantic_cache = SemanticCache()
 
-    def set(self, query: str, response: str):
-        self.__exact_match_cache.set(query=query, response=response)
-        self.__semantic_cache.set(query=query, response=response)
+    def set(self, query: str, response: str, sources: list[str]):
+        self.__exact_match_cache.set(query=query, response=response, sources=sources)
+        self.__semantic_cache.set(query=query, response=response, sources=sources)
 
     def get(self, query: str):
         """Run exact match cache, with semantic cache as fallback"""
@@ -58,7 +58,7 @@ class ExactMatchingCache:
         normalized_query = query.lower().strip()
         return hashlib.sha256(normalized_query.encode()).hexdigest()
 
-    def get(self, query: str) -> Optional[str]:
+    def get(self, query: str) -> Optional[tuple[str, list[str]]]:
         """
         Get cached response if it exists and has not expired yet.
         Returns None on cache miss
@@ -71,19 +71,20 @@ class ExactMatchingCache:
 
             if time.time() - entry["timestamp"] < self.__ttl:
                 self.__hits += 1
-                return entry["response"]
+                return entry["response"], entry["sources"]
             else:
                 del self.__cache[key]
 
         self.__misses +=1
         return None
 
-    def set(self, query: str, response: str) -> None:
+    def set(self, query: str, response: str, sources: list[str]) -> None:
         """Cache a response"""
         key = self.__make_key(query)
         self.__cache[key] = {
             "query": query,
             "response": response,
+            "sources": sources,
             "timestamp": time.time()
         }
 
@@ -116,7 +117,7 @@ class SemanticCache:
         self.__hits = 0
         self.__miss = 0
 
-    def set(self, query: str, response: str) -> None:
+    def set(self, query: str, response: str, sources: list[str]) -> None:
         """Cache a response"""
 
         embedding = np.asarray(self.__embedder.embed_query(query), dtype=np.float32)
@@ -133,13 +134,14 @@ class SemanticCache:
         self.__cache[label] = {
             "query": query,
             "response": response,
+            "sources": sources,
             "timestamp": time.time()
         }
 
         self.__index.add_items(embedding.reshape(1,-1), [label], replace_deleted=replace)
         self.__lfu.add(label)
 
-    def get(self, query: str) -> Optional[str]:
+    def get(self, query: str) -> Optional[tuple[str,list[str]]]:
         if not self.__cache:
             return None
 
@@ -161,7 +163,7 @@ class SemanticCache:
 
         self.__lfu.touch(label)
         self.__hits += 1
-        return entry["response"]
+        return entry["response"], entry["sources"]
 
     @property
     def stats(self) -> dict:
