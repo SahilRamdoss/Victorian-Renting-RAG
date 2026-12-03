@@ -1,4 +1,5 @@
 from pydantic import BaseModel, Field
+from typing import Optional
 
 class UserQuery(BaseModel):
     query: str = Field(
@@ -15,6 +16,8 @@ class UserQuery(BaseModel):
 class ChatbotResponse(BaseModel):
     response: str
     sources: set[str]
+    model_used: str
+    error: Optional[str]
 
 class HealthResponse(BaseModel):
     """Health check Response"""

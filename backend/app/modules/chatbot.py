@@ -15,6 +15,9 @@ from langgraph.graph import StateGraph
 from app.modules.security import SecurityPipeline
 from app.modules.cache import CachingLayer
 from langgraph.graph import START,END
+from langsmith import traceable
+from pydantic import SecretStr
+from langchain_openai import OpenAIEmbeddings
 
 
 # output_tokens = self.__budgeter.get_token_count(model_reponse)
@@ -36,20 +39,22 @@ class ChatBotAgent:
     def __init__(self):
         # Configurations
         settings = get_settings()
-        self.__embedder = settings.embedding_model
+        self.__embedder = OpenAIEmbeddings(model=settings.embedding_model)
 
         self.__primary_llm = ChatOpenAI(
             model= settings.primary_model,
             temperature=0,
             timeout=30,
-            max_retries=0
+            max_retries=0,
+            api_key=SecretStr(settings.openai_api_key)
         )
 
         self.__fallback_llm = ChatOpenAI(
             model=settings.fallback_model,
             temperature=0,
             timeout=30,
-            max_retries=0
+            max_retries=0,
+            api_key=SecretStr(settings.openai_api_key)
         )
 
         # Dependencies
@@ -84,20 +89,6 @@ class ChatBotAgent:
         self.__fallback_rag_chain = self.__prompt | self.__fallback_llm | StrOutputParser()
 
         self.__graph = self.__build_graph().compile()
-
-
-    def invoke(self, query: str, db: Session, k: int = 5) -> dict:
-        return self.__graph.invoke({
-            "messages": [HumanMessage(content=query)],
-            "retries": 0,
-            "db": db,
-            "k": k,
-            "model_used": "",
-            "extra_data": {},
-            "error": None,
-            "primary": False,
-            "fallback": False
-        })
 
 
     def __build_graph(self):
@@ -176,7 +167,7 @@ class ChatBotAgent:
                 query = str(state["messages"][0].content)
                 search_vector = self.__embedder.embed_query(query)
                 context = ""
-                sources = set()
+                sources:set[str] = set()
                 db = state["db"]
 
                 stmt = (
@@ -289,7 +280,10 @@ class ChatBotAgent:
                         "I'm sorry. I'm having trouble processing your request right now. Please try again in a moment."
                     ))
                 ],
-                "model_used": "error_handler"
+                "model_used": "error_handler",
+                "extra_data": {
+                    "sources": [""]
+                }
             }
 
         def handle_failures(state: AgentState) -> dict:
@@ -299,7 +293,10 @@ class ChatBotAgent:
                     "messages": [
                         AIMessage(content= state["extra_data"]["failure_message"])
                     ],
-                    "model_used": "error_handler"
+                    "model_used": "",
+                    "extra_data": {
+                        "sources": [""]
+                    }
                 }
             except Exception as e:
                 return {
@@ -422,3 +419,24 @@ class ChatBotAgent:
         )
 
         return graph
+
+    @traceable(name="ChatBotAgent")
+    def invoke(self, query: str, db:Session) -> ChatbotResponse:
+        result = self.__graph.invoke(input = {
+            "messages": [HumanMessage(content=query)],
+            "retries": 3,
+            "db":db,
+            "k":4,
+            "model_used": "",
+            "extra_data": dict(),
+            "error": None,
+            "primary": False,
+            "fallback": False,
+        })
+
+        return ChatbotResponse(
+            response=str(result["messages"][-1].content),
+            sources= result["extra_data"]["sources"] if "sources" in result["extra_data"] else {""},
+            model_used=result.get("model_used", "unknown"),
+            error=result.get("error")
+        )

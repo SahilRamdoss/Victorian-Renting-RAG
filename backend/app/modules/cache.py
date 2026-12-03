@@ -9,6 +9,7 @@ from app.core.config import get_settings
 import hnswlib
 from collections import defaultdict, OrderedDict
 import numpy as np
+from langchain_openai import OpenAIEmbeddings
 
 """
 In-memory cache with ttl (time-to-live)
@@ -106,9 +107,9 @@ class SemanticCache:
         self.__threshold = threshold
         self.__ttl = ttl_seconds
         self.__index = hnswlib.Index(space='cosine', dim=get_settings().embedding_dim)
-        self.__index.init_index(max_elements=self.__capacity, ef_construction=100, allow_replace_delete=True)
+        self.__index.init_index(max_elements=self.__capacity, ef_construction=100, allow_replace_deleted=True)
         self.__index.set_ef(ef_s)
-        self.__embedder = get_settings().embedding_model
+        self.__embedder = OpenAIEmbeddings(model=get_settings().embedding_model)
         self.__cache = {}
         self.__lfu = LFUTracker()
         self.__next_label = 0

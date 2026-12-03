@@ -9,7 +9,8 @@ from sqlalchemy.orm import Session
 from app.core.db import get_db
 from sqlalchemy import text
 from app.core.config import get_settings
-from app.modules.chatbot import ChatBot
+from app.modules.chatbot import ChatBotAgent
+from app.schema import ChatbotResponse
 import os
 
 
@@ -22,11 +23,19 @@ async def lifespan(app:FastAPI):
 
 app = FastAPI(lifespan=lifespan)
 
-chatbot = ChatBot(llm_model="openai:gpt-5.4-nano", embedder=get_settings().embedding_model, temperature=0)
+chatbot = ChatBotAgent()
 
 os.environ["LANGSMITH_TRACING"] = "true"
 os.environ["LANGSMITH_PROJECT"] = "victorian-rental-rag-chatbot"
 
 @app.post("/chat")
 def query_chatbot(user_query: UserQuery, db: Annotated[Session, Depends(get_db)]):
-    return chatbot.ask(db=db, user_query=user_query)
+    try: 
+        return chatbot.invoke(db=db, query=user_query.query)
+    except Exception as e:
+        return ChatbotResponse(
+            response= "I'm sorry. I'm having trouble processing your request right now. Please try again in a moment.",
+            sources= set(""),
+            model_used= "",
+            error=str(e)
+        )
