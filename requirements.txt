@@ -17,3 +17,4 @@ langgraph
 slowapi
 pytest
 hnswlib
+langgraph

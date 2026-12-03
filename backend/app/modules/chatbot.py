@@ -1,21 +1,66 @@
-from langchain.chat_models import init_chat_model
+from langchain_openai import ChatOpenAI
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
-from app.schema import UserQuery
-from langchain_core.embeddings import Embeddings
 from sqlalchemy.orm import Session, selectinload
 from app.models import Chunk
 from app.schema import ChatbotResponse
 from sqlalchemy import select
 from langsmith import traceable
 from app.modules.tokenbudget import TokenBudget
+from typing import TypedDict, Annotated, Optional
+from langchain_core.messages import AIMessage, HumanMessage, BaseMessage
+from langgraph.graph.message import add_messages
+from app.core.config import get_settings
+from langgraph.graph import StateGraph
+from app.modules.security import SecurityPipeline
+from app.modules.cache import CachingLayer
+from langgraph.graph import START,END
 
-class ChatBot:
 
-    def __init__(self, llm_model: str, embedder:Embeddings, temperature: float):
-        self.__llm = init_chat_model(model=llm_model, temperature=temperature)
-        self.__embedder = embedder
+# output_tokens = self.__budgeter.get_token_count(model_reponse)
+# self.__budgeter.record_usage(token_count, output_tokens)
+
+
+class AgentState(TypedDict):
+    messages: Annotated[list[BaseMessage], add_messages]
+    retries: int 
+    db: Session
+    k: int
+    model_used: str
+    extra_data: dict
+    error: Optional[str]
+    primary: bool
+    fallback: bool
+
+class ChatBotAgent:
+    def __init__(self):
+        # Configurations
+        settings = get_settings()
+        self.__embedder = settings.embedding_model
+
+        self.__primary_llm = ChatOpenAI(
+            model= settings.primary_model,
+            temperature=0,
+            timeout=30,
+            max_retries=0
+        )
+
+        self.__fallback_llm = ChatOpenAI(
+            model=settings.fallback_model,
+            temperature=0,
+            timeout=30,
+            max_retries=0
+        )
+
+        # Dependencies
         self.__budgeter = TokenBudget(5000)
+        self.__security_pipeline = SecurityPipeline()
+        self.__cache = CachingLayer()
+
+        # Other attributes
+        self.__max_retries = settings.max_retries
+        self.__max_primary_model_retries = settings.max_primary_model_retries
+
         self.__prompt = ChatPromptTemplate.from_messages([
             ("system", """
                 You are a polite and helpful assistant who answers questions based on Victorian renting laws in Australia.
@@ -35,36 +80,345 @@ class ChatBot:
             """)
         ])
 
-        self.rag_chain = self.__prompt | self.__llm | StrOutputParser()
+        self.__primary_rag_chain = self.__prompt | self.__primary_llm | StrOutputParser()
+        self.__fallback_rag_chain = self.__prompt | self.__fallback_llm | StrOutputParser()
 
-    @traceable(name="chatbot-query")
-    def ask(self, db: Session, user_query: UserQuery, k: int = 4) -> ChatbotResponse:
-        within_budget, token_count = self.__budgeter.check_budget(user_query.query)
+        self.__graph = self.__build_graph().compile()
 
-        if not within_budget:
-            return ChatbotResponse(response="Query exceeds token limit. Kindly shorten your query.", sources=set())
 
-        search_vector = self.__embedder.embed_query(user_query.query)
-        context = ""
+    def invoke(self, query: str, db: Session, k: int = 5) -> dict:
+        return self.__graph.invoke({
+            "messages": [HumanMessage(content=query)],
+            "retries": 0,
+            "db": db,
+            "k": k,
+            "model_used": "",
+            "extra_data": {},
+            "error": None,
+            "primary": False,
+            "fallback": False
+        })
 
-        stmt = (
-            select(Chunk)
-            .options(selectinload(Chunk.document))
-            .order_by(Chunk.embedding.cosine_distance(search_vector))
-            .limit(k)
+
+    def __build_graph(self):
+
+        ######################
+        # NODES
+        ######################
+        def check_budget(state: AgentState) -> dict:
+            """Check if query is out of budget"""
+            try:
+                within_bugdet, token_count = self.__budgeter.check_budget(str(state["messages"][0].content))
+                extra_data: dict = {
+                    "within_budget": within_bugdet
+                }
+
+                if not within_bugdet:
+                    extra_data["failure_message"] = "The query is too long. Please shorten the query."
+
+                return {
+                    "extra_data": extra_data
+                }
+            except Exception as e:
+                return {
+                    "error": str(e)
+                }
+
+
+        def input_security_check(state: AgentState) -> dict:
+            """Check if query is safe to process"""
+            try:
+                safe, cleaned, warnings = self.__security_pipeline.check_input(str(state["messages"][0].content))
+
+                extra_data: dict = {
+                    **state["extra_data"],
+                    "safe": safe,
+                    "warnings": warnings
+                }
+
+                if not safe:
+                    extra_data["failure_message"] = "Unsafe content has been detected in the query. Kindly check the query and remove them."
+
+                return {
+                    "messages": [HumanMessage(content=cleaned, id=state["messages"][0].id)],
+                    "extra_data": extra_data
+                }
+
+            except Exception as e:
+                return {
+                    "error": str(e)
+                }
+
+        def check_cache(state: AgentState) -> dict:
+            """Check if a response for the query has been cached"""
+            try:
+                cached_response = self.__cache.get(str(state["messages"][0].content))
+
+                if cached_response:
+                    return {
+                        "messages": [AIMessage(content=cached_response)],
+                        "model_used": "cache",
+                        "extra_data": {**state["extra_data"], "in_cache": True}
+                    }
+
+                return {
+                    "extra_data": {**state["extra_data"], "in_cache": False}
+                }
+
+            except Exception as e:
+                return {
+                    "error": str(e)
+                }
+
+
+        def get_context(state: AgentState) -> dict:
+            try:
+                query = str(state["messages"][0].content)
+                search_vector = self.__embedder.embed_query(query)
+                context = ""
+                sources = set()
+                db = state["db"]
+
+                stmt = (
+                    select(Chunk)
+                    .options(selectinload(Chunk.document))
+                    .order_by(Chunk.embedding.cosine_distance(search_vector))
+                    .limit(state["k"])
+                )
+
+                top_k_chunks = db.scalars(stmt).all()
+
+                for chunk in top_k_chunks:
+                    context = context + chunk.content + " "
+                    sources.add(chunk.document.url)
+
+                return {
+                    "extra_data": {
+                        **state["extra_data"],
+                        "context": context,
+                        "sources": list(sources)
+                    }
+                }
+
+            except Exception as e:
+                return {
+                    "error": str(e)
+                }
+
+        def use_primary_model(state: AgentState) -> dict:
+            try:
+                query = state["messages"][0].content
+                context = state["extra_data"]["context"]
+
+                model_response = self.__primary_rag_chain.invoke({"context": context, "query": query})
+
+                try:
+                    self.__cache.set(str(query), model_response)
+                except Exception:
+                    pass
+
+                return {
+                    "messages": [AIMessage(content=model_response)],
+                    "primary": False,
+                    "fallback": False
+                }
+
+            except Exception as e:
+
+                retries = state["retries"] + 1
+
+                if retries < self.__max_primary_model_retries:
+                    return {
+                        "retries": retries,
+                        "primary": True,
+                        "fallback": False
+                    }
+                elif retries < self.__max_retries:
+                    return {
+                        "retries": retries,
+                        "primary": False,
+                        "fallback": True
+                    }
+                else:
+                    return {
+                        "retries": retries,
+                        "primary": False,
+                        "fallback": False,
+                        "error": str(e)
+                    }
+
+        def use_fallback_model(state: AgentState) -> dict:
+            try:
+                query = state["messages"][0].content
+                context = state["extra_data"]["context"]
+
+                model_response = self.__fallback_rag_chain.invoke({"context": context, "query": query})
+
+                try:
+                    self.__cache.set(str(query), model_response)
+                except Exception:
+                    pass
+
+                return {
+                    "messages": [AIMessage(content=model_response)],
+                    "fallback": False
+                }
+
+            except Exception as e:
+
+                retries = state["retries"] + 1
+
+                if retries < self.__max_retries:
+                    return {
+                        "retries": retries,
+                        "fallback": True
+                    }
+                else:
+                    return {
+                        "retries": retries,
+                        "fallback": False,
+                        "error": str(e)
+                    }
+
+
+        def handle_error(state: AgentState) -> dict:
+            """Handle errors"""
+            return {
+                "messages": [
+                    AIMessage(content= (
+                        "I'm sorry. I'm having trouble processing your request right now. Please try again in a moment."
+                    ))
+                ],
+                "model_used": "error_handler"
+            }
+
+        def handle_failures(state: AgentState) -> dict:
+            """Handle early non-error exits by the agent"""
+            try: 
+                return {
+                    "messages": [
+                        AIMessage(content= state["extra_data"]["failure_message"])
+                    ],
+                    "model_used": "error_handler"
+                }
+            except Exception as e:
+                return {
+                    "error": str(e)
+                }
+
+
+        #######################
+        # DECISION BOXES
+        #######################
+        def route_after_check_budget(state:AgentState) -> str:
+            if state.get("error") is None:
+                if state["extra_data"]["within_budget"]:
+                    return "within_budget"
+                return "out_of_budget"
+            return "error"
+
+        def route_after_input_security_check(state: AgentState) -> str:
+            if state.get("error") is None:
+                if state["extra_data"]["safe"]:
+                    return "safe"
+                return "not_safe"
+            return "error"
+
+        def route_after_check_cache(state: AgentState) -> str:
+            if state.get("error") is None:
+                if state["extra_data"]["in_cache"]:
+                    return "in_cache"
+                return "not_in_cache"
+            return "error"
+
+        def route_after_get_context(state: AgentState) -> str:
+            if state.get("error"):
+                return "error"
+
+            return "success"
+
+        def route_after_use_primary_model(state:AgentState) -> str:
+            if state.get("error"):
+                return "error"
+            elif state.get("primary"):
+                return "primary"
+            elif state.get("fallback"):
+                return "fallback"
+
+            return "success"
+
+        def route_after_use_fallback_model(state:AgentState) -> str:
+            if state.get("error"):
+                return "error"
+            elif state.get("fallback"):
+                return "fallback"
+
+            return "success"
+
+        def route_after_failure(state:AgentState) -> str:
+            if state.get("error") is None:
+                return "No error"
+            else:
+                return "error"
+
+        # Graph initialization
+        graph = StateGraph(AgentState)
+
+        # Nodes
+        graph.add_node("check_budget", check_budget)
+        graph.add_node("input_security_check", input_security_check)
+        graph.add_node("check_cache", check_cache)
+        graph.add_node("get_context", get_context)
+        graph.add_node("use_primary_model", use_primary_model)
+        graph.add_node("use_fallback_model", use_fallback_model)
+        graph.add_node("handle_failures", handle_failures)
+        graph.add_node("handle_error", handle_error)
+
+        # Edges
+        graph.add_edge(start_key=START,end_key="check_budget")
+        graph.add_edge(start_key="handle_error", end_key=END)
+
+        # Decision boxes
+        graph.add_conditional_edges(
+            "check_budget",
+            route_after_check_budget,
+            {"within_budget": "input_security_check", "out_of_budget": "handle_failures", "error": "handle_error"}
         )
 
-        top_k_chunks = db.scalars(stmt).all()
-        sources = set()
+        graph.add_conditional_edges(
+            "input_security_check",
+            route_after_input_security_check,
+            {"safe": "check_cache", "not_safe": "handle_failures", "error": "handle_error"}
+        )
 
-        for chunk in top_k_chunks:
-            context = context + chunk.content + " "
-            sources.add(chunk.document.url)
+        graph.add_conditional_edges(
+            "check_cache",
+            route_after_check_cache,
+            {"in_cache": END, "not_in_cache": "get_context", "error": "handle_error"}
+        )
 
-        model_reponse = self.rag_chain.invoke({"context": context, "query": user_query.query})
+        graph.add_conditional_edges(
+            "get_context",
+            route_after_get_context,
+            {"error": "handle_error", "success": "use_primary_model"}
+        )
 
-        output_tokens = self.__budgeter.get_token_count(model_reponse)
-        self.__budgeter.record_usage(token_count, output_tokens)
+        graph.add_conditional_edges(
+            "use_primary_model",
+            route_after_use_primary_model,
+            {"success": END, "error": "handle_error", "primary": "use_primary_model", "fallback": "use_fallback_model"}
+        )
 
-        return ChatbotResponse(response=model_reponse, sources=sources)
+        graph.add_conditional_edges(
+            "use_fallback_model",
+            route_after_use_fallback_model,
+            {"success": END, "error": "handle_error", "fallback": "use_fallback_model"}
+        )
 
+        graph.add_conditional_edges(
+            "handle_failures",
+            route_after_failure,
+            {"No error": END, "error":"handle_error"}
+        )
+
+        return graph

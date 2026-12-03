@@ -23,6 +23,7 @@ class Settings(BaseSettings):
     rate_limit: str = "20/minute"
     cache_ttl_seconds: int = 300
     max_retries: int = 3
+    max_primary_model_retries: int = 2
 
     model_config = {
         "env_file": ".env",

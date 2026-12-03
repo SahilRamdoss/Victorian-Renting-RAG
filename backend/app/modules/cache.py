@@ -138,7 +138,7 @@ class SemanticCache:
         self.__index.add_items(embedding.reshape(1,-1), [label], replace_deleted=replace)
         self.__lfu.add(label)
 
-    def get(self, query: str):
+    def get(self, query: str) -> Optional[str]:
         if not self.__cache:
             return None
 
