@@ -1,5 +1,6 @@
 from contextlib import asynccontextmanager
-from fastapi import FastAPI, Depends
+from fastapi import FastAPI, Depends, Request, Response
+from fastapi.responses import JSONResponse
 from app.core.db import engine
 from app.models import Base
 from app import models
@@ -7,28 +8,59 @@ from typing import Annotated
 from sqlalchemy.orm import Session
 from app.core.db import get_db
 from sqlalchemy import text
-from app.core.config import get_settings
 from app.modules.chatbot import ChatBotAgent
-from app.schema import ChatbotResponse, UserQuery, HealthResponse, MetricsResponse, ErrorResponse
+from slowapi import Limiter
+from slowapi.util import get_remote_address
+from slowapi.errors import RateLimitExceeded
+from app.schema import ChatbotResponse, UserQuery, HealthResponse
+from app.core.config import get_settings
 import os
+from app.modules.monitoring import get_logger
 
+
+
+logger = get_logger()
 
 @asynccontextmanager
 async def lifespan(app:FastAPI):
+    
+    settings = get_settings()
+
     with engine.begin() as conn:
         conn.execute(text("CREATE EXTENSION IF NOT EXISTS vector"))
     Base.metadata.create_all(bind=engine)
+
+    logger.info("Starting backend API...", extra={"extra_data": {
+        "primary_model": settings.primary_model,
+        "fallback_model": settings.fallback_model,
+        "tracing_enabled": settings.langchain_tracing
+    }})
+
+    logger.info("All components initialized. Ready to serve requests.")
+    
     yield
 
-app = FastAPI(lifespan=lifespan)
+    logger.info("Shutting down...")
 
+
+app = FastAPI(
+    title="Victorian RAG Chatbot",
+    description="The answer to all your questions concerning rentals in Victoria.",
+    version="1.0.0",
+    lifespan=lifespan
+    )
+
+# Initializing components
 chatbot = ChatBotAgent()
+limiter = Limiter(key_func=get_remote_address, headers_enabled=True)
+app.state.limiter = limiter
 
 os.environ["LANGSMITH_TRACING"] = "true"
 os.environ["LANGSMITH_PROJECT"] = "victorian-rental-rag-chatbot"
 
-@app.post("/chat")
-def query_chatbot(user_query: UserQuery, db: Annotated[Session, Depends(get_db)]):
+@app.post("/chat", response_model=ChatbotResponse)
+@limiter.limit(get_settings().rate_limit)
+def query_chatbot(request: Request,  response: Response, user_query: UserQuery, db: Annotated[Session, Depends(get_db)]):
     try: 
         return chatbot.invoke(db=db, query=user_query.query)
     except Exception as e:
@@ -39,3 +71,51 @@ def query_chatbot(user_query: UserQuery, db: Annotated[Session, Depends(get_db)]
             error=str(e),
             warnings=None
         )
+
+@app.get("/health", response_model=HealthResponse)
+async def health():
+    checks = {
+        "chabot": chatbot is not None,
+    }
+
+    all_healthy = all(checks.values())
+
+    return HealthResponse(
+        status="healthy" if all_healthy else "degraded",
+        checks=checks
+    )
+
+@app.get("/cache")
+async def cache_stats():
+    return chatbot.get_cache_stats()
+
+async def rate_limit_handler(request: Request, exc: RateLimitExceeded) -> JSONResponse:
+    logger.warning(
+        "Rate limit exceeded",
+        extra={"extra_data": {
+            "client": get_remote_address(request),
+            "path": request.url.path,
+            "limit": str(exc.detail),
+        }},
+    )
+
+    response = JSONResponse(
+        status_code=429,
+        content={
+            "response": "You're sending requests too quickly. Please wait a moment and try again.",
+            "sources": [],
+            "model_used": "",
+            "error": f"Rate limit exceeded: {exc.detail}",
+            "warnings": None,
+        },
+    )
+
+    # Adds Retry-After and X-RateLimit-* headers (needs headers_enabled=True)
+    view_limit = getattr(request.state, "view_rate_limit", None)
+    if view_limit is not None:
+        response = request.app.state.limiter._inject_headers(response, view_limit)
+
+    return response
+
+# Add the exception handler
+app.add_exception_handler(RateLimitExceeded, rate_limit_handler)  # type: ignore[arg-type]

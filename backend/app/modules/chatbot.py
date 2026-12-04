@@ -63,14 +63,13 @@ class ChatBotAgent:
         # Other attributes
         self.__max_retries = settings.max_retries
         self.__max_primary_model_retries = settings.max_primary_model_retries
+        self.__no_answer_message = "I cannot answer this question reliably. The following website may contain useful information (https://www.consumer.vic.gov.au/housing/renting). Otherwise you can try contacting Consumer Affairs Victoria at https://www.consumer.vic.gov.au/contact-us"
 
         self.__prompt = ChatPromptTemplate.from_messages([
-            ("system", """
+            ("system", f"""
                 You are a polite and helpful assistant who answers questions based on Victorian renting laws in Australia.
 
-                If the context does not contain sufficient information to answer the question reliably, reply: 'I cannot answer this question reliably. The following
-                website may contain useful information (https://www.consumer.vic.gov.au/housing/renting). Otherwise you can try contacting Consumer Affairs Victoria
-                at 'https://www.consumer.vic.gov.au/contact-us'.
+                If the context does not contain sufficient information to answer the question reliably, reply: '{self.__no_answer_message}'.
                 
                 """),
             ("user", """
@@ -472,10 +471,19 @@ class ChatBotAgent:
             }
         })
 
+        sources = set("")
+
+        if not(str(result["messages"][-1].content) == self.__no_answer_message or ("sources" not in result["extra_data"])):
+            sources=set(result["extra_data"]["sources"])
+
+
         return ChatbotResponse(
             response=str(result["messages"][-1].content),
-            sources=set(result["extra_data"]["sources"]) if "sources" in result["extra_data"] else {""},
+            sources=sources,
             model_used=result.get("model_used"),
             error=result.get("error"),
             warnings= result["extra_data"]["warnings"] if "warnings" in result["extra_data"] else None
         )
+
+    def get_cache_stats(self):
+        return self.__cache.stats

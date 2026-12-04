@@ -13,3 +13,4 @@ tiktoken
 langsmith
 hnswlib
 langgraph
+slowapi
