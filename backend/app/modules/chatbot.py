@@ -68,8 +68,9 @@ class ChatBotAgent:
             ("system", """
                 You are a polite and helpful assistant who answers questions based on Victorian renting laws in Australia.
 
-                If the context does not contain sufficient information to answer the question reliably, clearly state concisely that you cannot answer it reliably. 
-                Do not invent information or rely on unsupported assumptions.
+                If the context does not contain sufficient information to answer the question reliably, reply: 'I cannot answer this question reliably. The following
+                website may contain useful information (https://www.consumer.vic.gov.au/housing/renting). Otherwise you can try contacting Consumer Affairs Victoria
+                at 'https://www.consumer.vic.gov.au/contact-us'.
                 
                 """),
             ("user", """
@@ -270,9 +271,10 @@ class ChatBotAgent:
                 except Exception as e:
                     warnings.append(str(e))
 
+                state["extra_data"]["warnings"].extend(warnings)
+
                 return {
                     "messages": [AIMessage(content=validated_output, id=last.id)],
-                    "extra_data": {**state["extra_data"], "warnings": warnings},
                 }
             except Exception as e:
                 return {"error": str(e)}
@@ -472,7 +474,8 @@ class ChatBotAgent:
 
         return ChatbotResponse(
             response=str(result["messages"][-1].content),
-            sources= set(result["extra_data"]["sources"]) if "sources" in result["extra_data"] else {""},
-            model_used=result.get("model_used", "unknown"),
-            error=result.get("error")
+            sources=set(result["extra_data"]["sources"]) if "sources" in result["extra_data"] else {""},
+            model_used=result.get("model_used"),
+            error=result.get("error"),
+            warnings= result["extra_data"]["warnings"] if "warnings" in result["extra_data"] else None
         )

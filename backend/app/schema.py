@@ -16,8 +16,9 @@ class UserQuery(BaseModel):
 class ChatbotResponse(BaseModel):
     response: str
     sources: set[str]
-    model_used: str
+    model_used: Optional[str]
     error: Optional[str]
+    warnings: Optional[list[str]]
 
 class HealthResponse(BaseModel):
     """Health check Response"""

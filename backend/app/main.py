@@ -36,5 +36,6 @@ def query_chatbot(user_query: UserQuery, db: Annotated[Session, Depends(get_db)]
             response= "I'm sorry. I'm having trouble processing your request right now. Please try again in a moment.",
             sources= set(""),
             model_used= "",
-            error=str(e)
+            error=str(e),
+            warnings=None
         )
