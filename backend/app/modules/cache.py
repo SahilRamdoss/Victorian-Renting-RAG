@@ -103,7 +103,7 @@ class ExactMatchingCache:
 
 class SemanticCache:
 
-    def __init__(self, ttl_seconds: int = 6000, capacity: int = 10000, threshold: float = 0.95, ef_s: int = 100, ef_c: int = 100, max_neighbours: int = 16):
+    def __init__(self, ttl_seconds: int = 6000, capacity: int = 10000, threshold: float = 0.90, ef_s: int = 100, ef_c: int = 100, max_neighbours: int = 16):
         self.__capacity = capacity
         self.__threshold = threshold
         self.__ttl = ttl_seconds
