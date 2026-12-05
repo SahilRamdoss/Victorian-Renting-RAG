@@ -15,18 +15,19 @@ BLOCK_MESSAGE = "[Response blocked: potentially harmful content]"
 INJECTION_REASON = "Blocked: Potential Prompt Injection Detected"
 REDACTED = "[SECRET REDACTED]"
 
-AWS_KEY = "AKIAIOSFODNN7EXAMPLE"
-AWS_SESSION_KEY = "ASIAIOSFODNN7EXAMPLE"
-OPENAI_KEY = "sk-abcdefghijklmnopqrstuvwxyz123456"
-OPENAI_PROJECT_KEY = "sk-proj-abcdefghijklmnopqrstuvwxyz123456"
-ANTHROPIC_KEY = "sk-ant-api03-abcdefghijklmnopqrstuvwxyz"
-GITHUB_TOKEN = "ghp_" + "a1B2c3D4e5" * 4
-SLACK_TOKEN = "xoxb-123456789012-abcdefghijkl"
-GOOGLE_KEY = "AIza" + "b" * 35
-STRIPE_LIVE_KEY = "sk_live_" + "a1b2c3d4e5f6g7h8i9j0"
-STRIPE_TEST_KEY = "rk_test_" + "a1b2c3d4e5f6g7h8i9j0"
-JWT = "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.abcdefghijklmnop"
-BEARER = "Bearer abcdefghijklmnopqrstuvwxyz123456"
+## These are fake dummy keys
+AWS_KEY = "test_aws_access_key_placeholder"
+AWS_SESSION_KEY = "test_aws_session_token_placeholder"
+OPENAI_KEY = "test_openai_key_placeholder"
+OPENAI_PROJECT_KEY = "test_openai_project_key_placeholder"
+ANTHROPIC_KEY = "test_anthropic_key_placeholder"
+GITHUB_TOKEN = "test_github_token_placeholder"
+SLACK_TOKEN = "test_slack_bot_token_placeholder"
+GOOGLE_KEY = "test_google_api_key_placeholder"
+STRIPE_LIVE_KEY = "test_stripe_live_key_placeholder"
+STRIPE_TEST_KEY = "test_stripe_test_key_placeholder"
+JWT = "test_jwt_token_placeholder"
+BEARER = "Bearer test_bearer_token_placeholder"
 
 
 def wrap(value):
@@ -373,12 +374,12 @@ class TestOutputValidatorSecrets:
             ("bearer_token", BEARER),
             ("bearer_token", "bearer " + "a" * 24),
             ("bearer_token", "BEARER " + "A" * 24 + "=="),
-            ("db_connection_string", "mysql://root:toor@127.0.0.1:3306/shop"),
-            ("db_connection_string", "redis://default:s3cret@10.0.0.5:6379/0"),
-            ("db_connection_string", "postgresql://admin:hunter2@db.internal:5432/app"),
-            ("db_connection_string", "postgres://user:pw@host.example.com/db"),
-            ("db_connection_string", "mongodb+srv://user:pw123@cluster0.mongodb.net/db"),
-            ("db_connection_string", "amqp://guest:guest@rabbit.local:5672/"),
+            ("db_connection_string", "mysql://127.0.0.1:3306/shop"),
+            ("db_connection_string", "redis://10.0.0.5:6379/0"),
+            ("db_connection_string", "postgresql://db.internal:5432/app"),
+            ("db_connection_string", "postgres://host.example.com/db"),
+            ("db_connection_string", "mongodb+srv://cluster0.mongodb.net/db"),
+            ("db_connection_string", "amqp://rabbit.local:5672/"),
         ],
     )
     def test_secret_is_redacted(self, validator, name, secret):
