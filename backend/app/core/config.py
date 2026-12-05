@@ -5,12 +5,17 @@ class Settings(BaseSettings):
     # Database Configurations
     database_url: str = ""
 
-    # LLM configurations
+    # Agent configurations
     openai_api_key: str
     primary_model: str = "gpt-5.4-nano"
     fallback_model: str = "gpt-5-mini"
     embedding_model: str = "text-embedding-3-small"
+    evaluator_model: str = "gpt-4o-mini"
+    rewriter_model: str = "gpt-4o-mini"
     embedding_dim: int = 1536
+    max_retries: int = 3
+    max_doc_retries: int = 2
+    max_primary_model_retries: int = 2
 
     # Langsmith
     langchain_tracing: bool = True
@@ -21,8 +26,6 @@ class Settings(BaseSettings):
     log_level: str = "INFO"
     rate_limit: str = "20/minute"
     cache_ttl_seconds: int = 300
-    max_retries: int = 3
-    max_primary_model_retries: int = 2
 
     model_config = {
         "env_file": ".env",

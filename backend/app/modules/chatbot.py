@@ -20,14 +20,13 @@ from langchain_openai import OpenAIEmbeddings
 from langchain_core.runnables import RunnableConfig
 
 
-# output_tokens = self.__budgeter.get_token_count(model_reponse)
-# self.__budgeter.record_usage(token_count, output_tokens)
-
-
 class AgentState(TypedDict):
     messages: Annotated[list[BaseMessage], add_messages]
-    retries: int 
+    retries: int
+    doc_retries: int
     k: int
+    relevance_score: float
+    context_docs: list[str]
     model_used: str
     extra_data: dict
     error: Optional[str]
@@ -35,11 +34,28 @@ class AgentState(TypedDict):
 
 class ChatBotAgent:
     def __init__(self):
+        ####################
         # Configurations
+        ####################
         self.__settings = get_settings()
+
+        ####################
+        # Other attributes
+        ####################
+        self.__max_retries = self.__settings.max_retries
+        self.__max_doc_retries = self.__settings.max_doc_retries
+        self.__max_primary_model_retries = self.__settings.max_primary_model_retries
+        self.__no_answer_message = "I cannot answer this question reliably. The following website may contain useful information (https://www.consumer.vic.gov.au/housing/renting). Otherwise you can try contacting Consumer Affairs Victoria at https://www.consumer.vic.gov.au/contact-us"
+
+        ####################
+        # Embedder
+        ####################
         self.__embedder = OpenAIEmbeddings(model=self.__settings.embedding_model)
 
-        self.__primary_llm = ChatOpenAI(
+        ####################
+        # Generators
+        ####################
+        self.__primary_generator = ChatOpenAI(
             model= self.__settings.primary_model,
             temperature=0,
             timeout=30,
@@ -47,7 +63,7 @@ class ChatBotAgent:
             api_key=SecretStr(self.__settings.openai_api_key)
         )
 
-        self.__fallback_llm = ChatOpenAI(
+        self.__fallback_generator = ChatOpenAI(
             model=self.__settings.fallback_model,
             temperature=0,
             timeout=30,
@@ -55,17 +71,32 @@ class ChatBotAgent:
             api_key=SecretStr(self.__settings.openai_api_key)
         )
 
-        # Dependencies
-        self.__budgeter = TokenBudget(5000)
-        self.__security_pipeline = SecurityPipeline()
-        self.__cache = CachingLayer()
+        ####################
+        # Evaluator/Critic
+        ####################
+        self.__evaluator_model = ChatOpenAI(
+            model=self.__settings.evaluator_model,
+            temperature=0,
+            max_retries=0,
+            timeout=30,
+            api_key=SecretStr(self.__settings.openai_api_key)
+        )
 
-        # Other attributes
-        self.__max_retries = self.__settings.max_retries
-        self.__max_primary_model_retries = self.__settings.max_primary_model_retries
-        self.__no_answer_message = "I cannot answer this question reliably. The following website may contain useful information (https://www.consumer.vic.gov.au/housing/renting). Otherwise you can try contacting Consumer Affairs Victoria at https://www.consumer.vic.gov.au/contact-us"
+        ####################
+        # Query Rewriter
+        ####################
+        self.__rewriter_model = ChatOpenAI(
+            model=self.__settings.rewriter_model,
+            temperature=0.3,
+            timeout=30,
+            api_key=SecretStr(self.__settings.openai_api_key)
+        )
 
-        self.__prompt = ChatPromptTemplate.from_messages([
+
+        ####################
+        # Prompts
+        ####################
+        self.__generator_prompt = ChatPromptTemplate.from_messages([
             ("system", f"""
                 You are a polite and helpful assistant who answers questions based on Victorian renting laws in Australia.
 
@@ -83,8 +114,55 @@ class ChatBotAgent:
             """)
         ])
 
-        self.__primary_rag_chain = self.__prompt | self.__primary_llm | StrOutputParser()
-        self.__fallback_rag_chain = self.__prompt | self.__fallback_llm | StrOutputParser()
+        self.__evaluator_prompt = ChatPromptTemplate.from_messages([
+            ("system", f"""
+                You are a relevance grader. Given a user query and a document, determine if the document contains information relevant to answering the query.
+
+                Ouput ONLY a number between 0 and 1 as using the guideline below:
+                - 1.0 = Highly relevant, directly answers the query
+                - 0.7 = Somewhat relevant, contains related information
+                - 0.3 = Marginally relevant, tangentially related
+                - 0.0 = Not relevant at all
+
+                Ouput ONLY the number, NOTHING ELSE!
+            """),
+            ("human", """
+                    Query: {query}
+                    Document: {document}
+                    Relevance score:
+            """)
+        ])
+
+        self.__rewriter_prompt = ChatPromptTemplate.from_messages([
+            ("system", """
+                You are a query rewriter for a RAG system.
+                The original query didn't retrieve relevant documents.
+
+                Rewrite the query to be more specific and likely to match relevant documents.
+                Consider:
+                - Adding synonyms or related terms
+                - Being more specific about what information is needed
+            """),
+            ("human", """
+                Original query: {query}
+                Rewritten query:
+            """)
+        ])
+
+        ####################
+        # Dependencies
+        ####################
+        self.__budgeter = TokenBudget(5000)
+        self.__security_pipeline = SecurityPipeline()
+        self.__cache = CachingLayer()
+
+        ####################
+        # Chains
+        ####################
+        self.__primary_rag_chain = self.__generator_prompt | self.__primary_generator | StrOutputParser()
+        self.__fallback_rag_chain = self.__generator_prompt | self.__fallback_generator | StrOutputParser()
+        self.__evaluator_chain = self.__evaluator_prompt | self.__evaluator_model | StrOutputParser()
+        self.__rewriter_chain = self.__rewriter_prompt | self.__rewriter_model | StrOutputParser()
 
         self.__graph = self.__build_graph().compile()
 
@@ -163,9 +241,9 @@ class ChatBotAgent:
 
         def get_context(state: AgentState, config: RunnableConfig) -> dict:
             try:
-                query = str(state["messages"][0].content)
+                query = str(state["messages"][-1].content)
                 search_vector = self.__embedder.embed_query(query)
-                context = ""
+                context_docs: list[str] = list()
                 sources:set[str] = set()
                 configurable = config.get("configurable") or  {}
                 db: Session | None = configurable.get("db")
@@ -183,13 +261,13 @@ class ChatBotAgent:
                 top_k_chunks = db.scalars(stmt).all()
 
                 for chunk in top_k_chunks:
-                    context = context + chunk.content + " "
+                    context_docs.append(str(chunk.content))
                     sources.add(chunk.document.url)
 
                 return {
+                    "context_docs": context_docs,
                     "extra_data": {
                         **state["extra_data"],
-                        "context": context,
                         "sources": list(sources)
                     }
                 }
@@ -199,10 +277,73 @@ class ChatBotAgent:
                     "error": str(e)
                 }
 
+        def evaluate_context_documents(state: AgentState) -> dict:
+            try:
+                scores = []
+                relevant_docs = []
+
+                context_docs = state["context_docs"]
+
+                for doc in context_docs: 
+                    result = self.__evaluator_chain.invoke({
+                        "query": str(state["messages"][-1].content),
+                        "document": doc
+                    })
+
+                    try:
+                        score = float(result.strip())
+                    except ValueError:
+                        score = 0.5
+
+                    scores.append(score)
+
+                    if score >= 0.5:
+                        relevant_docs.append(doc)
+
+                avg_score = sum(scores) / len(scores) if scores else 0
+                extra_data = {
+                    **state["extra_data"]
+                }
+
+                if avg_score < 0.5 and state["doc_retries"] < self.__max_doc_retries and len(state["context_docs"] + relevant_docs) < 0:
+                    extra_data["failure_message"] = self.__no_answer_message
+
+                return {
+                    "context_docs": relevant_docs,
+                    "relevance_score": avg_score,
+                    "extra_data": extra_data
+                }
+            
+            except Exception as e:
+                return {
+                    "error": str(e)
+                }
+
+        def rewrite_query(state: AgentState) -> dict:
+            try:
+                query = str(state["messages"][0].content)
+                doc_retries = state.get("doc_retries", 0)
+
+                result = self.__rewriter_chain.invoke({"query": query}).strip()
+
+                return {
+                    "messages": [AIMessage(content=result)],
+                    "doc_retries": doc_retries + 1,
+                }
+
+            except Exception as e:
+                return {
+                    "error": str(e)
+                }
+
         def use_primary_model(state: AgentState) -> dict:
             try:
-                query = state["messages"][0].content
-                context = state["extra_data"]["context"]
+                query = state["messages"][-1].content
+                context_docs = state["extra_data"]["context_docs"]
+                context = ""
+
+                for doc in context_docs:
+                    context += doc
 
                 model_response = self.__primary_rag_chain.invoke({"context": context, "query": query})
 
@@ -230,8 +371,12 @@ class ChatBotAgent:
 
         def use_fallback_model(state: AgentState) -> dict:
             try:
-                query = state["messages"][0].content
-                context = state["extra_data"]["context"]
+                query = state["messages"][-1].content
+                context_docs = state["extra_data"]["context_docs"]
+                context = ""
+
+                for doc in context_docs:
+                    context += doc
 
                 model_response = self.__fallback_rag_chain.invoke({"context": context, "query": query})
 
@@ -272,10 +417,12 @@ class ChatBotAgent:
                 except Exception as e:
                     warnings.append(str(e))
 
-                state["extra_data"]["warnings"].extend(warnings)
-
                 return {
                     "messages": [AIMessage(content=validated_output, id=last.id)],
+                    "extra_data": {
+                        **state["extra_data"],
+                        "warnings": state["extra_data"]["warnings"] + warnings
+                    }
                 }
             except Exception as e:
                 return {"error": str(e)}
@@ -355,8 +502,32 @@ class ChatBotAgent:
             except:
                 return "error"
 
+        def route_after_evaluate_context_documents(state: AgentState) -> str:
+            try:
+                if state.get("error"):
+                    return "error"
+                
+                context_docs = state.get("context_docs")
+
+                if state.get("relevance_score", 0.0) >= 0.5 and len(context_docs) > 0:
+                    return "generate"
+                
+                if state.get("doc_retries", self.__max_doc_retries) < self.__max_doc_retries:
+                    return "rewrite"
+
+                if len(context_docs) > 0:
+                    return "generate"
+                else:
+                    return "no_context"
+
+            except:
+                return "error"
+
         def route_after_use_model(state:AgentState) -> str:
             try:
+                if state.get("error"):
+                    return "error"
+
                 if not state.get("attempt_failed"):
                     return "success"
                 elif state["retries"] < self.__max_primary_model_retries:
@@ -395,6 +566,8 @@ class ChatBotAgent:
         graph.add_node("input_security_check", input_security_check)
         graph.add_node("check_cache", check_cache)
         graph.add_node("get_context", get_context)
+        graph.add_node("evaluate_context_documents", evaluate_context_documents)
+        graph.add_node("rewrite_query", rewrite_query)
         graph.add_node("use_primary_model", use_primary_model)
         graph.add_node("use_fallback_model", use_fallback_model)
         graph.add_node("validate_output", validate_output)
@@ -403,6 +576,7 @@ class ChatBotAgent:
 
         # Edges
         graph.add_edge(start_key=START,end_key="check_budget")
+        graph.add_edge(start_key="rewrite_query", end_key="get_context")
         graph.add_edge(start_key="handle_error", end_key=END)
 
         # Decision boxes
@@ -427,7 +601,13 @@ class ChatBotAgent:
         graph.add_conditional_edges(
             "get_context",
             route_after_get_context,
-            {"error": "handle_error", "success": "use_primary_model"}
+            {"error": "handle_error", "success": "evaluate_context_documents"}
+        )
+
+        graph.add_conditional_edges(
+            "evaluate_context_documents",
+            route_after_evaluate_context_documents,
+            {"error": "handle_error", "generate": "use_primary_model", "rewrite": "rewrite_query", "no_context": "handle_failures" }
         )
 
         graph.add_conditional_edges(
@@ -461,7 +641,10 @@ class ChatBotAgent:
         result = self.__graph.invoke(input = {
             "messages": [HumanMessage(content=query)],
             "retries": 0,
+            "doc_retries": 0,
             "k":4,
+            "relevance_score": 0.0,
+            "context_docs": list(),
             "model_used": "",
             "extra_data": dict(),
             "error": None,
