@@ -7,6 +7,7 @@ from bs4 import BeautifulSoup
 from app.modules.ingestion import Ingester
 from app.core.config import get_settings
 import logging
+from langchain_openai import OpenAIEmbeddings
 
 
 log = logging.getLogger("ingestion")
@@ -16,7 +17,7 @@ class DB_Worker:
 
     def __init__(self):
         self.__ingester = Ingester()
-        self.__embedder = get_settings().embedding_model
+        self.__embedder = OpenAIEmbeddings(model=get_settings().embedding_model)
 
     def get_lastmods(self) -> dict[str, date]:
         with Sessionlocal() as db:

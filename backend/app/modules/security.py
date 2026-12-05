@@ -1,6 +1,5 @@
 import re
 from typing import Optional, Tuple
-from langsmith import traceable
 
 ################################
 ## Security LAYER
@@ -33,6 +32,11 @@ class SecurityPipeline:
 
         # Clean input
         cleaned = self.__sanitizer.clean(text=text)
+
+        # Check for injection
+        is_safe, reason = self.__sanitizer.check(cleaned)
+        if not is_safe:
+            return False, "", [str(reason)]
 
         # Mask PII before its reaches the LLM
         pii_found = self.__pii_detector.detect(cleaned)
@@ -187,8 +191,8 @@ class OutputValidator:
 
     def __init__(self):
         self.__pii_detector = PIIDetector()
-        self.__secrets = {name: re.compile(pattern) for name, pattern in self.SECRET_PATTERNS.items()}
-        self.__harmful = {name: re.compile(pattern) for name, pattern in self.HARMFUL_PATTERNS.items()}
+        self.__secrets = {name: re.compile(pattern, re.IGNORECASE) for name, pattern in self.SECRET_PATTERNS.items()}
+        self.__harmful = {name: re.compile(pattern, re.IGNORECASE) for name, pattern in self.HARMFUL_PATTERNS.items()}
 
     def validate(self, output:str) -> tuple[str, list[str]]:
         """
@@ -197,9 +201,6 @@ class OutputValidator:
         """
 
         warnings = []
-
-        # Check for PII leakage
-        pii_found = self.__pii_detector.detect(output)
 
         for name, pattern in self.__secrets.items():
             output, count = pattern.subn("[SECRET REDACTED]", output)
@@ -210,7 +211,13 @@ class OutputValidator:
             if pattern.search(output):
                 warnings.append(f"Harmful content blocked in output: {name}")
                 return "[Response blocked: potentially harmful content]", warnings
-                break
+
+        # Check for PII leakage
+        pii_found = self.__pii_detector.detect(output)
+
+        if pii_found:
+            output = self.__pii_detector.mask(output)
+            warnings.append(f"PII masked: {pii_found.keys()}")
 
         return  output, warnings
 

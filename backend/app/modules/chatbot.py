@@ -36,23 +36,23 @@ class AgentState(TypedDict):
 class ChatBotAgent:
     def __init__(self):
         # Configurations
-        settings = get_settings()
-        self.__embedder = OpenAIEmbeddings(model=settings.embedding_model)
+        self.__settings = get_settings()
+        self.__embedder = OpenAIEmbeddings(model=self.__settings.embedding_model)
 
         self.__primary_llm = ChatOpenAI(
-            model= settings.primary_model,
+            model= self.__settings.primary_model,
             temperature=0,
             timeout=30,
             max_retries=0,
-            api_key=SecretStr(settings.openai_api_key)
+            api_key=SecretStr(self.__settings.openai_api_key)
         )
 
         self.__fallback_llm = ChatOpenAI(
-            model=settings.fallback_model,
+            model=self.__settings.fallback_model,
             temperature=0,
             timeout=30,
             max_retries=0,
-            api_key=SecretStr(settings.openai_api_key)
+            api_key=SecretStr(self.__settings.openai_api_key)
         )
 
         # Dependencies
@@ -61,8 +61,8 @@ class ChatBotAgent:
         self.__cache = CachingLayer()
 
         # Other attributes
-        self.__max_retries = settings.max_retries
-        self.__max_primary_model_retries = settings.max_primary_model_retries
+        self.__max_retries = self.__settings.max_retries
+        self.__max_primary_model_retries = self.__settings.max_primary_model_retries
         self.__no_answer_message = "I cannot answer this question reliably. The following website may contain useful information (https://www.consumer.vic.gov.au/housing/renting). Otherwise you can try contacting Consumer Affairs Victoria at https://www.consumer.vic.gov.au/contact-us"
 
         self.__prompt = ChatPromptTemplate.from_messages([
@@ -208,7 +208,8 @@ class ChatBotAgent:
 
                 return {
                     "messages": [AIMessage(content=model_response)],
-                    "attempt_failed": False
+                    "attempt_failed": False,
+                    "model_used": self.__settings.primary_model
                 }
 
             except Exception as e:
@@ -236,7 +237,8 @@ class ChatBotAgent:
 
                 return {
                     "messages": [AIMessage(content=model_response)],
-                    "attempt_failed": False
+                    "attempt_failed": False,
+                    "model_used": self.__settings.fallback_model
                 }
 
             except Exception as e:
