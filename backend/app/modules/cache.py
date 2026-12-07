@@ -207,6 +207,7 @@ class LFUTracker:
         label, _ = bucket.popitem(last=False)
         if not bucket:
             del self.__buckets[self.__min_freq]
+            self.__min_freq = min(self.__buckets, default=0)
         del self.__freq_of[label]
         return label
 
@@ -215,3 +216,5 @@ class LFUTracker:
         del self.__buckets[freq][label]
         if not self.__buckets[freq]:
             del self.__buckets[freq]
+            if self.__min_freq == freq:
+                self.__min_freq = min(self.__buckets, default=0)
