@@ -25,7 +25,6 @@ class AgentState(TypedDict):
     retries: int
     doc_retries: int
     k: int
-    relevance_score: float
     context_docs: list[str]
     model_used: str
     extra_data: dict
@@ -135,7 +134,7 @@ class ChatBotAgent:
 
         self.__rewriter_prompt = ChatPromptTemplate.from_messages([
             ("system", """
-                You are a query rewriter for a RAG system.
+                You are a query rewriter for a RAG Chatbot for the rental laws/rights in Victoria, Australia.
                 The original query didn't retrieve relevant documents.
 
                 Rewrite the query to be more specific and likely to match relevant documents.
@@ -244,7 +243,7 @@ class ChatBotAgent:
                 query = str(state["messages"][-1].content)
                 search_vector = self.__embedder.embed_query(query)
                 context_docs: list[str] = list()
-                sources:set[str] = set()
+                sources:list[str] = list()
                 configurable = config.get("configurable") or  {}
                 db: Session | None = configurable.get("db")
 
@@ -262,7 +261,7 @@ class ChatBotAgent:
 
                 for chunk in top_k_chunks:
                     context_docs.append(str(chunk.content))
-                    sources.add(chunk.document.url)
+                    sources.append(chunk.document.url)
 
                 return {
                     "context_docs": context_docs,
@@ -279,39 +278,41 @@ class ChatBotAgent:
 
         def evaluate_context_documents(state: AgentState) -> dict:
             try:
+                query = str(state["messages"][-1].content)
+                context_docs = state["context_docs"]
+                sources = state["extra_data"]["sources"]
+
+                inputs = [{"query": query, "document":doc} for doc in context_docs]
+
+                results = self.__evaluator_chain.batch(
+                    inputs,
+                    config={"max_concurrency": 4},
+                    return_exceptions=True
+                )
+
                 scores = []
                 relevant_docs = []
+                relevant_sources = []
 
-                context_docs = state["context_docs"]
-
-                for doc in context_docs: 
-                    result = self.__evaluator_chain.invoke({
-                        "query": str(state["messages"][-1].content),
-                        "document": doc
-                    })
-
-                    try:
-                        score = float(result.strip())
-                    except ValueError:
-                        score = 0.5
-
+                for doc, result, source in zip(context_docs, results, sources):
+                    if isinstance(result, Exception):
+                        score = 0.0
+                    else:
+                        try:
+                            score = float(result.strip())
+                        except ValueError:
+                            score = 0.0
                     scores.append(score)
-
                     if score >= 0.5:
                         relevant_docs.append(doc)
-
-                avg_score = sum(scores) / len(scores) if scores else 0
-                extra_data = {
-                    **state["extra_data"]
-                }
-
-                if avg_score < 0.5 and state["doc_retries"] < self.__max_doc_retries and len(state["context_docs"] + relevant_docs) < 0:
-                    extra_data["failure_message"] = self.__no_answer_message
+                        relevant_sources.append(source)
 
                 return {
                     "context_docs": relevant_docs,
-                    "relevance_score": avg_score,
-                    "extra_data": extra_data
+                    "extra_data": {
+                        **state["extra_data"],
+                        "sources": relevant_sources
+                    }
                 }
             
             except Exception as e:
@@ -338,12 +339,8 @@ class ChatBotAgent:
 
         def use_primary_model(state: AgentState) -> dict:
             try:
-                query = state["messages"][-1].content
-                context_docs = state["extra_data"]["context_docs"]
-                context = ""
-
-                for doc in context_docs:
-                    context += doc
+                query = state["messages"][0].content
+                context = "\n\n".join(state["context_docs"])
 
                 model_response = self.__primary_rag_chain.invoke({"context": context, "query": query})
 
@@ -371,12 +368,8 @@ class ChatBotAgent:
 
         def use_fallback_model(state: AgentState) -> dict:
             try:
-                query = state["messages"][-1].content
-                context_docs = state["extra_data"]["context_docs"]
-                context = ""
-
-                for doc in context_docs:
-                    context += doc
+                query = state["messages"][0].content
+                context = "\n\n".join(state["context_docs"])
 
                 model_response = self.__fallback_rag_chain.invoke({"context": context, "query": query})
 
@@ -447,7 +440,7 @@ class ChatBotAgent:
             try: 
                 return {
                     "messages": [
-                        AIMessage(content= state["extra_data"]["failure_message"])
+                        AIMessage(content= state["extra_data"].get("failure_message") or self.__no_answer_message)
                     ],
                     "model_used": "",
                     "extra_data": {
@@ -509,17 +502,22 @@ class ChatBotAgent:
                 
                 context_docs = state.get("context_docs")
 
-                if state.get("relevance_score", 0.0) >= 0.5 and len(context_docs) > 0:
-                    return "generate"
-                
-                if state.get("doc_retries", self.__max_doc_retries) < self.__max_doc_retries:
-                    return "rewrite"
-
                 if len(context_docs) > 0:
                     return "generate"
+                elif state.get("doc_retries", self.__max_doc_retries) < self.__max_doc_retries:
+                    return "rewrite"
                 else:
                     return "no_context"
 
+            except:
+                return "error"
+
+        def route_after_rewrite_query(state: AgentState) -> str:
+            try:
+                if state.get("error"):
+                    return "error"
+
+                return "success"
             except:
                 return "error"
 
@@ -576,7 +574,6 @@ class ChatBotAgent:
 
         # Edges
         graph.add_edge(start_key=START,end_key="check_budget")
-        graph.add_edge(start_key="rewrite_query", end_key="get_context")
         graph.add_edge(start_key="handle_error", end_key=END)
 
         # Decision boxes
@@ -608,6 +605,12 @@ class ChatBotAgent:
             "evaluate_context_documents",
             route_after_evaluate_context_documents,
             {"error": "handle_error", "generate": "use_primary_model", "rewrite": "rewrite_query", "no_context": "handle_failures" }
+        )
+
+        graph.add_conditional_edges(
+            "rewrite_query",
+            route_after_rewrite_query,
+            {"error": "handle_error", "success": "get_context"}
         )
 
         graph.add_conditional_edges(
@@ -643,7 +646,6 @@ class ChatBotAgent:
             "retries": 0,
             "doc_retries": 0,
             "k":4,
-            "relevance_score": 0.0,
             "context_docs": list(),
             "model_used": "",
             "extra_data": dict(),

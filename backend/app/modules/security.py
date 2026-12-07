@@ -101,10 +101,12 @@ class PIIDetector:
     PATTERNS = {
         "email": r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b",
 
+        "ssn": r"\b(?!000|666|9\d{2})\d{3}[-\s]?(?!00)\d{2}[-\s]?(?!0000)\d{4}\b",
+
         "phone": r"""
             (?<![\w+])
             (?:
-                (?:\+|00)\s?\d{1,3}
+                (?:\+|00)\s?[1-9]\d{0,2}
                 [\s.-]?
                 (?:\(\d{1,4}\)[\s.-]?)?
                 \d{2,4}(?:[\s.-]?\d{2,4}){1,4} 
@@ -114,8 +116,6 @@ class PIIDetector:
             )
             (?!\w)
         """,
-
-        "ssn": r"\b(?!000|666|9\d{2})\d{3}[-\s]?(?!00)\d{2}[-\s]?(?!0000)\d{4}\b",
 
         "credit_card": r"\b(?:\d{4}[-\s]?){3}\d{4}\b|\b3[47]\d{2}[-\s]?\d{6}[-\s]?\d{5}\b",
     }
@@ -217,7 +217,7 @@ class OutputValidator:
 
         if pii_found:
             output = self.__pii_detector.mask(output)
-            warnings.append(f"PII masked: {pii_found.keys()}")
+            warnings.append(f"PII masked: {list(pii_found.keys())}")
 
         return  output, warnings
 

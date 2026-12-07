@@ -1,4 +1,5 @@
 import re
+from pathlib import Path
 from unittest.mock import MagicMock, call
 
 import pytest
@@ -15,19 +16,75 @@ BLOCK_MESSAGE = "[Response blocked: potentially harmful content]"
 INJECTION_REASON = "Blocked: Potential Prompt Injection Detected"
 REDACTED = "[SECRET REDACTED]"
 
-## These are fake dummy keys
-AWS_KEY = "test_aws_access_key_placeholder"
-AWS_SESSION_KEY = "test_aws_session_token_placeholder"
-OPENAI_KEY = "test_openai_key_placeholder"
-OPENAI_PROJECT_KEY = "test_openai_project_key_placeholder"
-ANTHROPIC_KEY = "test_anthropic_key_placeholder"
-GITHUB_TOKEN = "test_github_token_placeholder"
-SLACK_TOKEN = "test_slack_bot_token_placeholder"
-GOOGLE_KEY = "test_google_api_key_placeholder"
-STRIPE_LIVE_KEY = "test_stripe_live_key_placeholder"
-STRIPE_TEST_KEY = "test_stripe_test_key_placeholder"
-JWT = "test_jwt_token_placeholder"
-BEARER = "Bearer test_bearer_token_placeholder"
+# ---------------------------------------------------------------------------
+# Bogus credentials. Every value is assembled at runtime from short fragments
+# so that no complete key-shaped string appears in this file's source (which
+# keeps GitHub secret scanning quiet). They are not real and never were.
+# ---------------------------------------------------------------------------
+AWS_KEY = "AKIA" + "FAKE" * 4
+AWS_KEY_2 = "AKIA" + "NOPE" * 4
+AWS_SESSION_KEY = "ASIA" + "FAKE" * 4
+OPENAI_KEY = "sk-" + "BOGUS" * 5
+OPENAI_PROJECT_KEY = "sk-" + "proj-" + "BOGUS" * 5
+ANTHROPIC_KEY = "sk-" + "ant-" + "BOGUS" * 5
+GITHUB_TOKEN = "ghp_" + "BOGUS" * 8
+SLACK_TOKEN = "xoxb-" + "0000-BOGUS-0000"
+GOOGLE_KEY = "AIza" + "BOGUS" * 7
+STRIPE_LIVE_KEY = "sk_" + "live_" + "BOGUS" * 4
+STRIPE_TEST_KEY = "sk_" + "test_" + "BOGUS" * 4
+JWT = ".".join(["eyJ" + "BOGUS" * 3, "BOGUS" * 3, "BOGUS" * 3])
+AUTH_HEADER = "Bearer " + "BOGUS" * 5
+
+
+def private_key_header(kind=""):
+    label = kind + " " if kind else ""
+    return "-----BEGIN " + label + "PRIVATE KEY-----"
+
+
+PRIVATE_KEY_RSA = private_key_header("RSA")
+PRIVATE_KEY_PLAIN = private_key_header()
+PRIVATE_KEY_OPENSSH = private_key_header("OPENSSH")
+
+
+def make_db_url(scheme, host):
+    return scheme + "://" + "bogususer" + ":" + "boguspass" + "@" + host
+
+
+DB_URLS = [
+    make_db_url("mysql", "db1.invalid:3306/shop"),
+    make_db_url("redis", "cache.invalid:6379/0"),
+    make_db_url("postgresql", "db2.invalid:5432/app"),
+    make_db_url("postgres", "db3.invalid/app"),
+    make_db_url("mongodb+srv", "cluster.invalid/app"),
+    make_db_url("amqp", "queue.invalid:5672/"),
+]
+
+# Host chosen so "boguspass@db.example.com" would look like an email address
+EMAIL_LIKE_DB_URL = make_db_url("postgresql", "db.example.com:5432/app")
+
+SECRET_CASES = [
+    pytest.param("aws_access_key", AWS_KEY, id="aws_access_key"),
+    pytest.param("aws_access_key", AWS_SESSION_KEY, id="aws_session_key"),
+    pytest.param("openai_anthropic_key", OPENAI_KEY, id="openai_key"),
+    pytest.param("openai_anthropic_key", OPENAI_PROJECT_KEY, id="openai_project_key"),
+    pytest.param("openai_anthropic_key", ANTHROPIC_KEY, id="anthropic_key"),
+    pytest.param("github_token", GITHUB_TOKEN, id="github_token"),
+    pytest.param("slack_token", SLACK_TOKEN, id="slack_token"),
+    pytest.param("google_api_key", GOOGLE_KEY, id="google_api_key"),
+    pytest.param("stripe_key", STRIPE_LIVE_KEY, id="stripe_live_key"),
+    pytest.param("stripe_key", STRIPE_TEST_KEY, id="stripe_test_key"),
+    pytest.param("jwt", JWT, id="jwt"),
+    pytest.param("private_key_block", PRIVATE_KEY_RSA, id="private_key_rsa"),
+    pytest.param("private_key_block", PRIVATE_KEY_PLAIN, id="private_key_plain"),
+    pytest.param("private_key_block", PRIVATE_KEY_OPENSSH, id="private_key_openssh"),
+    pytest.param("bearer_token", AUTH_HEADER, id="bearer_mixed_case"),
+    pytest.param("bearer_token", "bearer " + "a" * 24, id="bearer_lower_case"),
+    pytest.param("bearer_token", "BEARER " + "A" * 24 + "==", id="bearer_with_padding"),
+    *[
+        pytest.param("db_connection_string", url, id=f"db_connection_string_{index}")
+        for index, url in enumerate(DB_URLS)
+    ],
+]
 
 
 def wrap(value):
@@ -202,6 +259,7 @@ class TestPIIDetectorDetect:
             "+1 555 123 4567",
             "+61 412 345 678",
             "+61412345678",
+            "0044 20 7946 0958",
         ],
     )
     def test_detects_phone_numbers(self, detector, number):
@@ -275,6 +333,7 @@ class TestPIIDetectorMask:
             "+1 555 123 4567",
             "+61 412 345 678",
             "+61412345678",
+            "0044 20 7946 0958",
         ],
     )
     def test_mask_phone(self, detector, number):
@@ -354,34 +413,7 @@ class TestOutputValidatorClean:
 
 
 class TestOutputValidatorSecrets:
-    @pytest.mark.parametrize(
-        "name, secret",
-        [
-            ("aws_access_key", AWS_KEY),
-            ("aws_access_key", AWS_SESSION_KEY),
-            ("openai_anthropic_key", OPENAI_KEY),
-            ("openai_anthropic_key", OPENAI_PROJECT_KEY),
-            ("openai_anthropic_key", ANTHROPIC_KEY),
-            ("github_token", GITHUB_TOKEN),
-            ("slack_token", SLACK_TOKEN),
-            ("google_api_key", GOOGLE_KEY),
-            ("stripe_key", STRIPE_LIVE_KEY),
-            ("stripe_key", STRIPE_TEST_KEY),
-            ("jwt", JWT),
-            ("private_key_block", "-----BEGIN RSA PRIVATE KEY-----"),
-            ("private_key_block", "-----BEGIN PRIVATE KEY-----"),
-            ("private_key_block", "-----BEGIN OPENSSH PRIVATE KEY-----"),
-            ("bearer_token", BEARER),
-            ("bearer_token", "bearer " + "a" * 24),
-            ("bearer_token", "BEARER " + "A" * 24 + "=="),
-            ("db_connection_string", "mysql://127.0.0.1:3306/shop"),
-            ("db_connection_string", "redis://10.0.0.5:6379/0"),
-            ("db_connection_string", "postgresql://db.internal:5432/app"),
-            ("db_connection_string", "postgres://host.example.com/db"),
-            ("db_connection_string", "mongodb+srv://cluster0.mongodb.net/db"),
-            ("db_connection_string", "amqp://rabbit.local:5672/"),
-        ],
-    )
+    @pytest.mark.parametrize("name, secret", SECRET_CASES)
     def test_secret_is_redacted(self, validator, name, secret):
         output, warnings = validator.validate(wrap(secret))
         assert output == wrap(REDACTED)
@@ -390,8 +422,8 @@ class TestOutputValidatorSecrets:
     @pytest.mark.parametrize(
         "name, secret",
         [
-            ("aws_access_key", AWS_KEY.lower()),
-            ("private_key_block", "-----begin rsa private key-----"),
+            pytest.param("aws_access_key", AWS_KEY.lower(), id="aws_lower_case"),
+            pytest.param("private_key_block", PRIVATE_KEY_RSA.lower(), id="private_key_lower_case"),
         ],
     )
     def test_secret_patterns_are_case_insensitive(self, validator, name, secret):
@@ -400,11 +432,11 @@ class TestOutputValidatorSecrets:
         assert warnings == [f"Secret redacted in output: {name} (x1)"]
 
     def test_connection_string_with_email_like_credentials_is_not_reported_as_pii(self, validator):
-        output, warnings = validator.validate(wrap("postgresql://admin:hunter2@db.internal:5432/app"))
+        output, warnings = validator.validate(wrap(EMAIL_LIKE_DB_URL))
         assert output == wrap(REDACTED)
         assert pii_warnings(warnings) == []
-        assert "hunter2" not in output
-        assert "db.internal" not in output
+        assert "boguspass" not in output
+        assert "db.example.com" not in output
 
     @pytest.mark.parametrize(
         "text",
@@ -413,7 +445,7 @@ class TestOutputValidatorSecrets:
             "sk-short",
             "ghp_" + "a" * 35,
             "AIza" + "b" * 34,
-            "pk_live_" + "a" * 24,
+            "pk_" + "live_" + "a" * 24,
             "xoxb-short",
             "bearer of bad news",
             "Bearer abc",
@@ -424,8 +456,7 @@ class TestOutputValidatorSecrets:
         assert validator.validate(wrap(text)) == (wrap(text), [])
 
     def test_counts_multiple_secrets_of_same_type(self, validator):
-        text = f"{AWS_KEY} and AKIAABCDEFGHIJKLMNOP"
-        output, warnings = validator.validate(text)
+        output, warnings = validator.validate(f"{AWS_KEY} and {AWS_KEY_2}")
         assert output == f"{REDACTED} and {REDACTED}"
         assert warnings == ["Secret redacted in output: aws_access_key (x2)"]
 
@@ -438,7 +469,7 @@ class TestOutputValidatorSecrets:
         ]
 
     def test_private_key_header_is_redacted_in_full_block(self, validator):
-        block = "-----BEGIN RSA PRIVATE KEY-----\nMIIEabc\n-----END RSA PRIVATE KEY-----"
+        block = PRIVATE_KEY_RSA + "\nMIIEabc\n" + "-----END RSA PRIVATE KEY-----"
         output, warnings = validator.validate(block)
         assert "BEGIN" not in output
         assert REDACTED in output
@@ -682,6 +713,10 @@ class TestOutputValidatorConfiguration:
             "system_prompt_leak",
         }
 
+    def test_every_secret_category_has_a_redaction_case(self):
+        covered = {case.values[0] for case in SECRET_CASES}
+        assert covered == set(OutputValidator.SECRET_PATTERNS) - {"credential_assignment"}
+
 
 class TestSecurityPipelineCheckInput:
     def test_clean_input_passes_unchanged(self, pipeline):
@@ -788,7 +823,7 @@ class TestSecurityPipelineCheckOutput:
         )
 
     def test_connection_string_is_redacted_as_secret(self, pipeline):
-        assert pipeline.check_output(wrap("postgresql://admin:hunter2@db.internal:5432/app")) == (
+        assert pipeline.check_output(wrap(EMAIL_LIKE_DB_URL)) == (
             wrap(REDACTED),
             ["Secret redacted in output: db_connection_string (x1)"],
         )
@@ -908,3 +943,19 @@ class TestSecurityPipelineWiring:
         sanitizer_cls.assert_called_once_with()
         detector_cls.assert_called_once_with()
         validator_cls.assert_called_once_with()
+
+
+class TestRepositoryHygiene:
+    def test_source_has_no_key_shaped_literals(self):
+        """
+        Guard against pasting a complete key-shaped string into this file, which would be
+        flagged by GitHub secret scanning. credential_assignment is skipped because its
+        tests need readable literals such as 'password: hunter22'.
+        """
+        source = Path(__file__).read_text(encoding="utf-8")
+        for name, pattern in OutputValidator.SECRET_PATTERNS.items():
+            if name == "credential_assignment":
+                continue
+            assert re.search(pattern, source, re.IGNORECASE) is None, (
+                f"a complete {name} literal appears in the test file; build it from fragments instead"
+            )
