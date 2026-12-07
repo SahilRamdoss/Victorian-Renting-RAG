@@ -12,6 +12,7 @@ export async function POST(req: NextRequest) {
     }
 
     const query = body.query;
+    const thread_id = typeof body.thread_id === "string" && body.thread_id ? body.thread_id : null;
 
     if (typeof query !=="string" || !query.trim()) {
         return NextResponse.json({error: "Query is required!"}, {status: 400})
@@ -21,7 +22,7 @@ export async function POST(req: NextRequest) {
         const res = await fetch(`${API_URL}/chat`, {
             method: "POST",
             headers: { "Content-Type" : "application/json" },
-            body: JSON.stringify({query}),
+            body: JSON.stringify({ query, thread_id }),
             signal: AbortSignal.timeout(60000),
         })
 

@@ -54,9 +54,7 @@ class ChatBotAgent:
         ####################
         # Memory settings
         ####################
-        # Max number of previous messages kept in the stored conversation state
         self.__max_history_messages = self.__settings.max_history_messages
-        # Max number of tokens of history that is sent to any LLM prompt
         self.__max_history_tokens = self.__settings.max_history_tokens
 
         ####################
@@ -183,7 +181,7 @@ class ChatBotAgent:
         ####################
         # Dependencies
         ####################
-        self.__budgeter = TokenBudget(5000)
+        self.__budgeter = TokenBudget(self.__settings.max_tokens_per_request)
         self.__security_pipeline = SecurityPipeline()
         self.__cache = CachingLayer()
 
@@ -403,7 +401,7 @@ class ChatBotAgent:
                         except ValueError:
                             score = 0.0
                     scores.append(score)
-                    if score >= 0.5:
+                    if score >= 0.8:
                         relevant_docs.append(doc)
                         relevant_sources.append(source)
 

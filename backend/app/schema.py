@@ -10,6 +10,7 @@ class UserQuery(BaseModel):
         description="The user's message to the chatbot"
     )
     thread_id: Optional[UUID] = Field(
+        default=None,
         description="Conversation thread ID"
     )
 

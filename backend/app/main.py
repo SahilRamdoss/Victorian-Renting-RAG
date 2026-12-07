@@ -62,8 +62,8 @@ os.environ["LANGSMITH_PROJECT"] = "victorian-rental-rag-chatbot"
 @app.post("/chat", response_model=ChatbotResponse)
 @limiter.limit(get_settings().rate_limit)
 def query_chatbot(request: Request,  response: Response, user_query: UserQuery, db: Annotated[Session, Depends(get_db)]):
+    thread_id = str(user_query.thread_id or uuid4())
     try: 
-        thread_id = str(user_query.thread_id or uuid4())
         return chatbot.invoke(db=db, query=user_query.query, thread_id=thread_id)
     except Exception as e:
         return ChatbotResponse(

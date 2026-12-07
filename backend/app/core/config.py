@@ -16,8 +16,9 @@ class Settings(BaseSettings):
     max_retries: int = 3
     max_doc_retries: int = 2
     max_primary_model_retries: int = 2
-    max_history_messages: int = 20
-    max_history_tokens: int = 1500
+    max_history_messages: int = 5
+    max_tokens_per_request: int = 5000
+    max_history_tokens: int = max_history_messages * max_tokens_per_request
 
     # Langsmith
     langchain_tracing: bool = True
