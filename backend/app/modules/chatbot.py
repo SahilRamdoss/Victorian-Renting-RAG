@@ -1,5 +1,5 @@
 from langchain_openai import ChatOpenAI
-from langchain_core.prompts import ChatPromptTemplate
+from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 from langchain_core.output_parsers import StrOutputParser
 from sqlalchemy.orm import Session, selectinload
 from app.models import Chunk
@@ -7,8 +7,10 @@ from app.schema import ChatbotResponse
 from sqlalchemy import select
 from app.modules.tokenbudget import TokenBudget
 from typing import TypedDict, Annotated, Optional
-from langchain_core.messages import AIMessage, HumanMessage, BaseMessage
+from langchain_core.messages import AIMessage, HumanMessage, BaseMessage, RemoveMessage, trim_messages
+from langchain_core.messages.utils import count_tokens_approximately
 from langgraph.graph.message import add_messages
+from langgraph.checkpoint.memory import InMemorySaver
 from app.core.config import get_settings
 from langgraph.graph import StateGraph
 from app.modules.security import SecurityPipeline
@@ -22,6 +24,9 @@ from langchain_core.runnables import RunnableConfig
 
 class AgentState(TypedDict):
     messages: Annotated[list[BaseMessage], add_messages]
+    query: str
+    standalone_query: str
+    retrieval_query: str
     retries: int
     doc_retries: int
     k: int
@@ -45,6 +50,12 @@ class ChatBotAgent:
         self.__max_doc_retries = self.__settings.max_doc_retries
         self.__max_primary_model_retries = self.__settings.max_primary_model_retries
         self.__no_answer_message = "I cannot answer this question reliably. The following website may contain useful information (https://www.consumer.vic.gov.au/housing/renting). Otherwise you can try contacting Consumer Affairs Victoria at https://www.consumer.vic.gov.au/contact-us"
+
+        ####################
+        # Memory settings
+        ####################
+        self.__max_history_messages = self.__settings.max_history_messages
+        self.__max_history_tokens = self.__settings.max_history_tokens
 
         ####################
         # Embedder
@@ -102,6 +113,7 @@ class ChatBotAgent:
                 If the context does not contain sufficient information to answer the question reliably, reply: '{self.__no_answer_message}'.
                 
                 """),
+            MessagesPlaceholder("history"),
             ("user", """
                 Use the following context to answer the question.
 
@@ -148,10 +160,28 @@ class ChatBotAgent:
             """)
         ])
 
+        self.__condense_prompt = ChatPromptTemplate.from_messages([
+            ("system", """
+                You are a query rewriter for a RAG Chatbot for the rental laws/rights in Victoria, Australia.
+
+                Given the chat history and the latest user question, rewrite the latest question as a standalone question
+                that can be understood without the chat history (resolve pronouns and references such as "it", "that", "what about bonds").
+
+                Do NOT answer the question.
+                If the question is already standalone, return it unchanged.
+                Output ONLY the standalone question, NOTHING ELSE!
+            """),
+            MessagesPlaceholder("history"),
+            ("human", """
+                Latest question: {query}
+                Standalone question:
+            """)
+        ])
+
         ####################
         # Dependencies
         ####################
-        self.__budgeter = TokenBudget(5000)
+        self.__budgeter = TokenBudget(self.__settings.max_tokens_per_request)
         self.__security_pipeline = SecurityPipeline()
         self.__cache = CachingLayer()
 
@@ -162,8 +192,32 @@ class ChatBotAgent:
         self.__fallback_rag_chain = self.__generator_prompt | self.__fallback_generator | StrOutputParser()
         self.__evaluator_chain = self.__evaluator_prompt | self.__evaluator_model | StrOutputParser()
         self.__rewriter_chain = self.__rewriter_prompt | self.__rewriter_model | StrOutputParser()
+        self.__condense_chain = self.__condense_prompt | self.__rewriter_model | StrOutputParser()
 
-        self.__graph = self.__build_graph().compile()
+        ####################
+        # Memory (short-term, per thread)
+        ####################
+        self.__checkpointer = InMemorySaver()
+
+        self.__graph = self.__build_graph().compile(checkpointer=self.__checkpointer)
+
+
+    def __history_window(self, state: AgentState) -> list[BaseMessage]:
+        """Previous conversation turns (excluding the current question) trimmed to the history token budget"""
+        previous_messages = state["messages"][:-1]
+
+        if not previous_messages:
+            return []
+
+        return trim_messages(
+            previous_messages,
+            strategy="last",
+            max_tokens=self.__max_history_tokens,
+            token_counter=count_tokens_approximately,
+            start_on="human",
+            end_on=("ai",),
+            include_system=False
+        )
 
 
     def __build_graph(self):
@@ -171,10 +225,27 @@ class ChatBotAgent:
         ######################
         # NODES
         ######################
+        def prune_history(state: AgentState) -> dict:
+            """Cap the size of the stored conversation (previous messages + the new question)"""
+            try:
+                messages = state["messages"]
+                keep = self.__max_history_messages + 1
+
+                if len(messages) <= keep:
+                    return {}
+
+                return {
+                    "messages": [RemoveMessage(id=str(m.id)) for m in messages[:-keep] if m.id is not None]
+                }
+            except Exception as e:
+                return {
+                    "error": str(e)
+                }
+
         def check_budget(state: AgentState) -> dict:
             """Check if query is out of budget"""
             try:
-                within_bugdet, token_count = self.__budgeter.check_budget(str(state["messages"][0].content))
+                within_bugdet, token_count = self.__budgeter.check_budget(str(state["query"]))
                 extra_data: dict = {
                     "within_budget": within_bugdet
                 }
@@ -194,7 +265,7 @@ class ChatBotAgent:
         def input_security_check(state: AgentState) -> dict:
             """Check if query is safe to process"""
             try:
-                safe, cleaned, warnings = self.__security_pipeline.check_input(str(state["messages"][0].content))
+                safe, cleaned, warnings = self.__security_pipeline.check_input(str(state["query"]))
 
                 extra_data: dict = {
                     **state["extra_data"],
@@ -206,8 +277,35 @@ class ChatBotAgent:
                     extra_data["failure_message"] = "Unsafe content has been detected in the query. Kindly check the query and remove them."
 
                 return {
-                    "messages": [HumanMessage(content=cleaned, id=state["messages"][0].id)],
+                    "messages": [HumanMessage(content=cleaned, id=state["messages"][-1].id)],
+                    "query": cleaned,
                     "extra_data": extra_data
+                }
+
+            except Exception as e:
+                return {
+                    "error": str(e)
+                }
+
+        def condense_query(state: AgentState) -> dict:
+            """Turn the latest question into a standalone question using the conversation history"""
+            try:
+                query = str(state["query"])
+                history = self.__history_window(state)
+
+                # First turn (or no usable history): no need for an LLM call
+                if not history:
+                    return {
+                        "standalone_query": query,
+                        "retrieval_query": query
+                    }
+
+                result = self.__condense_chain.invoke({"history": history, "query": query}).strip()
+                standalone_query = result or query
+
+                return {
+                    "standalone_query": standalone_query,
+                    "retrieval_query": standalone_query
                 }
 
             except Exception as e:
@@ -218,7 +316,7 @@ class ChatBotAgent:
         def check_cache(state: AgentState) -> dict:
             """Check if a response for the query has been cached"""
             try:
-                cached_entry = self.__cache.get(str(state["messages"][0].content))
+                cached_entry = self.__cache.get(str(state["standalone_query"]))
 
                 if cached_entry:
                     cached_response, cached_sources = cached_entry
@@ -240,7 +338,7 @@ class ChatBotAgent:
 
         def get_context(state: AgentState, config: RunnableConfig) -> dict:
             try:
-                query = str(state["messages"][-1].content)
+                query = str(state["retrieval_query"])
                 search_vector = self.__embedder.embed_query(query)
                 context_docs: list[str] = list()
                 sources:list[str] = list()
@@ -278,7 +376,7 @@ class ChatBotAgent:
 
         def evaluate_context_documents(state: AgentState) -> dict:
             try:
-                query = str(state["messages"][-1].content)
+                query = str(state["retrieval_query"])
                 context_docs = state["context_docs"]
                 sources = state["extra_data"]["sources"]
 
@@ -303,7 +401,7 @@ class ChatBotAgent:
                         except ValueError:
                             score = 0.0
                     scores.append(score)
-                    if score >= 0.5:
+                    if score >= 0.8:
                         relevant_docs.append(doc)
                         relevant_sources.append(source)
 
@@ -311,7 +409,8 @@ class ChatBotAgent:
                     "context_docs": relevant_docs,
                     "extra_data": {
                         **state["extra_data"],
-                        "sources": relevant_sources
+                        "sources": relevant_sources,
+                        "scores": scores
                     }
                 }
             
@@ -322,13 +421,13 @@ class ChatBotAgent:
 
         def rewrite_query(state: AgentState) -> dict:
             try:
-                query = str(state["messages"][0].content)
+                query = str(state["standalone_query"])
                 doc_retries = state.get("doc_retries", 0)
 
                 result = self.__rewriter_chain.invoke({"query": query}).strip()
 
                 return {
-                    "messages": [AIMessage(content=result)],
+                    "retrieval_query": result,
                     "doc_retries": doc_retries + 1,
                 }
 
@@ -339,10 +438,11 @@ class ChatBotAgent:
 
         def use_primary_model(state: AgentState) -> dict:
             try:
-                query = state["messages"][0].content
+                query = state["query"]
                 context = "\n\n".join(state["context_docs"])
+                history = self.__history_window(state)
 
-                model_response = self.__primary_rag_chain.invoke({"context": context, "query": query})
+                model_response = self.__primary_rag_chain.invoke({"history": history, "context": context, "query": query})
 
                 return {
                     "messages": [AIMessage(content=model_response)],
@@ -368,10 +468,11 @@ class ChatBotAgent:
 
         def use_fallback_model(state: AgentState) -> dict:
             try:
-                query = state["messages"][0].content
+                query = state["query"]
                 context = "\n\n".join(state["context_docs"])
+                history = self.__history_window(state)
 
-                model_response = self.__fallback_rag_chain.invoke({"context": context, "query": query})
+                model_response = self.__fallback_rag_chain.invoke({"history": history, "context": context, "query": query})
 
                 return {
                     "messages": [AIMessage(content=model_response)],
@@ -403,7 +504,7 @@ class ChatBotAgent:
                 try:
                     if not warnings:
                         self.__cache.set(
-                            str(state["messages"][0].content),
+                            str(state["standalone_query"]),
                             validated_output,
                             state["extra_data"].get("sources") or [""],
                         )
@@ -456,6 +557,15 @@ class ChatBotAgent:
         #######################
         # DECISION BOXES
         #######################
+        def route_after_prune_history(state: AgentState) -> str:
+            try:
+                if state.get("error"):
+                    return "error"
+
+                return "check_budget"
+            except:
+                return "error"
+
         def route_after_check_budget(state:AgentState) -> str:
             try: 
                 if state.get("error") is None:
@@ -474,6 +584,15 @@ class ChatBotAgent:
                     return "not_safe"
                 return "error"
             except Exception:
+                return "error"
+
+        def route_after_condense_query(state: AgentState) -> str:
+            try:
+                if state.get("error"):
+                    return "error"
+
+                return "success"
+            except:
                 return "error"
 
         def route_after_check_cache(state: AgentState) -> str:
@@ -560,8 +679,10 @@ class ChatBotAgent:
         graph = StateGraph(AgentState)
 
         # Nodes
+        graph.add_node("prune_history", prune_history)
         graph.add_node("check_budget", check_budget)
         graph.add_node("input_security_check", input_security_check)
+        graph.add_node("condense_query", condense_query)
         graph.add_node("check_cache", check_cache)
         graph.add_node("get_context", get_context)
         graph.add_node("evaluate_context_documents", evaluate_context_documents)
@@ -573,10 +694,17 @@ class ChatBotAgent:
         graph.add_node("handle_error", handle_error)
 
         # Edges
-        graph.add_edge(start_key=START,end_key="check_budget")
+        graph.add_edge(start_key=START,end_key="prune_history")
         graph.add_edge(start_key="handle_error", end_key=END)
 
         # Decision boxes
+        graph.add_conditional_edges(
+            "prune_history",
+            route_after_prune_history,
+            {"error": "handle_error", "check_budget": "check_budget"}
+        )
+
+
         graph.add_conditional_edges(
             "check_budget",
             route_after_check_budget,
@@ -586,7 +714,13 @@ class ChatBotAgent:
         graph.add_conditional_edges(
             "input_security_check",
             route_after_input_security_check,
-            {"safe": "check_cache", "not_safe": "handle_failures", "error": "handle_error"}
+            {"safe": "condense_query", "not_safe": "handle_failures", "error": "handle_error"}
+        )
+
+        graph.add_conditional_edges(
+            "condense_query",
+            route_after_condense_query,
+            {"success": "check_cache", "error": "handle_error"}
         )
 
         graph.add_conditional_edges(
@@ -640,9 +774,14 @@ class ChatBotAgent:
         return graph
 
     @traceable(name="ChatBotAgent", process_inputs=lambda inputs: {"query": inputs.get("query")})
-    def invoke(self, query: str, db:Session) -> ChatbotResponse:
+    def invoke(self, query: str, db:Session, thread_id: str) -> ChatbotResponse:
+        # Every per-turn field is reset on each call, because the checkpointer
+        # restores the previous turn's state for the same thread_id.
         result = self.__graph.invoke(input = {
             "messages": [HumanMessage(content=query)],
+            "query": query,
+            "standalone_query": "",
+            "retrieval_query": "",
             "retries": 0,
             "doc_retries": 0,
             "k":4,
@@ -654,7 +793,8 @@ class ChatBotAgent:
         },
         config={
             "configurable":{
-                "db":db
+                "db":db,
+                "thread_id": thread_id
             }
         })
 
@@ -669,7 +809,8 @@ class ChatBotAgent:
             sources=sources,
             model_used=result.get("model_used"),
             error=result.get("error"),
-            warnings= result["extra_data"]["warnings"] if "warnings" in result["extra_data"] else None
+            warnings= result["extra_data"]["warnings"] if "warnings" in result["extra_data"] else None,
+            thread_id=thread_id
         )
 
     def get_cache_stats(self):
