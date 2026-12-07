@@ -16,6 +16,7 @@ from app.schema import ChatbotResponse, UserQuery, HealthResponse
 from app.core.config import get_settings
 import os
 from app.modules.monitoring import get_logger
+from uuid import uuid4
 
 
 
@@ -62,14 +63,16 @@ os.environ["LANGSMITH_PROJECT"] = "victorian-rental-rag-chatbot"
 @limiter.limit(get_settings().rate_limit)
 def query_chatbot(request: Request,  response: Response, user_query: UserQuery, db: Annotated[Session, Depends(get_db)]):
     try: 
-        return chatbot.invoke(db=db, query=user_query.query)
+        thread_id = str(user_query.thread_id or uuid4())
+        return chatbot.invoke(db=db, query=user_query.query, thread_id=thread_id)
     except Exception as e:
         return ChatbotResponse(
             response= "I'm sorry. I'm having trouble processing your request right now. Please try again in a moment.",
             sources= set(""),
             model_used= "",
             error=str(e),
-            warnings=None
+            warnings=None,
+            thread_id=thread_id
         )
 
 @app.get("/health", response_model=HealthResponse)

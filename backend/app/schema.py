@@ -1,5 +1,6 @@
 from pydantic import BaseModel, Field
 from typing import Optional
+from uuid import UUID
 
 class UserQuery(BaseModel):
     query: str = Field(
@@ -8,8 +9,7 @@ class UserQuery(BaseModel):
         max_length=10000,
         description="The user's message to the chatbot"
     )
-    thread_id: str = Field(
-        default="default",
+    thread_id: Optional[UUID] = Field(
         description="Conversation thread ID"
     )
 
@@ -19,6 +19,7 @@ class ChatbotResponse(BaseModel):
     model_used: Optional[str]
     error: Optional[str]
     warnings: Optional[list[str]]
+    thread_id: Optional[str]
 
 class HealthResponse(BaseModel):
     """Health check Response"""
