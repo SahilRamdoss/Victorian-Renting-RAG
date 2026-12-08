@@ -1,5 +1,10 @@
 from langchain_text_splitters import HTMLSemanticPreservingSplitter
 from langchain_core.documents import Document
+from langchain_classic.prompts import ChatPromptTemplate
+from langchain_core.output_parsers import StrOutputParser
+from langchain_openai import ChatOpenAI
+from pydantic import SecretStr
+from app.core.config import get_settings
 from bs4 import BeautifulSoup
 import re
 
@@ -24,6 +29,47 @@ class Ingester:
             preserve_links=False,
         )
 
+        self.__settings = get_settings()
+        # Model used to provide the context for contextual retrieval
+        self.__context_summarizer_model = ChatOpenAI(
+            model="gpt-5.4-nano",
+            temperature=0.3,
+            max_retries=1,
+            api_key=SecretStr(self.__settings.openai_api_key)
+        )
+
+        self.__context_summarizer_prompt = ChatPromptTemplate.from_messages([
+            ("system", """
+                You are an agent in a RAG system responsible for generating the context of a chunk based on the
+                document.
+
+                Your job is to give a short succinct context to situate this chunk within the overall document 
+                for the purposes of improving search retrieval of the chunk.
+
+                A useful contextual description is one which is concise, chunk-specific, grounded in the source document,
+                retrieval-oriented and complement the missing information in the chunk.
+
+                Resolve anything it leaves unclear, such as pronouns, acronyms, or unnamed products, people, or 
+                dates. Use only facts from the document, and don't repeat what the chunk already says.
+
+                YOU ALWAYS ANSWER ONLY WITH THE SUCCINCT CONTEXT AND NOTHING ELSE!
+            """),
+            ("human", f"""
+                <document>
+                {{document}}
+                </document>
+
+                Here is the chunk we want to situate in the document:
+
+                <chunk>
+                {{chunk}}
+                </chunk>
+
+            """)
+        ])
+
+        self.__context_summarizer_chain = self.__context_summarizer_prompt | self.__context_summarizer_model | StrOutputParser()
+
     def create_chunks(self,html: str, url:str) -> list[Document]:
         # Extract tables separately
         table_docs, soup = self.__extract_table_docs(html, url)
@@ -41,8 +87,34 @@ class Ingester:
         self.__post_process_header_tags(cleaned_semantic_chunks)
         # Add the extracted table chunks
         cleaned_semantic_chunks.extend(table_docs)
+        # Embed the document context in every chunk
+        self.__embed_document_context(html, cleaned_semantic_chunks)
 
         return cleaned_semantic_chunks
+
+    def __embed_document_context(self, html, cleaned_semantic_chunks):
+        soup = BeautifulSoup(html, "html.parser")
+
+        body = soup.body
+
+        if not body:
+            return ""
+
+        body_text = body.get_text(separator=" ", strip=True)
+
+        inputs = [{"document": body_text, "chunk": chunk.page_content} for chunk in cleaned_semantic_chunks]
+
+        contexts = self.__context_summarizer_chain.batch(
+            inputs,
+            config={"max_concurrency": 4},
+            return_exceptions=True
+        )
+
+        for context, chunk in zip(contexts, cleaned_semantic_chunks):
+            if isinstance(context, Exception):
+                print(f"Context generation failed: {context}")
+                continue
+            chunk.page_content = f"{context} {chunk.page_content}"
 
 
     def __clean(self, text):
