@@ -338,7 +338,7 @@ class ChatBotAgent:
 
         def get_context(state: AgentState, config: RunnableConfig) -> dict:
             try:
-                query = str(state["retrieval_query"])
+                query = str(state["standalone_query"])
                 search_vector = self.__embedder.embed_query(query)
                 context_docs: list[str] = list()
                 sources:list[str] = list()
