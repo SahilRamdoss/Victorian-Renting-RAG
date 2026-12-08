@@ -76,13 +76,18 @@ def run_ingestion():
     log.info("Ingestion finished")
 
 if __name__ == "__main__":
-    scheduler = BlockingScheduler(timezone=MELBOURNE)
-    scheduler.add_job(
-        run_ingestion,
-        CronTrigger(day_of_week="sun", hour=3, minute=0),
-        # next_run_time= datetime.now(MELBOURNE),
-        max_instances=1,
-        coalesce=True,
-    )
+    import sys
 
-    scheduler.start()
+    if "--once" in sys.argv:
+        run_ingestion()
+    else:
+        scheduler = BlockingScheduler(timezone=MELBOURNE)
+        scheduler.add_job(
+            run_ingestion,
+            CronTrigger(day_of_week="sun", hour=3, minute=0),
+            # next_run_time= datetime.now(MELBOURNE),
+            max_instances=1,
+            coalesce=True,
+        )
+
+        scheduler.start()

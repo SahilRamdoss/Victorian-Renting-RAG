@@ -401,7 +401,7 @@ class ChatBotAgent:
                         except ValueError:
                             score = 0.0
                     scores.append(score)
-                    if score >= 0.8:
+                    if score >= 0.7:
                         relevant_docs.append(doc)
                         relevant_sources.append(source)
 
