@@ -376,7 +376,7 @@ class ChatBotAgent:
 
         def evaluate_context_documents(state: AgentState) -> dict:
             try:
-                query = str(state["retrieval_query"])
+                query = str(state["standalone_query"])
                 context_docs = state["context_docs"]
                 sources = state["extra_data"]["sources"]
 
