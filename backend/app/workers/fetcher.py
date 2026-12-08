@@ -6,7 +6,7 @@ from zoneinfo import ZoneInfo
 
 from apscheduler.schedulers.blocking import BlockingScheduler
 from apscheduler.triggers.cron import CronTrigger
-from datetime import datetime
+# from datetime import datetime
 
 from datetime import date
 import xml.etree.ElementTree as ET
@@ -86,7 +86,7 @@ if __name__ == "__main__":
         scheduler.add_job(
             run_ingestion,
             CronTrigger(day_of_week="sun", hour=3, minute=0),
-            next_run_time= datetime.now(MELBOURNE),
+            # next_run_time= datetime.now(MELBOURNE),
             max_instances=1,
             coalesce=True,
         )
