@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 
-const API_URL = process.env.API_URL ?? "http://localhost:8001";
+const API_URL = process.env.API_URL ?? "http://localhost:8000";
 
 export async function POST(req: NextRequest) {
     let body;
