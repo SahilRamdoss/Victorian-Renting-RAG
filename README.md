@@ -439,7 +439,7 @@ The knowledge base is built from content on the **Consumer Affairs Victoria** we
 - **Crawling:** the fetcher identifies itself with a descriptive `User-Agent`, waits 5 seconds between requests, and only requests pages listed in the site's sitemap under the renting section. Please keep this behaviour if you fork the project.
 - **Source links:** every answer includes links back to the original Consumer Affairs Victoria pages it drew on.
 - **Disclaimer:** Consumer Affairs Victoria's own [disclaimer](https://www.consumer.vic.gov.au/disclaimer) applies to its content. Information in this project's answers is general only, may be out of date, and is not legal advice. Check the linked source pages or contact [Consumer Affairs Victoria](https://www.consumer.vic.gov.au/contact-us) before acting.
-- **Credit in the app:** the chat interface displays this credit to every user: "Content from Consumer Affairs Victoria, © State of Victoria (Consumer Affairs Victoria), licensed under CC BY 4.0. Content has been modified. Not legal advice."
+- **Credit in the app:** the chat interface displays this credit to every user: "Content from Consumer Affairs Victoria, © State of Victoria (Consumer Affairs Victoria), licensed under CC BY 4.0. Content has been modified. Under no circumstances does it serve as legal advice or should be used as reference for any formal affairs."
 
 The `raw_data/` directory contains saved HTML snapshots of Consumer Affairs Victoria pages used during prototyping, and the same attribution and licence terms apply to them.
 
