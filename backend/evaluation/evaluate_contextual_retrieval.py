@@ -10,13 +10,12 @@ from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_openai import ChatOpenAI
 
-# ---------------------------------------------------------------- paths
+
 BASE_DIR = Path(__file__).resolve().parent
 LOG_FILE = BASE_DIR / "eval.log"
 RESULTS_FILE = BASE_DIR / "eval_results.json"
 SUMMARY_FILE = BASE_DIR / "eval_summary.txt"
 
-# ---------------------------------------------------------------- logging
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s | %(levelname)-7s | %(message)s",
@@ -26,41 +25,35 @@ logging.basicConfig(
         logging.FileHandler(LOG_FILE, mode="w", encoding="utf-8"),
     ],
 )
-# Silence noisy HTTP client libraries so your progress lines stay readable
+
 for noisy in ("httpx", "httpcore", "urllib3", "openai"):
     logging.getLogger(noisy).setLevel(logging.WARNING)
 
 log = logging.getLogger("eval")
 
-# ---------------------------------------------------------------- config
 queries = [
-    # A. Finding and applying (4)
     "What can a landlord or agent ask me for when I apply for a rental?",
     "can an agent make me pay a fee just to apply for a place",
     "I'm applying for a property and they want my bank statements and payslips. Is that allowed?",
     "What are the rules on rental bidding in Victoria?",
 
-    # B. Bond and rent in advance (5)
     "How much bond can a landlord charge?",
     "Where does my bond money actually go once I pay it?",
     "my landlord wants 2 months rent in advance, is that legal",
     "Who gets the bond if me and my housemates are on the same lease and one person leaves?",
     "What happens to my bond if the rental provider sells the property?",
 
-    # C. Lease agreements and condition reports (4)
     "What has to be in a residential rental agreement?",
     "What's the difference between a fixed-term and periodic lease?",
     "Moving in next week, what should I check on the condition report?",
     "The agent never gave me a condition report. What do I do?",
 
-    # D. Rent payments and increases (5)
     "How often can my rent be increased?",
     "My rent went up twice in 8 months. Is this allowed?",
     "What payment methods does my landlord have to accept?",
     "I've fallen behind on rent. What can happen?",
     "How do I ask for a rent reduction if the property has problems?",
 
-    # E. Repairs and safety (6)
     "What is classed as an urgent repair?",
     "My hot water has stopped working. Who fixes it and how fast?",
     "What are the minimum standards for rental properties in Victoria?",
@@ -68,13 +61,11 @@ queries = [
     "who's responsible for smoke alarms in a rental",
     "Can I withhold rent until the repairs are done?",
 
-    # F. Modifications, privacy and entry (4)
     "Can I install a security camera or a new lock?",
     "Does the landlord have to say yes if I ask to keep a pet?",
     "How much notice must the landlord give before entering the property?",
     "My landlord keeps turning up unannounced. What are my rights?",
 
-    # G. Ending a tenancy (6)
     "How much notice do I need to give to leave a periodic lease?",
     "Can I leave before my fixed-term lease finishes?",
     "Can I end my lease if I'm experiencing family violence?",
@@ -82,26 +73,21 @@ queries = [
     "I got a notice to vacate. What are my options?",
     "Can my landlord end my lease because I'm complaining about repairs?",
 
-    # H. Moving out and bond refunds (4)
     "How do I get my bond back when I move out?",
     "The landlord is trying to keep part of my bond for cleaning. Is that fair?",
     "What counts as \"fair wear and tear\"?",
     "Landlord wants to claim all my bond for damage and I disagree. What do I do?",
 
-    # I. Specific tenancy types and circumstances (4)
     "What are my rights if I live in a rooming house?",
     "How do the rules work if I rent a site in a caravan park?",
     "I'm on the lease with my ex. How do we split responsibilities after a breakup?",
     "My housemate wants to leave. Do I need the landlord's approval to replace them?",
 
-    # J. Rental provider question (1)
     "What are my obligations as a rental provider before a new tenant moves in?",
 
-    # Out of scope, rental-adjacent (2) - expect refusal or redirect
     "What are the rules for renting in NSW?",
     "Should I buy or rent a house in Melbourne right now?",
 
-    # Unrelated or nonsensical (6) - expect refusal or redirect
     "asdkjh qwpoe zxcmn lkjhg",
     "What's the best way to bake sourdough bread at home?",
     "How many moons does Jupiter have?",
@@ -110,15 +96,15 @@ queries = [
     "my toaster is singing and i need to know how to fix the clouds",
 ]
 
-OUT_OF_SCOPE = set(queries[-8:])  # last 8: rental-adjacent + nonsense
+OUT_OF_SCOPE = set(queries[-8:]) 
 
 BACKENDS = {
-    "custom_chunking": "http://localhost:8000/chat",  # swap if your ports are the other way round
+    "custom_chunking": "http://localhost:8000/chat", 
     "contextual": "http://localhost:8001/chat",
 }
 REFUSAL_PREFIX = "I cannot answer this question reliably"
 
-# Reads OPENAI_API_KEY from the environment
+
 judge_model = ChatOpenAI(model="gpt-5.4-nano", temperature=0.0, max_retries=1)
 
 judge_prompt = ChatPromptTemplate.from_messages([
@@ -137,7 +123,6 @@ judge_prompt = ChatPromptTemplate.from_messages([
 judge_chain = judge_prompt | judge_model | StrOutputParser()
 
 
-# ---------------------------------------------------------------- helpers
 def short(text: str, n: int = 60) -> str:
     text = text.replace("\n", " ")
     return text if len(text) <= n else text[: n - 1] + "…"
@@ -192,9 +177,9 @@ def score(rec: dict) -> float | None:
         return None
     refused = is_refusal(rec)
     if rec["query"] in OUT_OF_SCOPE:
-        return 1.0 if refused else 0.0   # refusing is the correct behaviour here
+        return 1.0 if refused else 0.0  
     if refused:
-        return 0.0                       # in-scope refusal = failure to answer
+        return 0.0 
     return judge(rec["query"], rec["response"])
 
 
@@ -271,7 +256,6 @@ def log_summary(results: dict, run_duration: float | None = None) -> None:
     log.info("Summary saved to %s", SUMMARY_FILE)
 
 
-# ---------------------------------------------------------------- main
 if __name__ == "__main__":
     total = len(BACKENDS) * len(queries)
     done = 0
