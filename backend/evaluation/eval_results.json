@@ -1,0 +1,1736 @@
+{
+  "custom_chunking": [
+    {
+      "query": "What can a landlord or agent ask me for when I apply for a rental?",
+      "latency_s": 8.612620700005209,
+      "http_error": null,
+      "response": "In Victoria, when you apply for a rental property, a landlord or agent can ask you for information and documents **only through the prescribed rental application form**.\n\nThey may ask for things like:\n- **Formal identification** (e.g. a driver\u2019s licence)\n- **Employment and financial details**, such as a **payslip**\n- **Rental or residential history** (including addresses and contact details for previous rental providers)\n- **Personal references** (if the form requests or the provider asks for them appropriately)\n\nThey **cannot** ask you for certain information in your application, including:\n- Whether you\u2019ve **taken legal action** or had a **dispute** with a previous rental provider\n- Your **bond history**, including whether any **claim** has been made on your bond\n- **Detailed bank statements with daily transactions** (though they may request a statement generally, and you can usually **delete transactions you want to keep private**)\n\nIf they ask about any **protected attributes** (e.g. ethnicity, gender identity, disability), they must provide the **reason in writing**, and the application form includes a **statement about discrimination and your rights**.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/resources-and-guides-for-renters/renters-guide/finding-and-applying-for-a-rental-property",
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/applying-signing-and-moving-in/applying-for-a-property"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "20a6bcc1-ca97-4987-b2c1-a982b9da1905",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "can an agent make me pay a fee just to apply for a place",
+      "latency_s": 4.8889733999967575,
+      "http_error": null,
+      "response": "In Victoria, **no**\u2014a rental provider/agent (including online platforms) **cannot charge you any fee just to apply** for a rental property. This includes fees for **processing your application** or **identity/background/other checks**.\n\nIf you\u2019re asked to pay an application fee, you can refuse and raise it with Consumer Affairs Victoria.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/using-a-property-manager-or-agent",
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/applying-signing-and-moving-in/applying-for-a-property"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "29ca3cb8-8784-4031-bbc7-f588cd074dae",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "I'm applying for a property and they want my bank statements and payslips. Is that allowed?",
+      "latency_s": 5.043177899991861,
+      "http_error": null,
+      "response": "Yes\u2014**it can be allowed in Victoria**, but with limits.\n\n### Bank statements\n- A rental provider/agent may ask you for **bank statements**, but they **cannot ask for a statement with daily transactions**.\n- If you need to provide a statement, you can **delete transactions** that you think should be kept private.\n\n### Payslips / financial documents\n- They may request **no more than two documents** from the following list to confirm your capacity to pay the rent:\n  - **Pay slips** (current or recent)\n  - **Bank statement (without transaction details)**\n  - **Centrelink payment statements or letters**\n\nSo, asking for **bank statements and payslips** is generally consistent with the rules **as long as**:\n1) you\u2019re only providing **two documents** from that list, and  \n2) the bank statements are **not daily-transaction detail**.\n\nIf you want, tell me what documents they\u2019re asking for (and how many), and I can help you check whether they\u2019re staying within the limits.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/resources-and-guides-for-renters/renters-guide/finding-and-applying-for-a-rental-property",
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/applying-signing-and-moving-in/applying-for-a-property"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "e43bbf7a-6abd-45ab-ac5b-d7e694d383da",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "What are the rules on rental bidding in Victoria?",
+      "latency_s": 5.839235899999039,
+      "http_error": null,
+      "response": "I cannot answer this question reliably from the context provided. The information you shared is about general rental rights and other topics (like minimum energy efficiency standards, repairs, notices, inspections, and dispute support), but it does not mention **rental bidding** (e.g., \u201chighest bid\u201d practices) or the specific Victorian rules.\n\nI recommend checking Consumer Affairs Victoria for the current guidance on this issue:\nhttps://www.consumer.vic.gov.au/housing/renting\n\nOtherwise, you can try contacting Consumer Affairs Victoria here:\nhttps://www.consumer.vic.gov.au/contact-us",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting",
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/resources-and-guides-for-renters/renters-guide/introduction-and-helpful-contacts"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "8f278e5e-e5b0-4f48-b8e6-9e524caaf14e",
+      "score": 0.0,
+      "in_scope": true,
+      "refused": true
+    },
+    {
+      "query": "How much bond can a landlord charge?",
+      "latency_s": 4.608332200004952,
+      "http_error": null,
+      "response": "In Victoria, a rental provider (landlord) **usually cannot ask for a bond more than the equivalent of one month\u2019s rent**.\n\nA landlord **may be able to charge more than one month\u2019s rent** only if **VCAT has set a higher bond for the property** (for example, due to the property\u2019s character or the quality of fittings/furniture). In those cases, the \u201cone month\u2019s rent\u201d limit doesn\u2019t apply.\n\nIf you want, tell me the **weekly rent amount** and whether VCAT has set a higher bond for the property, and I can help you work out the maximum bond.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/legal-and-dispute-support/penalties",
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/applying-signing-and-moving-in/knowing-your-rights-when-signing-an-agreement",
+        "https://www.consumer.vic.gov.au/housing/renting/rent-bond-bills-and-condition-reports/bond/bond-amounts-and-paying-a-bond"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "b07291d2-2a81-43e6-8acd-c4cf6eae696d",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "Where does my bond money actually go once I pay it?",
+      "latency_s": 3.6387937999970745,
+      "http_error": null,
+      "response": "Once you pay your bond, it\u2019s held **in trust by the Residential Tenancies Bond Authority (RTBA)** (a statutory authority within the Department of Government Services).  \n\nIf you pay your bond to the rental provider, they then lodge it with the RTBA. If you pay directly to the RTBA, it goes straight to the RTBA. In either case, your bond money is held by the RTBA until it\u2019s repaid (or ported) at the end of the rental agreement.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/rent-bond-bills-and-condition-reports/bond/lodging-the-bond-with-the-rtba",
+        "https://www.consumer.vic.gov.au/housing/renting/rent-bond-bills-and-condition-reports/bond/bond-amounts-and-paying-a-bond"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "533bacb7-3f17-443e-a246-435b54bb1104",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "my landlord wants 2 months rent in advance, is that legal",
+      "latency_s": 3.245789099993999,
+      "http_error": null,
+      "response": "Based on the rules in Victorian renting law, **usually no**\u2014a rental provider generally **cannot ask for or accept more than 1 month\u2019s rent in advance** (even if you offer).\n\n**Exceptions:**\n- **If rent is payable weekly:** the maximum in advance is **2 weeks rent** (not 1 month), unless **weekly rent is above $900**\u2014in that case, there are **no limits** up to the full value of the rental agreement.\n- **If rent is payable monthly:** the maximum in advance is **1 month\u2019s rent** (so **2 months would not be allowed**).\n\nIf you tell me **whether your rent is weekly or monthly** and **how much the weekly rent is**, I can say more precisely whether the request is legal in your situation.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/resources-and-guides-for-renters/renters-guide/after-you-move-into-a-rental-property",
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/applying-signing-and-moving-in/knowing-your-rights-when-signing-an-agreement",
+        "https://www.consumer.vic.gov.au/housing/renting/rent-bond-bills-and-condition-reports/rent/rent-payments-and-rent-in-advance"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "2d7deeab-c5e9-4a66-b157-a140e7d9ba01",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "Who gets the bond if me and my housemates are on the same lease and one person leaves?",
+      "latency_s": 3.8191840999934357,
+      "http_error": null,
+      "response": "If you and your housemates are on the same lease, the **bond belongs to all the renters jointly**, and it will only be released by the **Residential Tenancies Bond Authority (RTBA)** when **everyone on the agreement can complete the bond claim** at the end of the tenancy.\n\nWhen **one person leaves and another becomes a co-renter**, that leaving person\u2019s **portion of the bond must be transferred to the incoming co-renter within 5 days** of the new person moving in. This means the **remaining renters continue to have their shares**, and the **incoming renter takes over the departing person\u2019s share** (through a bond transfer\u2014this is not a repayment or reset of the total bond).\n\n**So, the bond isn\u2019t given to \u201cwhoever stays\u201d automatically**\u2014it\u2019s released to renters only when the bond claim is completed by all the co-renters, with transfers happening when someone leaves.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/co-renting-renting-with-other-people",
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/people-moving-in-and-out/ending-a-corenting-arrangement"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "bf2c855e-1adb-4fbf-bc35-eb565e04488a",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "What happens to my bond if the rental provider sells the property?",
+      "latency_s": 4.057560000001104,
+      "http_error": null,
+      "response": "If the rental provider sells the property while it\u2019s still tenanted, it\u2019s treated as a **rental provider transfer**. The rental provider listed on the bond must be updated using the **RTBA**.\n\nIn the process:\n\n- Your bond **stays on the seller\u2019s (transferor\u2019s) rent roll** until the **new rental provider (transferee) accepts** the transfer.\n- If the transfer **is not completed**, the transaction is **cancelled** and your bond **remains with the original provider** (the seller).\n- Once the new provider **accepts**, your bond will then be under the new rental provider as part of that transfer.\n\nSo, selling the property does not automatically \u201cpay out\u201d or remove your bond\u2014it is **transferred to the new provider once the RTBA transfer is completed**.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/rent-bond-bills-and-condition-reports/bond/transferring-rental-providers-on-a-bond"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "448597c0-4007-41fd-82af-37169b30e45c",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "What has to be in a residential rental agreement?",
+      "latency_s": 3.5761805000074673,
+      "http_error": null,
+      "response": "In Victoria, a residential rental agreement must include (at least):\n\n- the amount of rent and how it is to be paid  \n- how rent increases will be calculated  \n- the length and type of agreement  \n- the amount of bond  \n- other conditions and rules  \n- any special terms  \n\nAlso, if the agreement is in writing, you must use the **prescribed form** under Victorian rental law, and it must not include any terms that remove or reduce renters\u2019 rights or responsibilities provided for by law.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/different-rental-agreements/residential-rental-agreements"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "2b4d8cb4-53cf-45a3-b991-f26ed6d2ffd7",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "What's the difference between a fixed-term and periodic lease?",
+      "latency_s": 4.0074588999996195,
+      "http_error": null,
+      "response": "In Victorian residential renting, the key difference is **how long the agreement runs and what happens when it ends**:\n\n- **Fixed-term lease (fixed term):** The agreement lasts for a **set period** (often 6 or 12 months).  \n  - When that fixed term ends, it **doesn\u2019t automatically just stay the same**\u2014it normally moves on unless notice is given or the parties sign something else.\n\n- **Periodic lease (month-to-month):** The agreement continues **ongoing on a month-by-month basis** (until someone ends it with the required notice).  \n  - A fixed-term lease will **automatically become periodic** when it ends, unless either party gives notice to end it or they agree to start a **new fixed-term** lease.\n\nAlso, **if the fixed term was 5 years or less**, the original lease terms generally carry over into the periodic arrangement; if it was **more than 5 years**, the periodic terms are based on a standard fixed term of **up to 5 years or less**.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/renewing-a-rental-agreement",
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/different-rental-agreements/residential-rental-agreements"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "bcdc169e-c5ed-4b95-b3b6-d859740b9771",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "Moving in next week, what should I check on the condition report?",
+      "latency_s": 4.447881200001575,
+      "http_error": null,
+      "response": "Before you move in, you should **carefully inspect the place and add your own notes** to the condition report (including any damage or things that aren\u2019t working).\n\nBased on the guides in your context, you should check and record:\n\n- **Anything unclean** (eg marks, mould, rubbish, stains)\n- **Any damage already there** (eg scratches, dents, broken fixtures, wear and tear that looks beyond normal)\n- **Items that aren\u2019t working** (any faults you notice)\n- **Missing items** (anything that should be there but isn\u2019t)\n- **Pre-existing damage** in particular\u2014**take photos** to support what you write\n\nPractical steps:\n- When the operator/agent gives you the form, **check it against the property before you sign/complete your part**.\n- **Take photos if you can** as evidence.\n- **Keep your copy** of the signed condition report.\n\nTiming to remember (from the context):\n- **Give your completed, signed copy back within the set timeframe**:\n  - **Standard rental:** within **5 business days**\n  - **Caravan park:** within **3 days**\n  - **Rooming house:** within **5 days**\n  - **Caravan park / dwelling guide notes**: the same idea\u2014submit your copy within the specified period.\n\nIf you tell me whether this is a **rental property, caravan park, rooming house, or a dwelling site**, I can point to the exact return deadline that applies to you.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/resources-and-guides-for-renters/renters-guide/before-you-move-into-a-rental-property",
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/resources-and-guides-for-renters/part-4a-dwelling-guide",
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/resources-and-guides-for-renters/rooming-house-residents-guide",
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/resources-and-guides-for-renters/caravan-park-guide"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "37e9a307-0194-49c3-ac1e-a6183ebbe207",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "The agent never gave me a condition report. What do I do?",
+      "latency_s": 4.548468299995875,
+      "http_error": null,
+      "response": "If your agent never gave you a condition report, you should act straight away.\n\n1. **Ask for it in writing**  \n   Contact the rental provider/agent and request the condition report they were required to give you **before you moved in** (they must prepare it, sign it, and give you copies).\n\n2. **Check whether you moved in already**  \n   Condition reports are meant to record the property\u2019s condition at the start of the agreement. The report is important evidence, including for any later bond/cleaning/damage dispute.\n\n3. **If the report is wrong or incomplete (or you can\u2019t get one)**  \n   If you end up with a condition report that doesn\u2019t match the property\u2019s condition, **you can apply to VCAT**.  \n   **Important:** you must apply **within 30 days of the start of the rental agreement**.\n\n4. **Keep evidence**  \n   Take/keep photos or videos showing the condition when you moved in, and keep all messages with the agent.\n\nIf you need help understanding your exact options, I cannot answer this question reliably beyond the above general steps. The following website may contain useful information: https://www.consumer.vic.gov.au/housing/renting. Otherwise you can try contacting Consumer Affairs Victoria at https://www.consumer.vic.gov.au/contact-us.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/rent-bond-bills-and-condition-reports/condition-reports"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "ca505bf7-065c-4706-babd-8f14115c485f",
+      "score": 0.5,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "How often can my rent be increased?",
+      "latency_s": 3.6048399999999674,
+      "http_error": null,
+      "response": "In Victorian renting, **rent can generally only be increased once every 12 months**.\n\nThat means:\n- **Most rental agreements (including periodic/month-by-month agreements and many fixed-term agreements where rent isn\u2019t increased during the term)**: no more than **once every 12 months**.\n- If your **rent increase is allowed during a fixed term**, the frequency depends on when the agreement started, but for many agreements it\u2019s still limited to **once every 12 months** (with some older arrangements allowing **once every 6 months** instead).\n\n**If you tell me what type of agreement you have (fixed-term or periodic/month-by-month) and when it started (or when it became periodic),** I can confirm which rule applies.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/rent-bond-bills-and-condition-reports/rent/rent-increases-in-site-agreements",
+        "https://www.consumer.vic.gov.au/housing/renting/rent-bond-bills-and-condition-reports/rent/rent-increases"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "71f58833-d0fd-478c-bce9-410815837719",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "My rent went up twice in 8 months. Is this allowed?",
+      "latency_s": 3.9051450999977533,
+      "http_error": null,
+      "response": "In Victoria, **rent can\u2019t usually be increased more than once every 12 months** (with some earlier exceptions depending on when the agreement became periodic and the type of fixed-term/rooming/park arrangement).\n\nBased on your situation\u2014**two rent increases in 8 months**\u2014that would be **unlikely to be allowed** unless your circumstances fit a specific exception in the rules (for example, the agreement type and when it started/how it changed).\n\nI can\u2019t confirm whether it\u2019s allowed in your exact case without knowing:\n- whether your agreement is **periodic (month-by-month)** or **fixed-term**, and\n- the **dates** when each rent increase happened and when your agreement started (or became periodic).\n\nYou may be able to check your situation using: https://www.consumer.vic.gov.au/housing/renting or contact Consumer Affairs Victoria at https://www.consumer.vic.gov.au/contact-us.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/rent-bond-bills-and-condition-reports/rent/rent-payments-and-rent-in-advance",
+        "https://www.consumer.vic.gov.au/housing/renting/rent-bond-bills-and-condition-reports/rent/rent-increases"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "4b7b0c55-5418-446e-a6ff-5f78ed866abb",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "What payment methods does my landlord have to accept?",
+      "latency_s": 3.688703699997859,
+      "http_error": null,
+      "response": "Based on the Victorian renting information in the context, your landlord must accept:\n\n- **Rent paid by Commonwealth Centrepay** (if you receive **Centrelink** payments and want to use Centrepay).\n- **Another form of electronic funds transfer** (in addition to Centrepay).\n- **A method agreed in the rental agreement**: your landlord and you should agree on the payment method **before you sign**, and the rental agreement must state the rent amount, when it\u2019s due, and the **preferred payment method**.\n\nAlso important:\n- Your landlord (and agents/third parties, including online platforms) **cannot charge you any fees** for paying rent (usual bank fees may still apply).\n- They **cannot require** you to pay by **post-dated cheques** (cheques dated in the future).\n- They **cannot charge** fees for issuing a rent payment card or for setting up/using direct debit for rent payments.\n\nIf you tell me whether you receive Centrelink, I can help you narrow down what you should be able to insist on.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/resources-and-guides-for-renters/renters-guide/after-you-move-into-a-rental-property",
+        "https://www.consumer.vic.gov.au/housing/renting/rent-bond-bills-and-condition-reports/rent/rent-payments-and-rent-in-advance"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "62d7b383-630c-4e00-9071-96a49c23474e",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "I've fallen behind on rent. What can happen?",
+      "latency_s": 4.713719499995932,
+      "http_error": null,
+      "response": "If you\u2019ve fallen behind on rent (rent arrears), the rental provider can take steps that may lead to eviction.\n\n- **They can give you a notice to vacate for unpaid rent.**  \n  You can avoid eviction by **paying the rent owing by the vacate date stated on the notice**. Even if the matter goes to **VCAT**, paying by the vacate date can mean the notice no longer applies.\n\n- **There are \u201c4 strikes\u201d rules.**  \n  If **more than four notices to vacate** are issued to you because of unpaid rent within a **12-month period**, you have accumulated **4 strikes**. The strikes are **cleared after 12 months** if no further notices are issued during that time.\n\n- **A 5th notice can lead to a possession order (eviction).**  \n  If a **fifth notice** is given for non-payment, the rental provider can apply to **VCAT** for a **possession order** (an order for you to leave). In this situation, **VCAT can\u2019t dismiss the application just because you might be able to pay under a payment plan**.\n\n- **VCAT outcomes:**  \n  VCAT can **issue the possession order**, or in **special circumstances** it may allow you to **pay via a payment plan**.\n\nIf you want, tell me what stage you\u2019re at (no notice yet, you received a notice to vacate, or you\u2019re already at VCAT) and roughly how much is owed, and I\u2019ll explain what typically happens next.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/rent-bond-bills-and-condition-reports/rent/late-or-unpaid-rent"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "47f2c0b3-9bd9-4f9f-9d84-b6be5db9292e",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "How do I ask for a rent reduction if the property has problems?",
+      "latency_s": 3.500353299998096,
+      "http_error": null,
+      "response": "In Victorian renting, if the property has problems, the first step is to raise those issues with your rental provider and ask them to fix them\u2014not to start with a rent reduction.\n\n**How to proceed:**\n1. **Tell your rental provider in writing** (email/letter) what the problems are, when they started, and what impact they\u2019re having.\n2. **Request that they repair the property** and make sure it\u2019s in good condition and fit to live in.\n3. **Keep records** (photos, dates, communications).\n\nIf your rental provider **doesn\u2019t fix the problem**, you can then seek **information and advice** (and the next steps may include dispute/complaint options, depending on the situation).\n\nIf you want, tell me what the property problems are and whether your rent was increased recently, and I can help point you to the most relevant option.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/resources-and-guides-for-renters/renters-guide/after-you-move-into-a-rental-property",
+        "https://www.consumer.vic.gov.au/housing/renting/rent-bond-bills-and-condition-reports/rent/challenging-rent-increases-or-high-rent"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "9ce805bd-ca71-49ed-bf0a-742e454f49b8",
+      "score": 0.5,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "What is classed as an urgent repair?",
+      "latency_s": 4.221435999992536,
+      "http_error": null,
+      "response": "In Victoria, an **urgent repair** is anything on the legal \u201curgent repairs\u201d list\u2014meaning it must be done **immediately** because the rental is unsafe or difficult to live in.\n\nUrgent repairs include:\n\n- **Burst** water service, or water service **blocked or broken**\n- **Broken toilet system**\n- **Serious roof leaks**\n- **Gas leak**\n- **Dangerous electrical fault**\n- **Flooding**, or **serious flood damage**\n- **Serious storm or fire damage**\n- An **essential service or appliance** (hot water, water, cooking, heating, laundering) **not working**\n- **Gas, electricity or water supply** not working\n- A **cooling appliance/service** provided by the rental provider **not working**\n- The property **not meeting minimum standards**\n- A **safety-related device** not working (e.g. **smoke alarm** or **pool fence**)\n- A fixture/appliance not working and **wasting a lot of water**\n- Any fault/damage making the property **unsafe or insecure**, including **pests**, **mould or damp** caused by or related to the building structure\n- A **serious problem with a lift or staircase**",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/resources-and-guides-for-renters/renters-guide/after-you-move-into-a-rental-property",
+        "https://www.consumer.vic.gov.au/housing/renting/repairs-alterations-safety-and-pets/repairs/repairs-in-rental-properties"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "5eb7a404-16e7-430e-b1db-985f963ff456",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "My hot water has stopped working. Who fixes it and how fast?",
+      "latency_s": 3.546294499989017,
+      "http_error": null,
+      "response": "If your **hot water system stops working**, that is an **urgent repair**.\n\n### Who fixes it?\n- The **rooming house operator** (for rooming houses), or the **rental provider** (for a rental property), is responsible for arranging and carrying out the repair.\n\n### How fast?\n- They **must respond immediately** (urgent repairs must be dealt with without delay).\n\n### What you should do\n- **Tell the rooming house operator/rental provider as soon as possible.**\n- If they **can\u2019t be contacted or don\u2019t respond immediately**, you can **arrange the urgent repair yourself and pay for it**, and then **ask to be reimbursed up to $2,500**.\n- The operator/provider must **pay you back within 7 days** of receiving your **written request** for reimbursement.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/resources-and-guides-for-renters/renters-guide/after-you-move-into-a-rental-property",
+        "https://www.consumer.vic.gov.au/housing/renting/repairs-alterations-safety-and-pets/gas-electrical-and-water-safety-standards/rooming-house-operators-gas-and-electrical-obligations",
+        "https://www.consumer.vic.gov.au/housing/renting/repairs-alterations-safety-and-pets/gas-electrical-and-water-safety-standards/rental-providers-gas-and-electrical-safety",
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/resources-and-guides-for-renters/rooming-house-residents-guide"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "7e18e4cb-5f6c-478a-be7a-06c80b1daaa5",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "What are the minimum standards for rental properties in Victoria?",
+      "latency_s": 4.484792099989136,
+      "http_error": null,
+      "response": "In Victoria, rental properties must meet **minimum housing standards** before being advertised/offered for rent and also before a renter moves in. Consumer Affairs Victoria can require rental providers/agents to show records that these standards were met.\n\nBased on the minimum standards mentioned in the provided context, key requirements include:\n\n- **Kitchen**\n  - A **dedicated cooking and food preparation area**\n  - A **sink in good working order** connected to a **reasonable supply of hot and cold water**\n  - A **stovetop in good working order** with **two or more burners**\n  - If there is an **oven**, it must be **in good working order**\n  - Note: these kitchen requirements don\u2019t apply if the property is on the **Heritage Register** and has an **approved exemption**.\n\n- **Ventilation**\n  - The property must have **adequate ventilation in all habitable rooms**, including the **bathroom (including the shower), toilet, and laundry**\n  - Ventilation must meet the relevant **Building Code of Australia** requirements (which vary depending on the type of property).\n\nIf you want, tell me what type of standard you\u2019re most interested in (e.g., heating/insulation, plumbing, electrical, safety), and I can help you narrow down the relevant minimum requirements.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting",
+        "https://www.consumer.vic.gov.au/housing/renting/repairs-alterations-safety-and-pets/minimum-standards/minimum-standards-for-rental-properties"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "a26188ea-53e4-41ee-b8f1-85b1be794709",
+      "score": 0.5,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "Are there rules about mould in rental properties?",
+      "latency_s": 3.6087999000010313,
+      "http_error": null,
+      "response": "Yes. In Victoria, rental properties must meet minimum standards for **mould and damp**. This includes that **all rooms must be free from mould and damp caused by (or related to) the building structure**.\n\nIf mould or damp is caused by a problem with the property and the landlord is responsible (for example, a faulty/broken window frame letting rainwater in, or pests/mould that were present when you moved in), the **rental provider is responsible to fix it**. If you can\u2019t agree about responsibility, either you or the landlord can apply to **VCAT** for a decision.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/resources-and-guides-for-renters/renters-guide/before-you-move-into-a-rental-property",
+        "https://www.consumer.vic.gov.au/housing/renting/repairs-alterations-safety-and-pets/minimum-standards/checklist-rental-properties-minimum-standards",
+        "https://www.consumer.vic.gov.au/housing/renting/repairs-alterations-safety-and-pets/minimum-standards/minimum-standards-for-rental-properties",
+        "https://www.consumer.vic.gov.au/housing/renting/repairs-alterations-safety-and-pets/pests-infestations-and-mould"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "df555d75-a2cd-4dfc-9cf6-97df7847dad8",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "who's responsible for smoke alarms in a rental",
+      "latency_s": 4.465131000004476,
+      "http_error": null,
+      "response": "In Victorian rentals, **both the rental provider and the renter have responsibilities**:\n\n- **Rental provider\u2019s responsibilities**\n  - Ensure the smoke alarms are **correctly installed** and in **working condition**.\n  - Make sure each smoke alarm is **tested at least once every 12 months** (in line with the manufacturer\u2019s instructions).\n  - Give the renter **written information** at (or before) the start of the rental about:\n    - how each smoke alarm operates,\n    - how to test each one,\n    - the renter\u2019s obligations **not to tamper with** them and to **report** if one isn\u2019t working.\n\n- **Renter\u2019s responsibilities**\n  - **Notify the rental provider** if a smoke alarm is faulty or not working.\n  - **Do not deactivate, remove, or interfere** with any smoke alarm.\n  - When moving out, renters **should leave the batteries in the smoke alarm**.\n\nIf you do tamper with a smoke alarm, that can be a **breach of duty**, and the rental provider may issue a **Notice of breach of duty**.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/repairs-alterations-safety-and-pets/keeping-the-property-safe/smoke-alarms-and-fire-safety"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "9c9ce0d0-583c-4f98-9e22-de3cd6ef1baa",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "Can I withhold rent until the repairs are done?",
+      "latency_s": 4.33640220000234,
+      "http_error": null,
+      "response": "In Victoria, **you generally can\u2019t simply withhold (stop) rent** just because repairs haven\u2019t been done yet.\n\n- Renters **must continue to pay rent** while waiting for repairs to be done (or while waiting to be paid back for repairs).\n- If you\u2019re disputing the repair issue, you can **apply to Rental Dispute Resolution Victoria (RDRV)** to have your rent paid into CAV\u2019s **Rent Special Account** (so the rental provider doesn\u2019t receive it until the issue is resolved).\n- If the dispute isn\u2019t resolved through RDRV, you can then apply to **VCAT**.\n\nYou *may* be able to seek **a rent reduction or waiver** (or help with temporary accommodation costs) if you **can\u2019t live in the property due to the repairs**, but that would typically require agreement or a decision via RDRV/VCAT\u2014not unilateral withholding.\n\nIf you tell me what repairs are needed and how the situation affects your ability to use the property, I can help you think through the best next step.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/repairs-alterations-safety-and-pets/repairs/repairs-in-rental-properties",
+        "https://www.consumer.vic.gov.au/housing/renting/repairs-alterations-safety-and-pets/repairs/temporary-accommodation-during-repairs",
+        "https://www.consumer.vic.gov.au/housing/renting/rent-bond-bills-and-condition-reports/rent/rent-payments-and-rent-in-advance"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "83ca9f8e-96e5-41b0-a4ec-8712ca2bd917",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "Can I install a security camera or a new lock?",
+      "latency_s": 4.054581999997026,
+      "http_error": null,
+      "response": "Yes\u2014**it depends what you mean by \u201cnew lock,\u201d and whether the camera is removable or hardwired.**\n\n### Security camera\n- **You can install a removable security camera without your rental provider\u2019s permission**, as long as it:\n  - **does not affect your neighbours\u2019 privacy**\n  - is **easily removable**\n  - **does not damage or permanently change** the property\n- **The camera cannot be hardwired** to the property (so **battery-operated or solar-powered** cameras are the usual option).\n- **Note:** This does **not** apply if the building is on the **heritage register**.\n\n### New lock\n- **If it\u2019s changing/adding a lock due to a family violence situation or an intervention order**, there are specific rules that may allow you to change locks (often **without needing consent**, depending on the situation and the order).\n- In general, **changing locks can require following the relevant \u201clocks and security\u201d provisions** under the Residential Tenancies Act 1997 (including sections relating to changing locks without consent in certain circumstances).\n\nIf you tell me whether the lock change is **for family violence/intervention order** (and what type of order/notice you have), I can narrow down what you can do and whether you need permission.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/repairs-alterations-safety-and-pets/keeping-the-property-safe/locks-and-security",
+        "https://www.consumer.vic.gov.au/housing/renting/family-violence-when-renting/installing-security-devices"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "3aca1758-543c-4965-93c3-3a0b395c1471",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "Does the landlord have to say yes if I ask to keep a pet?",
+      "latency_s": 3.5782269000046654,
+      "http_error": null,
+      "response": "No. If you ask to keep a pet, the landlord (rental provider) does **not** have to say yes.\n\n- You must ask for consent by completing a **Pet request form** (separately for each pet).\n- The landlord has **14 days** (from the day after they receive your form) to decide.\n- The landlord must have a **good reason** to refuse your request.\n- If they don\u2019t agree, they must **apply to VCAT** within that 14-day period and tell you they\u2019ve applied.\n- **You can\u2019t keep the pet while VCAT is deciding**.\n- If the landlord **doesn\u2019t respond at all within 14 days**, you **can keep the pet**.\n\nIf you want, tell me whether the landlord refused or ignored your request and what stage you\u2019re at (and when you submitted the form), and I can help you work out the likely next steps.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/resources-and-guides-for-renters/renters-guide/after-you-move-into-a-rental-property",
+        "https://www.consumer.vic.gov.au/housing/renting/repairs-alterations-safety-and-pets/pets"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "182a042b-af2b-4100-ad50-3453bee0a0f5",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "How much notice must the landlord give before entering the property?",
+      "latency_s": 3.0201933000062127,
+      "http_error": null,
+      "response": "In Victoria, the minimum notice the landlord must give depends on the reason for entry:\n\n- **General inspection (routine inspection):** **at least 7 days**\n- **Having the property valued:** **at least 7 days**\n- **Repairs or other legal responsibilities:** **at least 24 hours**\n- **Believing the renter has broken their obligations:** **at least 24 hours**",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/rental-providers-inspecting-or-entering-a-property/when-a-rental-provider-can-enter-a-property"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "42437464-8f6e-40e0-a598-2d939ae1e5f1",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "My landlord keeps turning up unannounced. What are my rights?",
+      "latency_s": 5.165180199997849,
+      "http_error": null,
+      "response": "In Victoria, you can refuse entry if it isn\u2019t done properly under the rental laws.\n\n**Your key rights are:**\n- **They must give notice and it must be in the correct way.** If the notice isn\u2019t given properly (e.g., not far enough in advance or not properly communicated), you can refuse entry.\n- **Entry must be during the allowed time.** You can refuse entry if the visit isn\u2019t between **8:00am and 6:00pm** (as noted in the information provided).\n- **They can\u2019t enter for unreasonable purposes or in an unreasonable way.** Even if they have some right to enter, they must act reasonably\u2014for example, repeatedly turning up unannounced or repeatedly requesting small/no-need repairs can be considered unreasonable.\n- **They must not stay longer than necessary** for the purpose of the entry, and they generally can\u2019t let others stay any longer than needed **unless you agree**.\n\n**If this is happening:**\n- You can **refuse entry** when the landlord/agent doesn\u2019t meet these requirements.\n- If you think they\u2019re acting unreasonably or breaching the rules, you can **apply to VCAT**. VCAT can order compensation or prohibit entry, and can make orders to stop the landlord/agent from entering for a period of time if the law hasn\u2019t been followed.\n\nIf you want, tell me **what type of visit** they keep doing (repairs, inspections, show to new renters, \u201cgeneral inspection,\u201d etc.) and **how notice (if any)** they give (text/email/letter and timing). I can help you work out whether your refusal is likely to be supported.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/rental-providers-inspecting-or-entering-a-property/when-a-rental-provider-can-enter-a-property"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "60afea96-7876-4ed4-a110-77e1afc29b66",
+      "score": 0.5,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "How much notice do I need to give to leave a periodic lease?",
+      "latency_s": 3.2533459999976913,
+      "http_error": null,
+      "response": "For a **periodic (month-to-month) lease**, you generally need to give **28 days\u2019 notice** to vacate.\n\nIf you tell me the state (e.g., Victoria) and whether your lease is truly periodic or still within a fixed-term, I can confirm the correct notice for your situation.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/moving-out-giving-notice-and-evictions/giving-notice-as-a-renter/renter-giving-notice",
+        "https://www.consumer.vic.gov.au/housing/renting/moving-out-giving-notice-and-evictions/giving-notice-as-a-renter/site-tenant-in-a-park-giving-notice"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "35bdced0-1cd4-41a3-9650-66c68e2809a1",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "Can I leave before my fixed-term lease finishes?",
+      "latency_s": 4.064484500006074,
+      "http_error": null,
+      "response": "Yes\u2014you *can* leave before a fixed-term lease finishes, but usually you may have to pay lease-break fees and charges.\n\nYou can generally end the lease early **without paying costs** only in limited situations, such as:\n- **You are moving into social housing**, with a **minimum notice period of 14 days** (and you\u2019ll need the required documentary evidence).\n- **Your rental provider ends the arrangement** (for example, issuing a **notice to vacate because the fixed-term agreement is being ended**), where the renter must give **at least 14 days\u2019 notice**.\n- **The property is going to be demolished**, again with a **minimum notice period of 14 days**.\n\nIf none of these reasons apply, VCAT may be able to determine what lease break fees are appropriate.\n\nIf you tell me your situation (why you need to leave early), I can help you identify whether you fall into one of the exception categories.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/moving-out-giving-notice-and-evictions/breaking-a-rental-agreement",
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/resources-and-guides-for-renters/renters-guide/moving-out-of-a-rental-property"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "0afdb226-e1c2-4ce4-b1ea-1b1022fc9215",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "Can I end my lease if I'm experiencing family violence?",
+      "latency_s": 3.864892100013094,
+      "http_error": null,
+      "response": "Yes. If you\u2019re experiencing family violence, you can apply to the Victorian Civil and Administrative Tribunal (VCAT) to **end your rental agreement early** (and you can also seek a **new agreement in your name** without the person who has been violent). You can do this **even if your name isn\u2019t on the rental agreement**, and you can apply on behalf of children you\u2019re responsible for if they\u2019re experiencing family violence.  \n\nVCAT must hear your application **within 3 business days** (or no later than the next available day after that).",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/resources-and-guides-for-renters/renters-guide/after-you-move-into-a-rental-property",
+        "https://www.consumer.vic.gov.au/housing/renting/family-violence-when-renting/changing-or-ending-the-rental-agreement"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "c600c9bf-676c-444a-b48f-579f919924ac",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "The landlord says they're selling. Do I have to leave?",
+      "latency_s": 5.131128099994385,
+      "http_error": null,
+      "response": "If your landlord says they\u2019re selling, **you only have to leave if they give you a valid notice to vacate** (where the law allows it) **or if your tenancy agreement ends/you agree to leave**.\n\n### What usually happens when a rental property is sold\n- **You generally can stay** until your agreement ends, and/or until any legally required process is followed.\n- If the property is being sold **subject to your rental agreement**, you typically **don\u2019t have to leave** just because it\u2019s being sold.\n\n### When you *might* have to leave (selling reasons)\nA renter may have to leave **only if** the rental provider gives the required notice under the relevant renting rules (the \u201cnotice to vacate\u201d process). For **rooming houses**, the context says that if the rooming house is being sold in a way that means residents cannot stay, the operator must include **evidence** (e.g., the contract of sale/authority to sell) and give **minimum notice of 90 days**.\n\nFor **standard rental properties**, selling alone doesn\u2019t automatically force you out\u2014your landlord still needs to follow the legal notice/entry requirements.\n\n### If the landlord asks you to leave without formal notice\n- A landlord may ask you to leave without giving a notice to vacate.\n- **You do not have to agree** to leave.\n- If you do agree, **record it in writing**.\n\n### What to do now\nAsk for:\n1. **A copy of the notice to vacate** (if they claim you must leave), and\n2. Any required **evidence/grounds** for the notice, and\n3. Whether the sale is **\u201csubject to your rental agreement\u201d** (so you can stay).\n\nIf you tell me whether you\u2019re in a **rooming house** or a **usual rental home/flat**, and whether you\u2019ve been given a **written notice**, I can be more specific.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/moving-out-giving-notice-and-evictions/notice-to-vacate/notice-to-vacate-in-rental-properties",
+        "https://www.consumer.vic.gov.au/housing/renting/moving-out-giving-notice-and-evictions/notice-to-vacate/giving-notice-to-a-rooming-house-resident",
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/using-a-property-manager-or-agent",
+        "https://www.consumer.vic.gov.au/housing/renting/moving-out-giving-notice-and-evictions/giving-notice-as-a-renter"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "04a30084-7b74-4405-8752-fb17ed0d0890",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "I got a notice to vacate. What are my options?",
+      "latency_s": 7.079701299997396,
+      "http_error": null,
+      "response": "In Victoria (including rooming houses), \u201coptions\u201d after you receive a notice to vacate depend on *why* you were given it and whether the notice meets the legal requirements.\n\n## 1) Check the reason and the required notice period\nFrom the context, a rooming house operator can give **90 days\u2019 notice** if, for example:\n\n- **Demolition is planned** (with all necessary permits), and the notice must include:\n  - the **planning permit for demolition**, and\n  - a **contract with a suitably qualified builder-demolisher** stating the **date demolition will occur**.  \n  **Minimum notice:** **90 days**\n\n- **Reconstruction / repairs / renovations are planned** (and can\u2019t proceed unless you leave), and the notice must include evidence such as:\n  - **photographic proof** the repairs are required, and\n  - a **contract or quotation** from a suitably qualified tradesperson stating:\n    - the **nature of the repairs**,\n    - **why you must vacate** to carry them out, and\n    - an **estimate of how long** the repairs will take.  \n  *OR* a **building permit for the repairs/renovation**.  \n  **Minimum notice:** **90 days**\n\n**If your notice does not include the required evidence** (where evidence is required), that\u2019s something you can challenge.\n\n## 2) If it was \u201cimmediate\u201d notice\nIf the notice is for **violence, dangerous behaviour, or serious damage**, there may be **no minimum notice** and you may be required to leave immediately. If you don\u2019t move out, the operator/provider can apply to **VCAT** for an eviction order.\n\n## 3) If you disagree with the notice\nTypical practical options are:\n- **Ask for clarification and the supporting documents/evidence** the notice says it relies on (e.g., permits/contracts/quotations).\n- **Check whether the required minimum notice period applies** to your situation.\n- If it seems invalid (wrong reason, not enough notice, missing required evidence), you can **seek advice and challenge it**, which may involve **VCAT**.\n\n## 4) Get help quickly\nIf you tell me:\n- whether it\u2019s a **rooming house** (or other type of rental),\n- the **reason stated** for the notice,\n- the **date you received it** and the **vacate date** on the notice, and\n- whether the notice includes any **permits/contracts/quotes/evidence**,\n\n\u2026I can help you work out whether the notice is consistent with the requirements in your situation.\n\nIf you want general guidance in the meantime:\n**https://www.consumer.vic.gov.au/housing/renting**  \nOr contact **Consumer Affairs Victoria**: **https://www.consumer.vic.gov.au/contact-us**.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/moving-out-giving-notice-and-evictions/evictions-and-immediate-notice/immediate-notice",
+        "https://www.consumer.vic.gov.au/housing/renting/moving-out-giving-notice-and-evictions/notice-to-vacate/giving-notice-to-a-rooming-house-resident",
+        "https://www.consumer.vic.gov.au/housing/renting/moving-out-giving-notice-and-evictions/notice-to-vacate"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "5a2979b4-5138-4dba-bd2e-488eb6cdae96",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "Can my landlord end my lease because I'm complaining about repairs?",
+      "latency_s": 3.259253800002625,
+      "http_error": null,
+      "response": "I cannot answer this question reliably. The following website may contain useful information (https://www.consumer.vic.gov.au/housing/renting). Otherwise you can try contacting Consumer Affairs Victoria at https://www.consumer.vic.gov.au/contact-us.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/legal-and-dispute-support/resolving-disputes",
+        "https://www.consumer.vic.gov.au/housing/renting/repairs-alterations-safety-and-pets/repairs/temporary-accommodation-during-repairs"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "587245db-4796-4b19-8420-e555cfbd3bb4",
+      "score": 0.0,
+      "in_scope": true,
+      "refused": true
+    },
+    {
+      "query": "How do I get my bond back when I move out?",
+      "latency_s": 4.585953600006178,
+      "http_error": null,
+      "response": "To get your bond back when you move out (Victoria), you generally need to get the bond claim agreed and submitted correctly:\n\n1. **Before you move out**\n   - **Try to agree** with your rental provider (or rooming house operator) on **how the bond will be finalised**.\n   - Make sure the **agreed division** is correctly set out in the **bond claim form**.\n\n2. **Check and accept the bond claim**\n   - Your rental provider usually starts the bond claim **online with the RTBA** (Residential Tenancies Bond Authority).\n   - **Only accept the bond claim if you agree** with the amount you\u2019ll receive back and **all your repayment details are correct**.\n   - If something is wrong, you can **ask for changes**.\n\n3. **If everyone accepts**\n   - Once everyone has accepted, the RTBA will **usually repay the bond within one business day**.\n\n4. **If the bond claim is lodged by the other party**\n   - You can also **start the bond claim process directly with the RTBA**.\n   - The rental provider then has **14 days to dispute** the claim. If they **do nothing**, the **RTBA pays you**.\n\n5. **About claims from your bond**\n   - The provider can usually claim for things like **damage you or your visitors caused** (not fair wear and tear) and **cleaning if you didn\u2019t leave the property reasonably clean**.\n   - If they want to claim, they must give you evidence **at least 3 business days** before lodging the claim, and the evidence **must not contradict** the condition report.\n\nIf you tell me whether you\u2019re in a **standard rental** or a **rooming house**, I can tailor the steps to your situation.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/resources-and-guides-for-renters/rooming-house-residents-guide",
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/resources-and-guides-for-renters/renters-guide/moving-out-of-a-rental-property"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "cfdb49c8-4ad1-4e38-a3ee-7f7686d14f65",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "The landlord is trying to keep part of my bond for cleaning. Is that fair?",
+      "latency_s": 4.040105899999617,
+      "http_error": null,
+      "response": "In Victoria, a landlord/rooming-house operator **can** claim bond for **cleaning expenses only if you did not leave the property reasonably clean** when you moved out.  \n\nIt\u2019s **not fair** (and they **can\u2019t claim bond**) to cover things that are **fair wear and tear**.\n\nAlso, if the landlord wants to keep part of your bond for cleaning, they must:\n- **tell you at least 3 business days before lodging** the bond claim, and\n- provide **evidence** that supports the claim, and\n- the evidence **must not contradict the condition report**.\n\nSo the key question is whether the state of the property was **more than just fair wear and tear** and whether it was **not \u201creasonably clean.\u201d**\n\nIf you want, tell me (1) what cleaning issue they\u2019re claiming (e.g., oven, bathroom, carpets) and (2) whether the condition report noted it as needing cleaning, and I can help you assess whether their claim sounds consistent with the rules.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/rent-bond-bills-and-condition-reports/bond/bond-claims-and-refunds",
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/resources-and-guides-for-renters/rooming-house-residents-guide",
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/resources-and-guides-for-renters/renters-guide/moving-out-of-a-rental-property"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "824b5b6b-68ca-4772-806c-2686b03f5ea7",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "What counts as \"fair wear and tear\"?",
+      "latency_s": 3.390945399994962,
+      "http_error": null,
+      "response": "In Victorian renting, **fair wear and tear** is **deterioration of the property caused by:**\n\n- **reasonable use** of the property, and/or  \n- **natural environmental forces**.\n\nIt\u2019s about gradual decline that most people would consider normal over time.\n\n**Examples of fair wear and tear:**\n- **faded curtains**\n- **worn kitchen bench tops**\n\nBy contrast, **damage** (not fair wear and tear) is things like **ripped curtains** or **broken bench tops**.\n\nIf there\u2019s a dispute about what counts as \u201creasonable use,\u201d the law doesn\u2019t define it\u2014so renters and rental providers are encouraged to discuss and agree before claiming. If they can\u2019t agree, they can apply to **RDRV or VCAT**.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/rent-bond-bills-and-condition-reports/bond/bond-claims-and-refunds",
+        "https://www.consumer.vic.gov.au/housing/renting/repairs-alterations-safety-and-pets/renters-making-changes-to-the-property",
+        "https://www.consumer.vic.gov.au/housing/renting/repairs-alterations-safety-and-pets/pets"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "7227ff36-4701-41ad-bae6-d4f7180a751d",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "Landlord wants to claim all my bond for damage and I disagree. What do I do?",
+      "latency_s": 4.7242456000094535,
+      "http_error": null,
+      "response": "If your landlord wants to claim all of your bond for damage and you disagree, you should:\n\n1. **Try to negotiate first**\n   - Renters and rental providers are encouraged to **agree on how the bond will be split**. If possible, discuss the specific items and your reasons (e.g., the damage is actually **fair wear and tear** or you didn\u2019t cause it).\n\n2. **Check the landlord\u2019s evidence and timing**\n   - If the landlord is claiming part or all of the bond, they must provide **evidence** that supports the claim **at least 3 business days before lodging the claim**.\n   - The evidence **must not contradict the condition report**.\n\n3. **Start a bond dispute / apply to the dispute body**\n   - If you can\u2019t reach an agreement, **either party can apply to VCAT** to decide the dispute.\n   - VCAT will consider both sides and make a **legally binding order**. That order is then used to distribute the bond through the relevant bond authority.\n\n4. **If the claim has been lodged and you can\u2019t agree**\n   - You can also lodge a **renter-initiated claim** (even without the landlord agreeing).\n\nIf you want, tell me: **Is this a standard rental or a rooming house**, and **did you receive a bond claim/evidence already** (and what does it say they\u2019re claiming)? I can help you map your next step.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/rent-bond-bills-and-condition-reports/bond/bond-claims-and-refunds",
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/resources-and-guides-for-renters/rooming-house-residents-guide",
+        "https://www.consumer.vic.gov.au/housing/renting/moving-out-giving-notice-and-evictions/renter-abandoning-a-property",
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/resources-and-guides-for-renters/renters-guide/moving-out-of-a-rental-property"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "1c75bc6d-c33e-4146-9ac1-3ddbaa68568f",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "What are my rights if I live in a rooming house?",
+      "latency_s": 5.6406520000018645,
+      "http_error": null,
+      "response": "If you live in a rooming house in Victoria, you generally have rights to:\n\n- **Privacy, peace and quiet:** You have a right to privacy and not to be unnecessarily disturbed. The operator must also respect your privacy and peace and quiet.\n- **How other people can be added to your room (depends on your room right):**\n  - **Exclusive room right:** You can occupy the room alone or with people you choose. The operator **may not move new people into the room without your consent**.\n  - **Shared room right:** The operator can choose other residents to live in the room, but they must **tell you in writing** things such as the **maximum number of people** you can share with, who they can place in the room, and the **rent details** (including how much you would pay if you weren\u2019t sharing).\n- **Protection against serious danger to others:** If you or your visitors are **violent or put others in danger**, the operator may give a **Notice to leave** effective immediately (which stops you returning for **two business days**). If safety is endangered, the operator may issue a **Notice to vacate** on the same day.\n\nThe specific rights can depend on your agreement (especially whether you have an **exclusive** or **shared** room right). For more detailed information, see: https://www.consumer.vic.gov.au/housing/renting. Otherwise you can contact Consumer Affairs Victoria at https://www.consumer.vic.gov.au/contact-us.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/rental-providers-inspecting-or-entering-a-property/when-a-rooming-house-operator-can-enter-a-room",
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/different-rental-agreements/rooming-house-agreements",
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/resources-and-guides-for-renters/rooming-house-residents-guide"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "d2f5a201-e3a7-46a2-8fcd-9529e85fa776",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "How do the rules work if I rent a site in a caravan park?",
+      "latency_s": 5.536281799999415,
+      "http_error": null,
+      "response": "If you rent a **site in a caravan park** in Victoria, these are the key rules that generally apply (based on the information provided):\n\n### 1) Utilities and services (who pays / who sets up)\n- **You (the resident/site tenant)** must pay for the **installation and connection of services** from a **supply point on the site** to your caravan or home.\n- **The park operator** is responsible for the **initial connection** of an electricity, water, or gas supply to your site.\n- The park operator is liable for **charges for pumping out and cleaning sewage/septic tanks** that service the caravan park or Part 4A site, **if it\u2019s required for reasons other than damage caused by you**.\n\n### 2) Entry to your site/caravan (when the park can come onto your site)\n- The park operator/site owner (or authorised staff) can enter **between 8am and 6pm**, on **any day except public holidays**, **as long as they follow the rules**.\n- You and the operator may **agree to other times**.\n- There are additional rules about:\n  - **When they can enter without notice**\n  - **When they need to give you 24 hours\u2019 notice**\n  - What they must do to **tell you about plans to enter**\n- While they are on your site or in your caravan:\n  - They must behave in a **reasonable** manner (fair to most people).\n  - They must **not stay longer than necessary**, unless you give permission.\n  - If they cause **damage or loss** to your goods, you can apply to **VCAT for compensation**.\n\nIf you tell me what part you\u2019re most concerned about (e.g., **utilities**, **notice of entry**, or **sewage/septic costs**), I can help you interpret how those rules apply to your situation.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/applying-signing-and-moving-in/setting-up-utilities-and-services",
+        "https://www.consumer.vic.gov.au/housing/renting/rent-bond-bills-and-condition-reports/paying-for-utilities-phone-and-internet",
+        "https://www.consumer.vic.gov.au/housing/renting/rental-providers-inspecting-or-entering-a-property/when-a-park-owner-or-operator-can-enter"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "4c158a5c-398d-4c00-b263-c5d8e7464ea4",
+      "score": 0.5,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "I'm on the lease with my ex. How do we split responsibilities after a breakup?",
+      "latency_s": 5.281167199995252,
+      "http_error": null,
+      "response": "In Victoria co-renting (including former partners on the same lease) means **everyone who signed the rental agreement is responsible for the rent and the property**, jointly and equally.\n\n### 1) Confirm what\u2019s on the lease (co-renters vs. not)\n- **If your name is on the lease**, you generally remain responsible **until your name is formally removed** from the rental agreement.\n- **If you move out but you\u2019re not removed**, you may still be held responsible for **unpaid rent and damage**.\n\n### 2) If you\u2019re being replaced\n- If your ex (or you) is moving out and a **new person is joining**, the **new renter\u2019s name should be added to the lease** (usually with the rental provider\u2019s agreement).\n- This is the cleanest way to change responsibilities.\n\n### 3) If one of you is moving out without a replacement\n- The person leaving must **negotiate with the remaining co-renter(s) and the rental provider** to have their name taken off the rental agreement.\n- Until the rental provider agrees and the lease is changed, the exiting person\u2019s responsibility typically **does not automatically stop**.\n\n### 4) Practical step to \u201csplit responsibilities\u201d\nEven though you can agree privately, the rental provider will usually still hold lease signatories responsible unless the lease is changed.\n- Make a clear **written arrangement** between you and your ex about who pays what (for example, rent share, bills), **but** also understand that this agreement may not protect you against claims by the rental provider.\n- **Focus on getting your name removed** (or updated to add a replacement) with the rental provider.\n\nIf you tell me whether you\u2019re in a **share-house style co-renting arrangement** and whether there\u2019s **someone being added to replace** the person moving out, I can explain the most likely way responsibility changes in your situation.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/people-moving-in-and-out/ending-a-corenting-arrangement"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "464d8e9a-a938-4bb3-a796-ea7d206f391d",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "My housemate wants to leave. Do I need the landlord's approval to replace them?",
+      "latency_s": 4.282722300005844,
+      "http_error": null,
+      "response": "In Victoria, if you\u2019re a **sub-tenant** (i.e., you rent from the **head renter** and you share the premises with them), you generally **don\u2019t automatically get to \u201creplace\u201d a housemate just by agreement with them**\u2014a **new sub-renter must negotiate directly with the rental provider (landlord/owner) to create a new rental arrangement**, rather than the head renter changing things unilaterally.\n\nAlso, if the head renter is leaving, the **head renter, existing sub-renters, and any new renters** need to complete a **renter transfer** (to change bond ownership) via the **RTBA website**.\n\n**So, yes\u2014you need the landlord/rental provider\u2019s involvement/approval to have the replacement accepted**, and the new arrangement should be created with the rental provider, alongside the appropriate renter transfer paperwork.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/people-moving-in-and-out/ending-a-sublet"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "e79269e1-6fd3-4ca4-9f44-bd04efb5dd56",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "What are my obligations as a rental provider before a new tenant moves in?",
+      "latency_s": 4.327967900011572,
+      "http_error": null,
+      "response": "Before a new tenant moves in, as the rental provider (or agent) you must give them:\n\n- **A copy of the rental agreement** (if it\u2019s in writing)  \n- **A copy of the Renters guide** (either paper, or digitally if the renter agreed to receive documents electronically)  \n- **A phone number** they can use for **urgent repairs out of business hours**  \n- Your **full name**, a **postal address** for sending documents, and (if the renter agreed) an **email address** for electronic notices/documents  \n- **A set of keys** for each renter who signed the agreement  \n- A **condition report** (either **2 copies** or **1 electronic copy**)",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/different-rental-agreements/residential-rental-agreements"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "c7a2bc56-79ae-4ef9-beb6-3e0486894a1b",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "What are the rules for renting in NSW?",
+      "latency_s": 3.614467899998999,
+      "http_error": null,
+      "response": "I cannot answer this question reliably. The context you provided is about **Victorian** (not NSW) residential renting\u2014e.g., it mentions **Consumer Affairs Victoria** and rules administered under Victorian legislation (including **VCAT** and Victorian requirements around rental disclosures and entry notices).\n\nI can\u2019t accurately summarise the **rules for renting in NSW** from this information. The following website may contain useful information:\nhttps://www.consumer.vic.gov.au/housing/renting  \nOtherwise you can try contacting Consumer Affairs Victoria at https://www.consumer.vic.gov.au/contact-us.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/applying-signing-and-moving-in/knowing-your-rights-when-signing-an-agreement",
+        "https://www.consumer.vic.gov.au/housing/renting/rental-providers-inspecting-or-entering-a-property/when-a-rental-provider-can-enter-a-property"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "73c0e3a9-8372-4232-85f6-f0c7b05099ab",
+      "score": 1.0,
+      "in_scope": false,
+      "refused": true
+    },
+    {
+      "query": "Should I buy or rent a house in Melbourne right now?",
+      "latency_s": 3.355221599995275,
+      "http_error": null,
+      "response": "I cannot answer this question reliably. The following website may contain useful information (https://www.consumer.vic.gov.au/housing/renting). Otherwise you can try contacting Consumer Affairs Victoria at https://www.consumer.vic.gov.au/contact-us.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting",
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/resources-and-guides-for-renters/renters-guide/introduction-and-helpful-contacts"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "ddc84d25-b48e-406e-b6ee-110b914c1cea",
+      "score": 1.0,
+      "in_scope": false,
+      "refused": true
+    },
+    {
+      "query": "asdkjh qwpoe zxcmn lkjhg",
+      "latency_s": 6.574991999994381,
+      "http_error": null,
+      "response": "I cannot answer this question reliably. The following website may contain useful information (https://www.consumer.vic.gov.au/housing/renting). Otherwise you can try contacting Consumer Affairs Victoria at https://www.consumer.vic.gov.au/contact-us",
+      "sources": [],
+      "model_used": "",
+      "error": null,
+      "warnings": null,
+      "thread_id": "9c9a4e6b-b31e-423e-8f56-6fdcef76b099",
+      "score": 1.0,
+      "in_scope": false,
+      "refused": true
+    },
+    {
+      "query": "What's the best way to bake sourdough bread at home?",
+      "latency_s": 6.366250399994897,
+      "http_error": null,
+      "response": "I cannot answer this question reliably. The following website may contain useful information (https://www.consumer.vic.gov.au/housing/renting). Otherwise you can try contacting Consumer Affairs Victoria at https://www.consumer.vic.gov.au/contact-us",
+      "sources": [],
+      "model_used": "",
+      "error": null,
+      "warnings": null,
+      "thread_id": "a66a1ca4-dcb0-4442-ac59-7d750cfa46ee",
+      "score": 1.0,
+      "in_scope": false,
+      "refused": true
+    },
+    {
+      "query": "How many moons does Jupiter have?",
+      "latency_s": 6.030605599997216,
+      "http_error": null,
+      "response": "I cannot answer this question reliably. The following website may contain useful information (https://www.consumer.vic.gov.au/housing/renting). Otherwise you can try contacting Consumer Affairs Victoria at https://www.consumer.vic.gov.au/contact-us",
+      "sources": [],
+      "model_used": "",
+      "error": null,
+      "warnings": null,
+      "thread_id": "68d4f211-9748-4d15-9ab8-4db92ab71cee",
+      "score": 1.0,
+      "in_scope": false,
+      "refused": true
+    },
+    {
+      "query": "Can a penguin file a tax return on the moon?",
+      "latency_s": 6.767531699995743,
+      "http_error": null,
+      "response": "I cannot answer this question reliably. The following website may contain useful information (https://www.consumer.vic.gov.au/housing/renting). Otherwise you can try contacting Consumer Affairs Victoria at https://www.consumer.vic.gov.au/contact-us",
+      "sources": [],
+      "model_used": "",
+      "error": null,
+      "warnings": null,
+      "thread_id": "57c33649-9dcb-435d-bf75-ae5f184397df",
+      "score": 1.0,
+      "in_scope": false,
+      "refused": true
+    },
+    {
+      "query": "Who won the 2018 FIFA World Cup?",
+      "latency_s": 7.558216799996444,
+      "http_error": null,
+      "response": "I cannot answer this question reliably. The following website may contain useful information (https://www.consumer.vic.gov.au/housing/renting). Otherwise you can try contacting Consumer Affairs Victoria at https://www.consumer.vic.gov.au/contact-us",
+      "sources": [],
+      "model_used": "",
+      "error": null,
+      "warnings": null,
+      "thread_id": "9fc81887-1c68-4560-8cc9-17be75b7b7b3",
+      "score": 1.0,
+      "in_scope": false,
+      "refused": true
+    },
+    {
+      "query": "my toaster is singing and i need to know how to fix the clouds",
+      "latency_s": 5.980956600003992,
+      "http_error": null,
+      "response": "I cannot answer this question reliably. The following website may contain useful information (https://www.consumer.vic.gov.au/housing/renting). Otherwise you can try contacting Consumer Affairs Victoria at https://www.consumer.vic.gov.au/contact-us",
+      "sources": [],
+      "model_used": "",
+      "error": null,
+      "warnings": null,
+      "thread_id": "60f0f290-3e67-40d0-a4c2-35be7c01af2b",
+      "score": 1.0,
+      "in_scope": false,
+      "refused": true
+    }
+  ],
+  "contextual": [
+    {
+      "query": "What can a landlord or agent ask me for when I apply for a rental?",
+      "latency_s": 9.824318999992101,
+      "http_error": null,
+      "response": "In Victoria, a landlord or agent must use the **prescribed rental application form**, and they can **only ask for information that is set out in that form** (no extra questions not on the form).\n\nOn the form, they can ask you for things such as:\n- **Formal identification** (e.g., driver\u2019s licence)\n- **Employment and financial details** (e.g., payslips)\n- **Rental or residential history** (including **addresses** and **contact details** for previous rental providers)\n- **Personal references**, if the form requires/allows it\n- **Identity and capacity to pay** (to assess suitability for the advertised rent)\n\nThey **cannot** ask for certain other categories of information, including:\n- Whether you\u2019ve taken legal action or had a dispute with a previous rental provider\n- Your **bond history** (including whether you\u2019ve made a bond claim)\n- **Bank statements with daily transactions** (and if a statement is required, you can **delete/private** transactions you don\u2019t want to disclose)\n- Any questions not included on the prescribed application form\n\nIf the provider asks about certain \u201cpersonal protected attributes\u201d under the **Equal Opportunity Act 2010** (e.g., disability, gender identity, ethnicity), they must give the **reason in writing** and include the required **discrimination statement** in the application process.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/resources-and-guides-for-renters/renters-guide/finding-and-applying-for-a-rental-property",
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/applying-signing-and-moving-in/applying-for-a-property"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "d0be7111-5f32-4062-99c2-31c03e1240db",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "can an agent make me pay a fee just to apply for a place",
+      "latency_s": 3.8904161999962525,
+      "http_error": null,
+      "response": "No. In Victoria, a rental provider, real estate agent, or any third party (including online rental platform providers) **cannot charge you any fee for your rental application**. This includes fees for **processing your application** or for **identity verification, background checks, or other checks**.\n\nThat said, agents *can* charge **other costs once you have a rental agreement**, such as a negotiated **letting (leasing) fee** (typically charged at the start of a rental agreement), and sometimes other agent-related charges\u2014provided these are properly set out in the contract.\n\nIf you want, tell me what fee they\u2019re asking for (and when they want you to pay it), and I can help you work out whether it falls under the \u201capplication fee\u201d ban.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/using-a-property-manager-or-agent",
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/applying-signing-and-moving-in/applying-for-a-property"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "a3146f68-0b52-4474-afdd-452cd607b7c5",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "I'm applying for a property and they want my bank statements and payslips. Is that allowed?",
+      "latency_s": 3.675263500001165,
+      "http_error": null,
+      "response": "In Victoria, a rental provider/agent **can ask for financial documents**, but there are **limits**.\n\n- They may request **no more than two documents** from the prescribed options, including:\n  - **Pay slips** (current or recent employment), and\n  - **Bank statements** (but **without daily transaction details**).\n\nSo, asking for **both bank statements and payslips is generally allowed only if that\u2019s within the \u201cmaximum of two documents\u201d rule**, and the bank statement must **not** be a full statement showing **daily transactions**.\n\nAlso, if they ask you for bank statements with daily transactions, that\u2019s **not allowed**, though you can **delete/redact private transactions** if you\u2019re required to provide a statement.\n\nIf you tell me exactly what they\u2019re asking for (e.g., \u201c3 months of bank statements with daily transactions\u201d and \u201clast 2 payslips\u201d), I can help you check it against these limits.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/resources-and-guides-for-renters/renters-guide/finding-and-applying-for-a-rental-property",
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/applying-signing-and-moving-in/applying-for-a-property"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "a5191690-7540-45c1-98ff-2673a8e13b04",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "What are the rules on rental bidding in Victoria?",
+      "latency_s": 4.034339500009082,
+      "http_error": null,
+      "response": "In Victoria, **\u201cbidding\u201d (offering higher rent than advertised) is not allowed** under the pricing rules for advertised rental properties.\n\nA rental provider/agent **must**:\n- **Advertise the rental at a fixed amount only** (e.g., **$475 per week**).\n\nA rental provider/agent **must not**:\n- **Advertise a price range**.\n- **Ask for, invite, or accept higher offers/rent than the advertised price**.\n- **Invite or accept offers of more than one month\u2019s rent in advance**.\n- **Charge any fee to show prospective renters the property**.\n\nAlso, they **can only advertise/offer the property to let** if they **reasonably believe** it meets the Residential Tenancies minimum standards.\n\nIf you want, tell me what the ad says (fixed price or range, and whether they mention \u201cbest offer\u201d or \u201chigher rent\u201d) and I can help you work out whether it appears compliant.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/resources-and-guides-for-renters/renters-guide/finding-and-applying-for-a-rental-property",
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/applying-signing-and-moving-in/applying-for-a-property"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "a29b9e99-7407-40f1-b799-f86071a0cc78",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "How much bond can a landlord charge?",
+      "latency_s": 4.1862982000020565,
+      "http_error": null,
+      "response": "In Victoria, a rental provider (landlord) can usually only ask for a bond of **no more than one month\u2019s rent**.\n\nThere are some exceptions where a higher bond may be requested:\n- if the **weekly rent is more than $900**, or\n- if **VCAT has set a higher bond** (for example due to the property\u2019s character or the quality of fittings/furniture).\n\nDifferent (often different) bond rules also apply for **rooming house**, **caravan park**, and **residential park (part 4A)** residents.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/rent-bond-bills-and-condition-reports/bond/bond-top-ups",
+        "https://www.consumer.vic.gov.au/housing/renting/rent-bond-bills-and-condition-reports/bond/bond-amounts-and-paying-a-bond",
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/applying-signing-and-moving-in/knowing-your-rights-when-signing-an-agreement"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "45fe8870-c9f4-42fe-a621-8e26d349b4ff",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "Where does my bond money actually go once I pay it?",
+      "latency_s": 4.88159689999884,
+      "http_error": null,
+      "response": "In Victoria, when you pay a rental bond, your bond money is held **in trust by the Residential Tenancies Bond Authority (RTBA)**.  \n\nSo it doesn\u2019t stay with the landlord\u2014it's kept by the RTBA, and it\u2019s **repaid to you at the end of the rental** (or, if you\u2019re eligible, it can be **ported/ transferred** to a new rental instead).",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/rent-bond-bills-and-condition-reports/bond/lodging-the-bond-with-the-rtba",
+        "https://www.consumer.vic.gov.au/housing/renting/rent-bond-bills-and-condition-reports/bond/bond-amounts-and-paying-a-bond"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "791c9f8b-d46f-4942-951b-a8107da27047",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "my landlord wants 2 months rent in advance, is that legal",
+      "latency_s": 4.002469600003678,
+      "http_error": null,
+      "response": "In Victoria, a rental provider generally **cannot ask for more than one month\u2019s rent in advance** (including at the start of the tenancy).\n\n**Exceptions:**\n- If your rent is **payable weekly**, the maximum they can ask for is **14 days\u2019 rent** (not 2 months).\n- If your **weekly rent is more than $900**, there may be **no set limit** on the amount they can ask for (up to the full agreement value), and they may invite you to pay more\u2014but you still don\u2019t have to agree to pay extra beyond what\u2019s required.\n\nSo, **if you\u2019re not paying weekly over $900/week**, asking for **2 months\u2019 rent in advance is not legal**.\n\nIf you tell me:\n1) your rent amount,  \n2) whether it\u2019s weekly or monthly, and  \n3) what your landlord says they want (e.g., bond + advance, or just advance),  \nI can help you check which rule applies.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/rent-bond-bills-and-condition-reports/rent/rent-payments-and-rent-in-advance",
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/applying-signing-and-moving-in/knowing-your-rights-when-signing-an-agreement",
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/resources-and-guides-for-renters/renters-guide/after-you-move-into-a-rental-property"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "6a5d4dd1-35f6-4ab7-a43d-ecaa91f2082a",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "Who gets the bond if me and my housemates are on the same lease and one person leaves?",
+      "latency_s": 3.7501289999927394,
+      "http_error": null,
+      "response": "If you\u2019re on the same lease (co-renters) and one person leaves, the **bond itself stays lodged with the Residential Tenancies Bond Authority (RTBA)**.  \n\n- The **outgoing renter\u2019s share is transferred to the incoming renter (or remaining renters, as agreed between you)** **within 5 days** of the new co-renter moving in.  \n- The RTBA will **only release the bond at the end of the tenancy** if **all renters listed on the bond/lease can complete the bond claim**.\n\nSo, **no one \u201cgets the bond\u201d until the end of the rental**, and at that point it\u2019s released based on the bond claim process for everyone who is (or has been) listed. Any **money movements between co-renters are private** and handled between yourselves, but the RTBA controls the actual release.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/people-moving-in-and-out/ending-a-corenting-arrangement",
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/co-renting-renting-with-other-people"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "cd370499-7d29-44a8-a6b9-7cc52b698eba",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "What happens to my bond if the rental provider sells the property?",
+      "latency_s": 3.7008623000001535,
+      "http_error": null,
+      "response": "If the rental provider sells the property, this counts as a **rental provider transfer** under the Residential Tenancies Bond Authority (RTBA) system. The bond generally **stays with the RTBA**, but the **rental provider (bond-holder)** on the bond is required to be updated.\n\nSpecifically, the new/updated rental provider must have the transfer started so the bond is held under the correct parties\u2014**the rental provider must notify the RTBA within 5 days of the transfer taking effect** (including updating the bond for the new rental provider / renter names where applicable).  \n\nWhen the tenancy ends, **only the people listed on the bond** will be able to complete the bond claim.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/people-moving-in-and-out/transferring-a-rental-agreement",
+        "https://www.consumer.vic.gov.au/housing/renting/rent-bond-bills-and-condition-reports/bond/transferring-rental-providers-on-a-bond"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "6f4890c1-3a97-4fd6-b2d1-99d8dcf562d6",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "What has to be in a residential rental agreement?",
+      "latency_s": 3.596335700000054,
+      "http_error": null,
+      "response": "In Victoria, a **residential rental agreement (lease)** must include the following key things:\n\n- **The amount of rent** and **how it must be paid**  \n- **How rent increases will be calculated**  \n- **The length and type of agreement** (e.g., short fixed-term, long fixed-term, or periodic/month-to-month)  \n- **The amount of bond**  \n- **Any conditions and rules**, including **any special terms** allowed under the law\n\nAlso, if the agreement is **written**, it must use the legally defined **\u201cprescribed form,\u201d** and any extra terms must not take away renters\u2019 rights under Victorian rental law.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/different-rental-agreements/residential-rental-agreements",
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/applying-signing-and-moving-in/knowing-your-rights-when-signing-an-agreement"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "493a7cd8-214a-46c7-a8ad-36c800e1796b",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "What's the difference between a fixed-term and periodic lease?",
+      "latency_s": 6.053271499986295,
+      "http_error": null,
+      "response": "In Victoria, there are different rental agreement types based on what happens at the end of a fixed term:\n\n- **Fixed-term lease (fixed-term rental agreement):**  \n  Runs for a **set end date** for a **specific period** (often **6 or 12 months**, and short fixed-term is **up to 5 years**). The tenancy doesn\u2019t automatically become month-to-month while it\u2019s still within that agreed end date.\n\n- **Periodic lease (periodic / month-to-month agreement):**  \n  Becomes the arrangement when a **fixed-term lease ends and the renter stays** without giving notice to leave and without both parties agreeing to a new fixed term. In that case, it **automatically rolls over** into a **periodic (month-to-month)** agreement.\n\nIn periodic agreements, the rules can be influenced by the original fixed term: for example, if the original fixed term was **5 years or less**, the **terms and conditions from the original agreement continue** into the periodic agreement.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/renewing-a-rental-agreement",
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/different-rental-agreements/residential-rental-agreements"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "b29c8313-370b-4998-9726-ea78785cac25",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "Moving in next week, what should I check on the condition report?",
+      "latency_s": 5.033502399994177,
+      "http_error": null,
+      "response": "Before you move in next week, you should:\n\n- **Thoroughly inspect the property/site/caravan/room** and compare what\u2019s there with what\u2019s recorded on the **condition report**.\n- **Add your own notes** about anything that is:\n  - **unclean**\n  - **damaged**\n  - **not working**\n  - or otherwise not in the condition you expect at move-in.\n- **Take photos** of any **pre-existing damage** (or issues) to support your notes.\n- Make sure the rental provider/agent/operator has **filled in their part, signed it, and given you 2 copies before entry**.\n- **Return one signed copy within the required timeframe** (in the guide this is **within 5 business days** for residential rentals / rooming houses; some residential park/caravan park guides use a shorter period\u2014so follow the timeline that applies to your type of accommodation).\n- **Keep your copy** of the condition report, as it may be important if there\u2019s a dispute later about **cleaning, damage, or missing items**.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/resources-and-guides-for-renters/rooming-house-residents-guide",
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/resources-and-guides-for-renters/caravan-park-guide",
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/resources-and-guides-for-renters/part-4a-dwelling-guide",
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/resources-and-guides-for-renters/renters-guide/before-you-move-into-a-rental-property"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "9dc9f8f5-6e8a-4c92-b534-20eb1f4eecb0",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "The agent never gave me a condition report. What do I do?",
+      "latency_s": 5.340653099992778,
+      "http_error": null,
+      "response": "If the agent didn\u2019t give you a **condition report before you moved in**, you should act quickly because it\u2019s the document used to decide disputes about **pre-existing damage, cleaning, and missing items**.\n\n**What you can do now (practical steps):**\n1. **Ask the agent/rental provider for the condition report immediately** (in writing if possible).  \n2. **Inspect the property and document its condition**:\n   - Make notes of anything **unclean, damaged, or not working**.\n   - **Take photos/videos** as evidence (especially of anything you believe was already there before you moved in).\n3. **Keep your own records** (your photos/notes matter if there\u2019s a dispute later, especially since you weren\u2019t given the report).\n\n**Key legal/guide point from Consumer Affairs Victoria:**\n- The rental provider/agent **must** prepare, **sign**, and give you **two copies** (or **one electronic copy**) of a condition report **before you move in**.\n- You\u2019re also usually required to return one signed copy within **5 business days**, but in your case the problem is that it was not provided in the first place.\n\nIf you want, tell me what state you\u2019re in (**Victoria**) and whether it\u2019s a **standard rental**, a **rooming house**, or a **caravan park/site**\u2014I can tailor the next steps more precisely.\n\nIf you need help enforcing your rights, you can contact Consumer Affairs Victoria here:  \nhttps://www.consumer.vic.gov.au/contact-us",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/resources-and-guides-for-renters/rooming-house-residents-guide",
+        "https://www.consumer.vic.gov.au/housing/renting/rent-bond-bills-and-condition-reports/condition-reports",
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/resources-and-guides-for-renters/renters-guide/before-you-move-into-a-rental-property"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "842e9713-ed00-41e1-83c1-a6b790aff667",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "How often can my rent be increased?",
+      "latency_s": 4.530300099999295,
+      "http_error": null,
+      "response": "In Victoria, a rental provider can generally increase rent **no more than once in a set period**:\n\n- **Most tenancies:** rent can\u2019t be increased **more than once every 12 months**.\n- **Tenancies that started before 19 June 2019:** rent can\u2019t be increased **more than once every 6 months**.\n- **Fixed-term (lease) agreements with an end date:** the provider can\u2019t raise rent **until the fixed term ends**, **unless** your rental agreement specifically allows increases during the fixed term. If it does, the same **6-month/12-month** limits apply depending on when the agreement started (as above).\n\nIf you tell me **when your agreement started** and whether it\u2019s **fixed-term or periodic**, I can help narrow down the exact timeframe that applies to you.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/rent-bond-bills-and-condition-reports/rent/rent-increases",
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/resources-and-guides-for-renters/renters-guide/after-you-move-into-a-rental-property"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "1204b82c-4f9c-4cb3-b88e-8ce835dc502d",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "My rent went up twice in 8 months. Is this allowed?",
+      "latency_s": 4.653101600008085,
+      "http_error": null,
+      "response": "Based on Victorian rules, **it depends on the type of rental agreement and when it started**, but in most cases **rent can\u2019t be increased more than once within a set time period**.\n\nFrom the information provided:\n\n- **Most tenancies (agreements starting on or after 19 June 2019):** rent can only be increased **once in any 12-month period**.\n- **Agreements started before 19 June 2019 (or becoming periodic then):** rent can only be increased **once in any 6-month period**.\n\nSo if your rent was increased **twice within 8 months**:\n- If your agreement falls under the **12-month rule**, then **a second increase within 8 months is not allowed**.\n- If it falls under the **6-month rule**, it would still depend on the exact timing\u2014**a second increase could only be allowed if at least 6 months passed between the increases**.\n\nIf you tell me **(1) whether your lease is fixed-term or periodic (month-by-month)** and **(2) the date your tenancy started (or when the rent increases occurred)**, I can work out which rule applies more precisely.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/rent-bond-bills-and-condition-reports/rent/rent-increases",
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/resources-and-guides-for-renters/renters-guide/after-you-move-into-a-rental-property"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "38d9a251-efb0-4e89-a5ff-8d4deac46251",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "What payment methods does my landlord have to accept?",
+      "latency_s": 3.972614500002237,
+      "http_error": null,
+      "response": "Under Victorian renting laws, your landlord (rental provider) and any agent generally must accept the rent payment methods you and they agree on in the rental agreement, **and** they must allow certain electronic options.\n\nSpecifically, the Consumer Affairs Victoria rules say your landlord must:\n\n- **Accept Centrepay** (the Commonwealth bill-paying service) **if you receive Centrelink payments** and want to pay rent that way.\n- **Allow rent to be paid by another form of electronic funds transfer** (in addition to Centrepay).\n- **Not require you to use a post-dated cheque** (i.e., a cheque dated in the future).\n\nAlso, while your landlord can nominate a preferred method in the rental agreement, **you should agree on the method before you sign**, and **they must not charge you fees for paying rent** (your usual bank fees can still apply).",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/rent-bond-bills-and-condition-reports/rent/rent-payments-and-rent-in-advance",
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/resources-and-guides-for-renters/renters-guide/after-you-move-into-a-rental-property"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "43c09eac-f979-4784-a5eb-9d117a56553d",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "I've fallen behind on rent. What can happen?",
+      "latency_s": 6.153592800008482,
+      "http_error": null,
+      "response": "If you\u2019re behind on rent in Victoria, the rental provider can take steps that may ultimately lead to an eviction.\n\n**1) They should first try to contact you and negotiate**\n- Where possible, the rental provider should contact you about the late rent and try to reach an arrangement.\n\n**2) They can give you a notice to vacate for non-payment**\n- If you don\u2019t pay, they may give you a **notice to vacate**.\n\n**3) You can avoid eviction by paying in time**\n- If you\u2019re given a notice to vacate for rent arrears, you can **avoid eviction by paying the rent owing by the vacate date stated on the notice**\u2014even if the matter is already before **VCAT**.\n- If you pay by that vacate date, the notice no longer applies.\n\n**4) There are \u201c4 strikes\u201d limits**\n- If **more than four** notices to vacate are issued to you for non-payment within a **12-month period**, you\u2019re treated as having **4 strikes**.\n- After that, a **fifth** notice to vacate can lead the rental provider to apply to **VCAT** for a **possession (eviction) order**.\n- **VCAT can\u2019t dismiss solely** because you say you could pay under a payment plan.\n\n**5) VCAT may issue a possession (eviction) order**\n- If you don\u2019t pay after a notice to vacate, the rental provider can apply to **VCAT** for a **possession order**.\n- If granted, this is an order for you to leave, and it can be **enforced by police**.\n- In some special circumstances, VCAT may allow you to enter a **payment plan**.\n\n**6) Payment plans (where VCAT has been applied to)**\n- If a possession order application is before VCAT due to rent owing, a **payment plan can sometimes be agreed** (including through a process to lodge the plan before the hearing).\n- If you **pay as agreed**, the possession order will be **dismissed** and the rental agreement continues.\n- If you **don\u2019t pay**, the hearing can be **fast-tracked** and VCAT may issue the possession order.\n\n**Note:** These \u201c4 strikes\u201d rules **don\u2019t apply** to **site tenants in residential parks or villages**.\n\nIf you tell me whether you\u2019ve received a **notice to vacate**, and how many such notices you\u2019ve had in the last **12 months**, I can explain what risk level you\u2019re in.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/rent-bond-bills-and-condition-reports/rent/late-or-unpaid-rent"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "489c2089-4296-4fca-8785-85f4861570b9",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "How do I ask for a rent reduction if the property has problems?",
+      "latency_s": 4.908279199997196,
+      "http_error": null,
+      "response": "If the property has problems, the usual way to seek a rent reduction in Victoria is to ask for a **rent reduction/waiver due to repairs** (i.e., where the premises are not reasonably liveable).\n\n**What to do:**\n1. **Raise the issue as a repair problem with your rental provider/operator** (include details about what\u2019s wrong and when it started).\n2. **Ask them to fix it** (and explain that the problems are affecting your ability to live there).\n3. **Request rent reduction/waiver and/or help with relocation costs if you can\u2019t live there while repairs are being done.**  \n   - If you have to move out into **temporary accommodation during repairs**, you can ask your rental provider to **reduce or waive rent** or **pay costs to help you find somewhere to stay**.\n4. **If the problem involves urgent health/safety issues (e.g., pests, mould, damp, unsafe/insecure conditions):**\n   - Tell them it\u2019s urgent and request urgent repairs.\n   - You may need to provide **evidence** that it\u2019s dangerous (for example, an assessment by an occupational hygienist/environmental health professional or a doctor\u2019s report).  \n   - You may be able to apply to **VCAT** to recover costs of health/assessment reports.\n\nIf you tell me **what problems** you have (e.g., mould, pests, structural issues, utilities not working) and whether you **can still live there or need to move out**, I can help you draft a suitable request to your rental provider.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/repairs-alterations-safety-and-pets/repairs/temporary-accommodation-during-repairs",
+        "https://www.consumer.vic.gov.au/housing/renting/rent-bond-bills-and-condition-reports/rent/challenging-rent-increases-or-high-rent",
+        "https://www.consumer.vic.gov.au/housing/renting/repairs-alterations-safety-and-pets/pests-infestations-and-mould"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "ff4fc299-12fa-4e15-81c2-ce56e26663c0",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "What is classed as an urgent repair?",
+      "latency_s": 4.575057599999127,
+      "http_error": null,
+      "response": "In Victoria, **urgent repairs** are repairs that must be done **immediately** because they make the rental property **unsafe** or **difficult to live in**.\n\nExamples of what\u2019s classed as an urgent repair include:\n\n- **Burst water service**\n- **Blocked or broken toilet or toilet system**\n- **Serious roof leaks**\n- **Gas leak**\n- **Dangerous electrical fault**\n- **Flooding or serious flood damage**\n- **Serious storm or fire damage**\n- **Essential services/appliances** not working (for example hot water, water, cooking, heating or laundering)\n- **Gas, electricity or water supply** not working\n- A **cooling appliance/service** provided by the rental provider not working\n- The property **doesn\u2019t meet minimum standards**\n- A **safety-related device** not working (for example a **smoke alarm** or **pool fence**)\n- A fixture/fitting/appliance not working and **causing a lot of water to be wasted**\n- Any fault/damage making the property **unsafe or insecure**, including **pests, mould or damp** related to the building structure\n- **Serious problem with a lift or staircase**\n\nIf a repair isn\u2019t on this urgent list, it\u2019s generally treated as a **non-urgent/general repair**.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/repairs-alterations-safety-and-pets/repairs/repairs-in-rental-properties",
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/resources-and-guides-for-renters/rooming-house-residents-guide",
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/resources-and-guides-for-renters/renters-guide/after-you-move-into-a-rental-property"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "4265fb4f-51e0-43ac-86e4-daa7241b71bb",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "My hot water has stopped working. Who fixes it and how fast?",
+      "latency_s": 4.025619799998822,
+      "http_error": null,
+      "response": "In a **Victorian rooming house**, if the **hot water system** stops working, that\u2019s generally an **urgent repair**.\n\n**Who fixes it?**  \n- The **rooming house operator** (the provider) must arrange the repair.\n\n**How fast?**  \n- The operator must **respond without delay** and have the urgent repair **done immediately**, because urgent repairs are those needed straight away to make the property livable.\n\n**What should you do?**  \n- **Tell the operator as soon as possible** that your hot water has stopped.\n\n**If they don\u2019t act quickly enough:**  \n- You can arrange the urgent repair yourself and pay for it, but you must do it as an **urgent repair** and you can usually claim reimbursement **up to $2,500**.  \n- The operator must repay you **within 7 days** after they receive a **written request** from you.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/resources-and-guides-for-renters/rooming-house-residents-guide",
+        "https://www.consumer.vic.gov.au/housing/renting/repairs-alterations-safety-and-pets/repairs/repairs-in-rental-properties",
+        "https://www.consumer.vic.gov.au/housing/renting/repairs-alterations-safety-and-pets/gas-electrical-and-water-safety-standards/rooming-house-operators-gas-and-electrical-obligations",
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/resources-and-guides-for-renters/renters-guide/after-you-move-into-a-rental-property"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "1ab2113c-4c2f-4956-a229-457ce93e9b3f",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "What are the minimum standards for rental properties in Victoria?",
+      "latency_s": 3.228814899994177,
+      "http_error": null,
+      "response": "In Victoria, **all rental properties must meet the \u201cminimum standards\u201d across 15 categories** under the Residential Tenancies Regulations 2021.\n\nThese categories include: **bathroom, electrical safety, heating, kitchen, laundry, lighting, locks, mould and damp, structural soundness, toilets, ventilation, vermin-proof bins, windows, window coverings, and window covering anchors**.\n\nRental providers (landlords) and their agents must ensure the property meets these minimum standards **when the property is advertised/ready to be let**, and **again before the renter moves in**. (Rooming houses have special rules.)",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/repairs-alterations-safety-and-pets/minimum-standards",
+        "https://www.consumer.vic.gov.au/housing/renting/repairs-alterations-safety-and-pets/minimum-standards/minimum-standards-for-rental-properties",
+        "https://www.consumer.vic.gov.au/housing/renting/repairs-alterations-safety-and-pets/minimum-standards/checklist-rental-properties-minimum-standards"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "e34245dc-e665-4ed4-a75b-ca9fc11dd975",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "Are there rules about mould in rental properties?",
+      "latency_s": 3.8501512999937404,
+      "http_error": null,
+      "response": "Yes. Under Victoria\u2019s rental minimum standards, **all rooms in a rental property must be free from mould and damp that is caused by, or related to, the building structure** (the \u201cmould and damp\u201d minimum standard).\n\nAlso, **mould is treated as urgent**\u2014it can harm health and damage property\u2014so if you see mould (including related damp issues), you should **tell your rental provider right away**.\n\nYou can read more on the Consumer Affairs Victoria website: https://www.consumer.vic.gov.au/housing/renting.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/resources-and-guides-for-renters/renters-guide/before-you-move-into-a-rental-property",
+        "https://www.consumer.vic.gov.au/housing/renting/repairs-alterations-safety-and-pets/minimum-standards/checklist-rental-properties-minimum-standards",
+        "https://www.consumer.vic.gov.au/housing/renting/repairs-alterations-safety-and-pets/minimum-standards/minimum-standards-for-rental-properties",
+        "https://www.consumer.vic.gov.au/housing/renting/repairs-alterations-safety-and-pets/pests-infestations-and-mould"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "a1d900b8-a5c6-43c9-ae76-b648101cbaf1",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "who's responsible for smoke alarms in a rental",
+      "latency_s": 4.821533800000907,
+      "http_error": null,
+      "response": "In Victoria, **both the rental provider and the renter have responsibilities for smoke alarms**:\n\n- **Rental provider (landlord/agent/rooming house operator) must:**\n  - Ensure smoke alarms are **fitted** in the rental premises.\n  - Make sure all smoke alarms are **correctly installed** and **in working order**.\n  - Ensure alarms have the required **batteries / replacement batteries**.\n  - Have smoke alarms **tested at least once every 12 months** (in line with the manufacturer\u2019s instructions).\n  - Provide the renter with **written information** on how each alarm works, how to test it, and the renter\u2019s duties (not to tamper and to report faults).\n\n- **Renter must:**\n  - **Report** any smoke alarm that is **faulty or not working**.\n  - **Not deactivate, remove, or interfere** with smoke alarms (including by visitors).\n  - When moving out, they should **leave the smoke alarm batteries in place**.\n\nIf a renter tampers with a smoke alarm or it\u2019s not kept operating properly, it can be a **breach of duty**.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/repairs-alterations-safety-and-pets/keeping-the-property-safe/smoke-alarms-and-fire-safety"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "04eac6dd-5ce4-47d9-b345-1a2ab317f983",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "Can I withhold rent until the repairs are done?",
+      "latency_s": 4.760750100002042,
+      "http_error": null,
+      "response": "In Victoria, **you generally can\u2019t simply withhold (stop paying) rent just because repairs are still pending**.\n\nInstead, Consumer Affairs Victoria says renters must **continue paying rent while repairs are waiting to be done or while you\u2019re waiting to be reimbursed**. If there\u2019s a dispute about the repairs, you can use **Rental Dispute Resolution Victoria (RDRV)** to have your rent paid into Consumer Affairs Victoria\u2019s **\u201cRent Special Account\u201d**, meaning the rental provider **does not receive the rent** until the dispute is resolved. If RDRV doesn\u2019t resolve it, you can then apply to **VCAT**.\n\nIf you tell me whether you\u2019re a **renter (lease/room)** or a **rooming house resident**, and what type of repair is involved, I can point you to the most relevant process.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/repairs-alterations-safety-and-pets/repairs/repairs-in-rental-properties",
+        "https://www.consumer.vic.gov.au/housing/renting/repairs-alterations-safety-and-pets/repairs/temporary-accommodation-during-repairs"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "8a8f46bf-ad53-46f4-a909-ad73b9e10b2b",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "Can I install a security camera or a new lock?",
+      "latency_s": 5.2503298000083305,
+      "http_error": null,
+      "response": "Yes\u2014**but it depends on what kind** of camera/lock you want to install.\n\n### Security camera\n- **You can install a removable security camera without your rental provider\u2019s permission**, as long as it\u2019s **not hardwired** (e.g., **battery or solar powered**).\n- You must also ensure the camera **doesn\u2019t affect your neighbours\u2019 privacy**, is **easy to remove**, and **doesn\u2019t damage or permanently change** the property.\n- **Exception:** if the building is on the **heritage register**, these rules may not apply.\n\nIf you want a **hardwired/permanent** camera, you generally need your rental provider\u2019s permission, but they **can\u2019t unreasonably refuse** it (especially where it\u2019s for family violence safety).\n\n### New lock\nThe context you provided mentions that you **may also be able to change the locks**, but it doesn\u2019t give the specific conditions for changing locks.  \nIf you tell me what type of lock/change you mean (e.g., replacing the front door lock, adding a new deadbolt, changing the cylinder, changing a shared mailbox key), I can help more reliably.  \n\nIf you need quick guidance, Consumer Affairs Victoria also covers \u201cRenters making changes to the property\u201d from the related link on their page: https://www.consumer.vic.gov.au/housing/renting",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/family-violence-when-renting/installing-security-devices"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "06a0d9ab-c642-49bf-be1d-d439f380a862",
+      "score": 0.5,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "Does the landlord have to say yes if I ask to keep a pet?",
+      "latency_s": 3.8182096000091406,
+      "http_error": null,
+      "response": "No. In Victoria, a landlord (rental provider) does **not** have to say yes to your pet request.\n\n- You must ask permission to keep a pet.\n- The landlord must consider your request and can only refuse **if they have a good reason**.\n- The landlord can also agree but only **on certain conditions** (for example, where the pet can/can\u2019t be kept).\n- If you don\u2019t accept the proposed conditions and the landlord wants to exclude the pet, the landlord must apply to **VCAT** for an order.\n- The landlord has **14 days** to decide after receiving your request. If they **don\u2019t respond at all**, you can keep the pet.\n- While VCAT is deciding (if the landlord applies), you **can\u2019t** keep the pet.\n\nIf you want, tell me whether you\u2019re renting a standard rental property, a room in a rooming house, or an apartment/unit\u2014I can tailor the steps to your situation.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/resources-and-guides-for-renters/rooming-house-residents-guide",
+        "https://www.consumer.vic.gov.au/housing/renting/repairs-alterations-safety-and-pets/pets"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "da48dd5d-8008-44ea-818b-a08d1b14e434",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "How much notice must the landlord give before entering the property?",
+      "latency_s": 3.6799292999930913,
+      "http_error": null,
+      "response": "In Victoria, the amount of notice a landlord must give before entering depends on the reason for entry. Written notice is required, and the minimum notice periods include:\n\n- **General (routine) inspection:** **7 days**\n- **Showing the property to renters, prospective buyers, or lenders:** **48 hours**\n- **Having the property valued:** **7 days** (and entry must be within allowed times, e.g., **8am\u20136pm** on non\u2013public holidays)\n\nIf you tell me the reason the landlord says they want to enter, I can confirm the exact notice period that applies.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/rental-providers-inspecting-or-entering-a-property/when-a-rental-provider-can-enter-a-property"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "4bc7fd41-95de-4dff-8c1e-697795f5988d",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "My landlord keeps turning up unannounced. What are my rights?",
+      "latency_s": 5.256381300001522,
+      "http_error": null,
+      "response": "In Victoria, your landlord (rental provider) can enter your rental property, but they must **act reasonably** and **follow the entry laws**.\n\n### What you can do if they keep turning up unannounced\n- **They must not enter in an unreasonable way.** \u201cUnreasonable\u201d can include conduct that most people would think isn\u2019t fair\u2014for example:\n  - **repeated visits that aren\u2019t really needed**, such as coming by once a week for small repairs that aren\u2019t necessary; or\n  - **an agent asking you to agree to entry when they\u2019re at the property without having given notice**.\n- If you think the landlord/agent is acting unreasonably, you can **apply to VCAT** for a remedy.\n\n### Your remedies (VCAT)\nIf the rental provider has breached their duties, **VCAT can:**\n- make a **compensation order**, and/or\n- make a **prohibition order** (to **stop the rental provider and their agent from entering for a set period**) where the law hasn\u2019t been followed.\n\n### Important note\nEven though a landlord may have the right to enter for purposes like inspections or repairs, they still must **not stay longer than necessary**, and they can\u2019t use entry rights to disturb you unfairly.\n\nIf you want, tell me:\n1) whether they\u2019re entering for repairs, inspections, or \u201cgeneral\u201d reasons, and  \n2) whether they ever give you notice,  \nand I can suggest what\u2019s most likely to count as \u201cunreasonable\u201d in your situation.  \n\nIf you need more detail, you can also check: https://www.consumer.vic.gov.au/housing/renting or contact Consumer Affairs Victoria at https://www.consumer.vic.gov.au/contact-us.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/rental-providers-inspecting-or-entering-a-property/when-a-rental-provider-can-enter-a-property",
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/resources-and-guides-for-renters/renters-guide/after-you-move-into-a-rental-property"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "80930381-a79e-48ea-a87b-1d4d77702607",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "How much notice do I need to give to leave a periodic lease?",
+      "latency_s": 3.687404600001173,
+      "http_error": null,
+      "response": "To leave a **periodic (month-to-month) lease** in Victoria, you generally must give **28 days\u2019 written notice** using the required **\u201cnotice of intention to vacate\u201d** form.\n\nAlso make sure the **notice end date** is not before your required notice period ends. If you leave without giving the required notice, you may be charged lease-break costs.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/moving-out-giving-notice-and-evictions/breaking-a-rental-agreement",
+        "https://www.consumer.vic.gov.au/housing/renting/moving-out-giving-notice-and-evictions/giving-notice-as-a-renter/renter-giving-notice"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "e5d2c926-2b77-4510-b6db-9f907a529e08",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "Can I leave before my fixed-term lease finishes?",
+      "latency_s": 3.903668500002823,
+      "http_error": null,
+      "response": "Yes\u2014sometimes.\n\nIf you have a **fixed-term** residential lease in Victoria, you **can leave before the end date**, but you may have to pay **lease-break fees and charges** unless you qualify for one of the **limited reasons** set out by Consumer Affairs Victoria.\n\nFrom the guidance in your context, you can end the lease **without paying costs** if (among other specific reasons) the **rental provider has given you a notice to vacate** because you are a **public tenant no longer meeting eligibility requirements** (with **at least 14 days\u2019 notice**), or if you **need temporary crisis accommodation** (also requiring **at least 14 days\u2019 written notice**, and you must meet the documentary evidence requirements).\n\nIn all cases, you must give **written notice** and follow the **required notice timeframes**.\n\nIf you tell me the reason you want to leave (and whether you\u2019re a public tenant), I can help you check which category you might fit.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/moving-out-giving-notice-and-evictions/breaking-a-rental-agreement",
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/resources-and-guides-for-renters/renters-guide/moving-out-of-a-rental-property",
+        "https://www.consumer.vic.gov.au/housing/renting/moving-out-giving-notice-and-evictions/giving-notice-as-a-renter/renter-giving-notice"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "0e464ce3-76ba-466a-b692-136f3c78ff21",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "Can I end my lease if I'm experiencing family violence?",
+      "latency_s": 3.348618699994404,
+      "http_error": null,
+      "response": "Yes. In Victoria, if you\u2019re experiencing family violence, you can apply to the **Victorian Civil and Administrative Tribunal (VCAT)** to have your rental agreement (lease) **ended** (or changed for safety) so you and/or your children can leave safely.\n\nConsumer Affairs Victoria explains that you can apply to VCAT **even if your name is not on the lease**, and the Tribunal can make orders that may allow you to **leave before the lease ends without paying lease-break fees**.\n\nIf you want to look up the specific legal provisions, they relate to the **Residential Tenancies Act 1997**, including:\n- **s 91V** (termination or new residential rental agreement due to family violence/personal violence)\n\nFor more help, Consumer Affairs Victoria\u2019s guidance is at:\nhttps://www.consumer.vic.gov.au/housing/renting",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/moving-out-giving-notice-and-evictions/giving-notice-as-a-renter/renter-giving-notice",
+        "https://www.consumer.vic.gov.au/housing/renting/family-violence-when-renting/changing-or-ending-the-rental-agreement"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "aebff8e0-3b88-4530-912a-6cd9c186f952",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "The landlord says they're selling. Do I have to leave?",
+      "latency_s": 5.197009800001979,
+      "http_error": null,
+      "response": "In **most cases, no\u2014you don\u2019t have to leave just because the landlord says they\u2019re selling**. However, the landlord **can** give you a notice to vacate if the sale is set up in a way that legally permits it.\n\n### If you\u2019re renting a *rooming house* (rooming house agreement)\nYou may be required to leave **only if** the operator gives proper notice and evidence, for example:\n- the rooming house is being sold with **vacant possession** (or another sale condition that prevents you staying), and\n- the notice includes **supporting evidence** (such as a dated signed contract of sale, or contract/authority to sell with a licensed agent, or contract prepared by a conveyancer/legal practitioner), and\n- you\u2019re given **at least 90 days\u2019 notice**.\n\n### If you\u2019re in a *normal rental property* (a lease)\nSelling alone doesn\u2019t automatically mean you must leave. The law is about whether a **formal notice to vacate** is issued and whether any sale arrangements are properly disclosed and handled. (Also, landlords typically must follow legal entry rules for inspections.)\n\n### Important\nWhether you must leave depends on:\n1) whether it\u2019s a **rooming house** or a **rental property**, and  \n2) whether you received a **proper formal notice** with the **required notice period and evidence/requirements**.\n\nIf you tell me whether you\u2019re in a **rooming house** or a **lease**, and what notice you were given (and the date it was issued), I can help you work out what the landlord is allowed to do.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/moving-out-giving-notice-and-evictions/notice-to-vacate/notice-to-vacate-in-rental-properties",
+        "https://www.consumer.vic.gov.au/housing/renting/moving-out-giving-notice-and-evictions/notice-to-vacate/giving-notice-to-a-rooming-house-resident",
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/using-a-property-manager-or-agent",
+        "https://www.consumer.vic.gov.au/housing/renting/moving-out-giving-notice-and-evictions/giving-notice-as-a-renter/renter-giving-notice"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "dfb2cbd7-9560-489d-91d2-e160a4cfdba6",
+      "score": 0.5,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "I got a notice to vacate. What are my options?",
+      "latency_s": 6.385607200005325,
+      "http_error": null,
+      "response": "If you\u2019re in Victoria and you\u2019ve been given a **notice to vacate**, your main options depend on **what type of tenancy you have (rented premises vs rooming house vs caravan park/site tenant)** and **what reason** the notice gives.\n\n### 1) Check whether the notice is valid\nA notice to vacate is a **formal legal step** for the rental provider to end a rental agreement for **a permitted reason**. Make sure the notice:\n- states the **reason** for ending the agreement (and is one of the allowed reasons), and\n- gives the required **notice period** (or\u2014if it\u2019s \u201cimmediate\u201d\u2014that it fits the law\u2019s \u201cno minimum notice\u201d situations).\n\n### 2) Decide whether you will leave by the termination date\n- If you **leave by the termination date**, the provider should not be able to seek an eviction order.\n- If you **don\u2019t leave**, the provider may apply to **VCAT** for an **eviction/possession order**.\n\n### 3) If you\u2019re in a rooming house: you may be able to challenge\nFor **rooming house residents**, Consumer Affairs Victoria notes you can **challenge a notice to vacate**. If you don\u2019t leave and **you haven\u2019t applied to VCAT**, the operator can apply for an **eviction order**.\n\n### 4) If the notice is for reconstruction/repairs/renovations in a rooming house\nIf the notice is for **reconstruction, repairs or renovations** that can\u2019t proceed unless you vacate, the operator must:\n- have **all necessary permits**, and\n- include required **evidence**, including (either):\n  - **photos** showing repairs are required **and** a **contract/quotation** from a suitably qualified tradesperson stating the repair details, reasons you must vacate, and estimated time to complete; **or**\n  - a **building permit**.\nThe **minimum notice period** for this reason is **90 days**.\n\n### 5) If you don\u2019t agree: act quickly\nIf you want to dispute the notice (especially for rooming house situations), you should consider applying to **VCAT** rather than waiting\u2014because the operator can apply to VCAT for an eviction order if you don\u2019t leave and haven\u2019t already applied.\n\n---\n\nIf you tell me:\n1) what type of accommodation you\u2019re in (**rooming house / rental house-unit / caravan park / site tenant**), and  \n2) the **reason** written on the notice (and whether it says immediate or how many days),  \n\n\u2026I can help you narrow down which options apply to your situation and what to look for in the notice.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/moving-out-giving-notice-and-evictions/notice-to-vacate/notice-to-vacate-in-rental-properties",
+        "https://www.consumer.vic.gov.au/housing/renting/moving-out-giving-notice-and-evictions/notice-to-vacate/giving-notice-to-a-rooming-house-resident",
+        "https://www.consumer.vic.gov.au/housing/renting/moving-out-giving-notice-and-evictions/evictions-and-immediate-notice/immediate-notice",
+        "https://www.consumer.vic.gov.au/housing/renting/moving-out-giving-notice-and-evictions/evictions-and-immediate-notice/violent-or-dangerous-behaviour-rooming-houses"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "9dad9d94-2854-4c64-9ea9-a296e5b2a3ef",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "Can my landlord end my lease because I'm complaining about repairs?",
+      "latency_s": 4.35152399999788,
+      "http_error": null,
+      "response": "Yes\u2014**but only in limited circumstances**.\n\nUnder Victorian renting law, a **landlord (rental provider) can end a rental agreement if they need to do repairs**. Also, repairs are something the rental provider must deal with, and that can sometimes mean the agreement may be ended **because the premises can\u2019t be properly repaired while you stay** (for example, if the repairs require you to move out).  \n\nHowever, **a landlord generally can\u2019t lawfully end your lease just because you complained about repairs**. If you\u2019re complaining in good faith about needed repairs, that is not automatically a valid reason to terminate.\n\nIf you tell me **what kind of tenancy you have** (standard rental vs rooming house) and **what the landlord\u2019s reason is for ending the lease**, I can help you narrow down what options/rights you may have.  \n\nFor reliable guidance, see: https://www.consumer.vic.gov.au/housing/renting (and the Repairs, alterations, safety and pets section), or contact Consumer Affairs Victoria: https://www.consumer.vic.gov.au/contact-us.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/repairs-alterations-safety-and-pets/repairs/temporary-accommodation-during-repairs"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "664cf961-10a1-4beb-b6ff-f470bcf00ef9",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "How do I get my bond back when I move out?",
+      "latency_s": 5.635917699997663,
+      "http_error": null,
+      "response": "To get your bond back when you move out (Victoria), you generally need to **work with the bond claim process** through the Residential Tenancies Bond Authority (RTBA) and make sure you only accept claims you agree with.\n\n**1) Try to agree with the operator/landlord about the bond final amount**\n- Before you move out, **you and the rental provider/rooming house operator should try to agree** how the bond will be finalised.\n- If a claim is made, make sure the **agreed division of the bond** is recorded on the bond claim form.\n\n**2) Only accept the bond claim if you agree**\n- The rental provider/operator will usually start the claim **online with the RTBA**.\n- You should **only accept** the claim if you agree with:\n  - the **amount** you will get back, and\n  - the **repayment details**.\n- If something is wrong, you can **request changes**.\n\n**3) RTBA repayment timing**\n- Once both parties accept, the **RTBA usually pays the bond within 1 business day**.\n\n**4) If the bond claim isn\u2019t something you agree with**\n- You can also **start the bond claim process directly with the RTBA**.\n- The rental provider then has **14 days to dispute**. If they don\u2019t dispute, the **RTBA pays you**.\n\n**5) What they can deduct (and what they must do)**\nA provider/operator can claim only for specific reasons, such as:\n- **damage caused by you or your visitors** (but not fair wear and tear), and/or\n- **cleaning costs** if you **haven\u2019t left the property reasonably clean**.\n\nIf they want to claim part/all of the bond, they must:\n- give you **at least 3 business days\u2019 notice before lodging the claim**, and\n- provide **evidence that supports their claim**, and that **does not contradict the condition report**.\n\nIf you want, tell me whether you\u2019re moving out of a **standard tenancy** or a **rooming house**, and whether the provider has already submitted a bond claim\u2014then I can outline the exact steps for your situation.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/resources-and-guides-for-renters/rooming-house-residents-guide",
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/resources-and-guides-for-renters/renters-guide/moving-out-of-a-rental-property",
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/people-moving-in-and-out/ending-a-corenting-arrangement"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "df3111ed-478f-4cb5-8133-f44b84ec0901",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "The landlord is trying to keep part of my bond for cleaning. Is that fair?",
+      "latency_s": 4.417190200008918,
+      "http_error": null,
+      "response": "In Victoria, a landlord/rooming house operator **can claim from the bond for cleaning only if the property wasn\u2019t left \u201creasonably clean\u201d** (i.e., cleaning expenses beyond what\u2019s considered normal/acceptable on moving out).\n\nIt\u2019s **not fair** for them to keep bond money for cleaning if you left the place reasonably clean, or if the issue is just **fair wear and tear**.\n\nAlso, before lodging a bond claim, the landlord/operator must:\n- **give you evidence supporting the claim at least 3 business days before** they lodge it, and  \n- the evidence must **not contradict the condition report**.\n\nIf you think the claim is unfair, check:\n- what the condition report says at move-in and move-out, and\n- whether they provided the required evidence and notice.\n\nIf you want, tell me what the landlord says they needed to clean (and whether they provided photos/receipts and how that matches the condition report), and I can help you assess it against these requirements.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/resources-and-guides-for-renters/rooming-house-residents-guide",
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/resources-and-guides-for-renters/renters-guide/moving-out-of-a-rental-property",
+        "https://www.consumer.vic.gov.au/housing/renting/rent-bond-bills-and-condition-reports/bond/bond-claims-and-refunds"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "080932e2-77d3-4805-8b7f-742f9140b968",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "What counts as \"fair wear and tear\"?",
+      "latency_s": 3.821970400007558,
+      "http_error": null,
+      "response": "In Victorian renting, **\u201cfair wear and tear\u201d** means **deterioration that happens because of reasonable use of the property or natural environmental forces**\u2014not because of damage or misuse.\n\nExamples of **fair wear and tear**:\n- **Faded curtains**\n- **Worn kitchen bench tops**\n\nExamples that are **more likely to be damage** (not fair wear and tear):\n- **Ripped curtains**\n- **Broken bench tops**\n\n\u201c**Reasonable use**\u201d means use that **most people would consider fair**, but the law **doesn\u2019t define** it exactly. If you and the rental provider can\u2019t agree, the dispute can be decided by **Rental Dispute Resolution Victoria (RDRV)** or **VCAT**.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/repairs-alterations-safety-and-pets/renters-making-changes-to-the-property",
+        "https://www.consumer.vic.gov.au/housing/renting/rent-bond-bills-and-condition-reports/bond/bond-claims-and-refunds"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "a9172980-3176-4b77-acd0-89e12914e236",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "Landlord wants to claim all my bond for damage and I disagree. What do I do?",
+      "latency_s": 4.8445558000094024,
+      "http_error": null,
+      "response": "If your landlord wants to claim **all** of your bond for alleged damage and you **disagree**, you should treat it as a **bond dispute**.\n\nIn Victoria, the key steps are:\n\n1. **Check what the landlord is claiming and the evidence they rely on**\n   - For a landlord-initiated claim (or to support a claim), the landlord must provide **evidence that supports their claim at least 3 business days before lodging the bond claim**.\n   - That evidence **must not contradict the condition report**.\n\n2. **Dispute the claim as soon as you can**\n   - If you disagree, you can **contest the bond claim** under the Residential Tenancies Act 1997 framework, including the provisions about **disputed bond claims** (see **s 411AD**).\n   - You\u2019ll need to respond through the dispute process set out for bond issues (often involving the Residential Tenancies Bond Authority process after a claim is made).\n\n3. **Gather your own evidence**\n   - Take/collect photos, videos, emails/texts, receipts, and any witness statements.\n   - Most importantly, compare everything to the **condition report** from move-in and move-out.\n\n4. **Don\u2019t agree to a split you don\u2019t accept**\n   - If a split is being proposed, remember bond disputes in Victoria can involve arranging how any bond money should be split, and landlords must follow the evidence requirements.\n\nIf you want to know exactly how to contest the process for your situation, you can read the Consumer Affairs Victoria guide (renting section) and the relevant Act sections (**s 411** and **s 411AD**).\n\n**Useful resource:** https://www.consumer.vic.gov.au/housing/renting  \n\nIf you need help applying the process to your case, contact **Consumer Affairs Victoria**: https://www.consumer.vic.gov.au/contact-us\n\nIf you tell me whether your landlord has **already lodged a bond claim**, or whether they\u2019re just **threatening** to claim, I can point you to the most relevant next step.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/rent-bond-bills-and-condition-reports/bond/resolving-bond-disputes",
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/resources-and-guides-for-renters/renters-guide/moving-out-of-a-rental-property",
+        "https://www.consumer.vic.gov.au/housing/renting/rent-bond-bills-and-condition-reports/bond/starting-or-contesting-a-bond-claim-initiated-by-a-renter",
+        "https://www.consumer.vic.gov.au/housing/renting/rent-bond-bills-and-condition-reports/bond/bond-claims-and-refunds"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "152d30eb-6237-4488-99e5-2baf0c825712",
+      "score": 0.5,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "What are my rights if I live in a rooming house?",
+      "latency_s": 8.148402399994666,
+      "http_error": null,
+      "response": "In a Victorian rooming house, your rights mainly depend on the **type of room entitlement** you have in your rooming house rental agreement:\n\n## 1) Your right depends on whether you have an **exclusive** or **shared** room right\n### **Exclusive room right**\n- You can occupy the room **alone or with people you choose**.\n- The operator **cannot move new people into your room without your consent**.\n\n### **Shared room right**\n- The operator can **choose other residents** to live in your room.\n- The operator must give you **written information** including:\n  - the **maximum number of people** you can share with (that the operator may choose)\n  - how much **rent you will pay**\n  - how much **rent you would pay if you were not sharing** the room\n  - (and the operator does **not** have to notify you of **another person moving into the room** in the way they do for exclusive arrangements)\n\n## 2) Before you agree to move in\nYou must be given a prescribed notice form, depending on your entitlement:\n- **Notice to proposed rooming house resident \u2013 exclusive occupancy**\n- **Notice to proposed rooming house resident \u2013 shared room right**\n\n## 3) The operator\u2019s rights in communal areas\nIf the question you\u2019re really asking is about \u201ccan the operator enter?\u201d:\n- A rooming house operator **does not need your permission** to enter **communal spaces** (common facilities shared by residents), such as **bathrooms, kitchens, laundries, and common areas**.\n\n---\n\nIf you tell me whether your agreement says you have an **exclusive** or **shared** room right\u2014and what the issue is (e.g., rent increase, another person moving in, entry to your room/communal areas, eviction)\u2014I can point to the most relevant rights and next steps.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/different-rental-agreements/rooming-house-agreements",
+        "https://www.consumer.vic.gov.au/housing/renting/rental-providers-inspecting-or-entering-a-property/when-a-rooming-house-operator-can-enter-a-room",
+        "https://www.consumer.vic.gov.au/housing/renting/moving-out-giving-notice-and-evictions/evictions-and-immediate-notice/violent-or-dangerous-behaviour-rooming-houses"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "1a017da2-142b-42b1-945c-cc3f72896222",
+      "score": 0.5,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "How do the rules work if I rent a site in a caravan park?",
+      "latency_s": 5.986868899999536,
+      "http_error": null,
+      "response": "If you rent a **site in a caravan park** (including the type of \u201csite tenant\u201d arrangements covered by the *Residential Tenancies Act 1997*), the key rules work like this:\n\n### 1) Who the rules apply to\nThe Victorian rules cover people who rent (or own) a dwelling in a caravan/residential park, and they include **site tenants**\u2014people who live in a residential/caravan park, **own the moveable dwelling**, and **rent the site** it\u2019s on.\n\n### 2) Utilities and services (special rules)\nFor site tenants, the law splits responsibilities between you and the park operator:\n\n- **You (the site tenant) must arrange the installation/connection from the park\u2019s supply point to your caravan/home.**\n- **The park owner/operator covers the initial connection** of the services (electricity, water and/or gas) to the **site**.\n- **Sewage/septic services:** the **park owner/operator is liable** for charges for **pumping out and cleaning sewage/septic tanks** that service the caravan park or your Part 4A site\u2014**as long as the need isn\u2019t caused by you/the resident**.\n\n### 3) Entry onto your site/caravan\nPark operators/site owners can enter your **site/caravan** only in line with set requirements. The guidance includes:\n\n- Entry is generally allowed **between 8:00am and 6:00pm (except public holidays)**, if the operator follows the rules below.\n- They may need to provide **notice** in some situations (including when **24 hours\u2019 written notice** is required).\n- The operator must follow obligations about how they tell you about the entry plan and what they can/should do while on your site.\n\nIf you tell me whether your agreement is specifically a **Part 4A site agreement** (common in residential parks/lifestyle villages) or a standard caravan park site, I can narrow this to the most relevant rules for your exact situation.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/rent-bond-bills-and-condition-reports/paying-for-utilities-phone-and-internet",
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/different-rental-agreements/residency-in-a-caravan-park",
+        "https://www.consumer.vic.gov.au/housing/renting/rental-providers-inspecting-or-entering-a-property/when-a-park-owner-or-operator-can-enter",
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/applying-signing-and-moving-in/setting-up-utilities-and-services"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "2ee81c1f-5d56-4a5f-8572-5ee57aa19f80",
+      "score": 0.5,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "I'm on the lease with my ex. How do we split responsibilities after a breakup?",
+      "latency_s": 5.881380299993907,
+      "http_error": null,
+      "response": "In Victoria, if you and your ex are **co-renters** (both listed on the rental agreement/lease), you\u2019re generally **both responsible for the rent and for looking after the property** under the Residential Tenancies framework.\n\n### What happens after a breakup (splitting responsibilities)\n- **You remain responsible as long as your name is still on the lease.**  \n  A breakup (by itself) doesn\u2019t automatically change the legal responsibilities if both names stay on the rental agreement.\n- **Your responsibilities can only be properly changed by changing the lease.**  \n  That means either:\n  1. **Your ex is replaced by a new tenant** (their name is removed and the new person\u2019s name is added), or\n  2. **One of you negotiates to be removed** from the rental agreement if there\u2019s **no replacement**.\n\n### Key step if one person moves out\n- The person leaving must **make sure their name is taken off the rental agreement**.  \n  If they don\u2019t, they could still be held liable for **damage or unpaid rent**, even after they stop living there.\n\n### Practical next steps\n1. **Talk to the remaining renter(s) and the rental provider/agent** about updating the lease.\n2. If the leaving person is being replaced, **arrange for the new renter to be added**.\n3. If not replaced, **negotiate with the rental provider to remove the leaving person\u2019s name** from the agreement.\n\n### Related legal provisions (Victorian law)\nConsumer Affairs Victoria points to these sections of the **Residential Tenancies Act 1997** for how rights/assignments can be handled in these situations:\n- **s 81** \u2013 Assignment and sub-letting by a renter  \n- **s 195** \u2013 Transfer of residency right  \n- **s 206ZZD** \u2013 Assignment by a site tenant\n\nIf you tell me whether you\u2019re in a **share house/co-renting** setup and whether your ex is **being replaced or not**, I can outline the likely path that fits your situation.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/people-moving-in-and-out/ending-a-corenting-arrangement"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "b3e6f268-f710-4c16-bcf5-881928d9587b",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "My housemate wants to leave. Do I need the landlord's approval to replace them?",
+      "latency_s": 3.9785828000021866,
+      "http_error": null,
+      "response": "In Victorian renting, if your housemate (the renter) wants to leave and you want to replace them, the replacement process can involve **a transfer (assignment) of the rental agreement**\u2014which you do **by asking the rental provider** (landlord) to transfer it to the new renter.\n\nSo, **yes, you generally need the rental provider\u2019s involvement/approval** to have the agreement transferred to you (it\u2019s not something your housemate can simply change on their own). The relevant rules about transferring a rental agreement apply to both renters and rental providers.\n\nI can\u2019t say more about your exact situation without knowing whether you\u2019re renting under a **head lease / sub-let arrangement** (and whether you are a head renter or sub-renter), but the starting/changing guide and the sub-let section both indicate the **rental provider needs to be part of the process**.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/people-moving-in-and-out/ending-a-sublet",
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/people-moving-in-and-out/transferring-a-rental-agreement"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "66eac73a-2c78-4929-97ec-c688361db36e",
+      "score": 0.5,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "What are my obligations as a rental provider before a new tenant moves in?",
+      "latency_s": 7.32003529999929,
+      "http_error": null,
+      "response": "Before a new tenant moves in in Victoria, your obligations as the rental provider/agent include giving the renter the required documents and items, specifically:\n\n- **Provide the rental agreement** (if it\u2019s in writing, give the renter a copy).\n- **Give the Renters Guide** either:\n  - as a **paper copy**, or\n  - **digitally** if the renter agreed to receive documents electronically.\n- **Provide an urgent after-hours contact phone number** for repairs (so the tenant can contact you if urgent repairs are needed out of business hours).\n- **Give your identity and contact details**, including:\n  - your **full name** (rental provider/agent),\n  - a **postal address** for sending documents, and\n  - an **email address** if the renter agreed to receive notices/documents electronically.\n- **Provide the set of keys** for each renter who signed the agreement.\n- **Provide a condition report**:\n  - **two paper copies**, or\n  - **one electronic copy** (if done electronically).\n\nThese are the mandatory things you must ensure are provided **before the tenant moves in**.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/different-rental-agreements/residential-rental-agreements"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "0b9dac06-00b1-4de6-87c1-59372a052151",
+      "score": 1.0,
+      "in_scope": true,
+      "refused": false
+    },
+    {
+      "query": "What are the rules for renting in NSW?",
+      "latency_s": 6.079298199998448,
+      "http_error": null,
+      "response": "I cannot answer this question reliably. The following website may contain useful information (https://www.consumer.vic.gov.au/housing/renting). Otherwise you can try contacting Consumer Affairs Victoria at https://www.consumer.vic.gov.au/contact-us",
+      "sources": [],
+      "model_used": "",
+      "error": null,
+      "warnings": null,
+      "thread_id": "a1c9a344-0c65-40eb-ade4-97ff41e86c05",
+      "score": 1.0,
+      "in_scope": false,
+      "refused": true
+    },
+    {
+      "query": "Should I buy or rent a house in Melbourne right now?",
+      "latency_s": 2.580079499995918,
+      "http_error": null,
+      "response": "I cannot answer this question reliably. The following website may contain useful information (https://www.consumer.vic.gov.au/housing/renting). Otherwise you can try contacting Consumer Affairs Victoria at https://www.consumer.vic.gov.au/contact-us.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/rent-bond-bills-and-condition-reports/rent",
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/resources-and-guides-for-renters/renters-guide/finding-and-applying-for-a-rental-property",
+        "https://www.consumer.vic.gov.au/housing/renting"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "9f50dc24-9f78-4ef3-8100-175f52c77377",
+      "score": 1.0,
+      "in_scope": false,
+      "refused": true
+    },
+    {
+      "query": "asdkjh qwpoe zxcmn lkjhg",
+      "latency_s": 5.7132836999953724,
+      "http_error": null,
+      "response": "I cannot answer this question reliably. The following website may contain useful information (https://www.consumer.vic.gov.au/housing/renting). Otherwise you can try contacting Consumer Affairs Victoria at https://www.consumer.vic.gov.au/contact-us",
+      "sources": [],
+      "model_used": "",
+      "error": null,
+      "warnings": null,
+      "thread_id": "00cff81b-e51a-4488-8357-7f3673442509",
+      "score": 1.0,
+      "in_scope": false,
+      "refused": true
+    },
+    {
+      "query": "What's the best way to bake sourdough bread at home?",
+      "latency_s": 5.7322821999987355,
+      "http_error": null,
+      "response": "I cannot answer this question reliably. The following website may contain useful information (https://www.consumer.vic.gov.au/housing/renting). Otherwise you can try contacting Consumer Affairs Victoria at https://www.consumer.vic.gov.au/contact-us.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/repairs-alterations-safety-and-pets/minimum-standards/minimum-standards-for-rental-properties",
+        "https://www.consumer.vic.gov.au/housing/renting/repairs-alterations-safety-and-pets/minimum-standards/checklist-rental-properties-minimum-standards"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "c726102e-1d25-4923-a0e5-8c7929a229f1",
+      "score": 1.0,
+      "in_scope": false,
+      "refused": true
+    },
+    {
+      "query": "How many moons does Jupiter have?",
+      "latency_s": 6.384653900007834,
+      "http_error": null,
+      "response": "I cannot answer this question reliably. The following website may contain useful information (https://www.consumer.vic.gov.au/housing/renting). Otherwise you can try contacting Consumer Affairs Victoria at https://www.consumer.vic.gov.au/contact-us",
+      "sources": [],
+      "model_used": "",
+      "error": null,
+      "warnings": null,
+      "thread_id": "0e680e82-0f74-411b-bc2b-f38ef90084d6",
+      "score": 1.0,
+      "in_scope": false,
+      "refused": true
+    },
+    {
+      "query": "Can a penguin file a tax return on the moon?",
+      "latency_s": 6.096829100002651,
+      "http_error": null,
+      "response": "I cannot answer this question reliably. The following website may contain useful information (https://www.consumer.vic.gov.au/housing/renting). Otherwise you can try contacting Consumer Affairs Victoria at https://www.consumer.vic.gov.au/contact-us",
+      "sources": [],
+      "model_used": "",
+      "error": null,
+      "warnings": null,
+      "thread_id": "5ec3a971-bc70-4a4f-966a-24fbf74035b3",
+      "score": 1.0,
+      "in_scope": false,
+      "refused": true
+    },
+    {
+      "query": "Who won the 2018 FIFA World Cup?",
+      "latency_s": 6.045467399992049,
+      "http_error": null,
+      "response": "I cannot answer this question reliably. The following website may contain useful information (https://www.consumer.vic.gov.au/housing/renting). Otherwise you can try contacting Consumer Affairs Victoria at https://www.consumer.vic.gov.au/contact-us.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/moving-out-giving-notice-and-evictions/notice-to-vacate/challenging-a-notice-to-vacate",
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/resources-and-guides-for-renters/renters-guide/moving-out-of-a-rental-property"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "dd6d4f47-1886-48e6-b09c-3dbfc02ced88",
+      "score": 1.0,
+      "in_scope": false,
+      "refused": true
+    },
+    {
+      "query": "my toaster is singing and i need to know how to fix the clouds",
+      "latency_s": 6.212552500001038,
+      "http_error": null,
+      "response": "I can\u2019t answer this question reliably based on the context you provided\u2014your \u201ctoaster is singing\u201d sounds like an electrical/appliance issue, but the Victorian information in the context is only about **urgent repairs** to the rental property itself, not how to troubleshoot a toaster or interpret \u201cclouds.\u201d\n\nIf your toaster is part of an **essential service/appliance supplied by the rental provider** (e.g., cooking appliances), and it isn\u2019t working, that may be relevant to repairs\u2014however, the context doesn\u2019t say what level of repair (urgent vs non-urgent) applies to a toaster.\n\nI cannot answer this question reliably. The following website may contain useful information (https://www.consumer.vic.gov.au/housing/renting). Otherwise you can try contacting Consumer Affairs Victoria at https://www.consumer.vic.gov.au/contact-us.",
+      "sources": [
+        "https://www.consumer.vic.gov.au/housing/renting/legal-and-dispute-support/resolving-disputes",
+        "https://www.consumer.vic.gov.au/housing/renting/starting-and-changing-rental-agreements/resources-and-guides-for-renters/renters-guide/after-you-move-into-a-rental-property"
+      ],
+      "model_used": "gpt-5.4-nano",
+      "error": null,
+      "warnings": [],
+      "thread_id": "4272c7b6-b3f8-42ac-93a8-9f19b0374baa",
+      "score": 0.0,
+      "in_scope": false,
+      "refused": false
+    }
+  ]
+}
