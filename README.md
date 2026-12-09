@@ -283,7 +283,7 @@ npm ci
 API_URL=http://localhost:8000 npm run dev
 ```
 
-Set `API_URL` explicitly for the frontend: if it is unset, the Next.js proxy route falls back to `http://localhost:8001`.
+Set `API_URL` explicitly for the frontend: if it is unset, the Next.js proxy route falls back to `http://localhost:8000`.
 
 ## Configuration
 
