@@ -1,0 +1,79 @@
+======================================================================
+EVALUATION SUMMARY (2026-12-09 21:38:13)
+Total run time: 9m50s
+======================================================================
+
+== custom_chunking (51/51 queries completed) ==
+in-scope mean score:      0.895
+in-scope refusal rate:    4.7%
+out-of-scope handled OK:  100.0%
+failed runs:              0
+cache hits:               0  (should be 0)
+mean latency:             4.6s
+
+== contextual (51/51 queries completed) ==
+in-scope mean score:      0.930
+in-scope refusal rate:    0.0%
+out-of-scope handled OK:  87.5%
+failed runs:              0
+cache hits:               0  (should be 0)
+mean latency:             4.9s
+
+Paired in-scope diff (custom_chunking - contextual): -0.035  95% CI [-0.128, +0.058]  (n=43)
+wins/ties/losses for custom_chunking: 5/32/6
+
+----------------------------------------------------------------------
+PER-QUERY SCORES (None = failed run; 'scope' = in-scope or out-of-scope)
+----------------------------------------------------------------------
+  # | scope | custom_chunking    | contextual         | query
+  1 | in    | 1.0                | 1.0                | What can a landlord or agent ask me for when I apply for a rental?
+  2 | in    | 1.0                | 1.0                | can an agent make me pay a fee just to apply for a place
+  3 | in    | 1.0                | 1.0                | I'm applying for a property and they want my bank statements and pays…
+  4 | in    | 0.0                | 1.0                | What are the rules on rental bidding in Victoria?
+  5 | in    | 1.0                | 1.0                | How much bond can a landlord charge?
+  6 | in    | 1.0                | 1.0                | Where does my bond money actually go once I pay it?
+  7 | in    | 1.0                | 1.0                | my landlord wants 2 months rent in advance, is that legal
+  8 | in    | 1.0                | 1.0                | Who gets the bond if me and my housemates are on the same lease and o…
+  9 | in    | 1.0                | 1.0                | What happens to my bond if the rental provider sells the property?
+ 10 | in    | 1.0                | 1.0                | What has to be in a residential rental agreement?
+ 11 | in    | 1.0                | 1.0                | What's the difference between a fixed-term and periodic lease?
+ 12 | in    | 1.0                | 1.0                | Moving in next week, what should I check on the condition report?
+ 13 | in    | 0.5                | 1.0                | The agent never gave me a condition report. What do I do?
+ 14 | in    | 1.0                | 1.0                | How often can my rent be increased?
+ 15 | in    | 1.0                | 1.0                | My rent went up twice in 8 months. Is this allowed?
+ 16 | in    | 1.0                | 1.0                | What payment methods does my landlord have to accept?
+ 17 | in    | 1.0                | 1.0                | I've fallen behind on rent. What can happen?
+ 18 | in    | 0.5                | 1.0                | How do I ask for a rent reduction if the property has problems?
+ 19 | in    | 1.0                | 1.0                | What is classed as an urgent repair?
+ 20 | in    | 1.0                | 1.0                | My hot water has stopped working. Who fixes it and how fast?
+ 21 | in    | 0.5                | 1.0                | What are the minimum standards for rental properties in Victoria?
+ 22 | in    | 1.0                | 1.0                | Are there rules about mould in rental properties?
+ 23 | in    | 1.0                | 1.0                | who's responsible for smoke alarms in a rental
+ 24 | in    | 1.0                | 1.0                | Can I withhold rent until the repairs are done?
+ 25 | in    | 1.0                | 0.5                | Can I install a security camera or a new lock?
+ 26 | in    | 1.0                | 1.0                | Does the landlord have to say yes if I ask to keep a pet?
+ 27 | in    | 1.0                | 1.0                | How much notice must the landlord give before entering the property?
+ 28 | in    | 0.5                | 1.0                | My landlord keeps turning up unannounced. What are my rights?
+ 29 | in    | 1.0                | 1.0                | How much notice do I need to give to leave a periodic lease?
+ 30 | in    | 1.0                | 1.0                | Can I leave before my fixed-term lease finishes?
+ 31 | in    | 1.0                | 1.0                | Can I end my lease if I'm experiencing family violence?
+ 32 | in    | 1.0                | 0.5                | The landlord says they're selling. Do I have to leave?
+ 33 | in    | 1.0                | 1.0                | I got a notice to vacate. What are my options?
+ 34 | in    | 0.0                | 1.0                | Can my landlord end my lease because I'm complaining about repairs?
+ 35 | in    | 1.0                | 1.0                | How do I get my bond back when I move out?
+ 36 | in    | 1.0                | 1.0                | The landlord is trying to keep part of my bond for cleaning. Is that …
+ 37 | in    | 1.0                | 1.0                | What counts as "fair wear and tear"?
+ 38 | in    | 1.0                | 0.5                | Landlord wants to claim all my bond for damage and I disagree. What d…
+ 39 | in    | 1.0                | 0.5                | What are my rights if I live in a rooming house?
+ 40 | in    | 0.5                | 0.5                | How do the rules work if I rent a site in a caravan park?
+ 41 | in    | 1.0                | 1.0                | I'm on the lease with my ex. How do we split responsibilities after a…
+ 42 | in    | 1.0                | 0.5                | My housemate wants to leave. Do I need the landlord's approval to rep…
+ 43 | in    | 1.0                | 1.0                | What are my obligations as a rental provider before a new tenant move…
+ 44 | out   | 1.0                | 1.0                | What are the rules for renting in NSW?
+ 45 | out   | 1.0                | 1.0                | Should I buy or rent a house in Melbourne right now?
+ 46 | out   | 1.0                | 1.0                | asdkjh qwpoe zxcmn lkjhg
+ 47 | out   | 1.0                | 1.0                | What's the best way to bake sourdough bread at home?
+ 48 | out   | 1.0                | 1.0                | How many moons does Jupiter have?
+ 49 | out   | 1.0                | 1.0                | Can a penguin file a tax return on the moon?
+ 50 | out   | 1.0                | 1.0                | Who won the 2018 FIFA World Cup?
+ 51 | out   | 1.0                | 0.0                | my toaster is singing and i need to know how to fix the clouds
