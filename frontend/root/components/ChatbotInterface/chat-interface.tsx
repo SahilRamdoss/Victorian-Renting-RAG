@@ -33,7 +33,7 @@ export function ChatInterface() {
           >
             CC BY 4.0
           </a>
-          . Content has been modified. Not legal advice.
+          . Content has been modified. Under no circumstances does it serve as legal advice or should be used as reference for any formal affairs.
         </footer>
       </div>
     </section>
