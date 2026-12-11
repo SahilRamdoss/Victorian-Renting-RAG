@@ -5,8 +5,8 @@ from unittest.mock import MagicMock
 import pytest
 
 # Replace `app.modules.db_worker` with the actual module path of `DB_Worker`.
-from app.modules import db_worker as worker_module
-from app.modules.db_worker import DB_Worker
+from backend.app.modules.ingestion_pipeline import db_worker as worker_module
+from backend.app.modules.ingestion_pipeline.db_worker import DB_Worker
 
 
 class _ScalarResult:

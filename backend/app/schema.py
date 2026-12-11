@@ -9,7 +9,7 @@ class UserQuery(BaseModel):
         max_length=10000,
         description="The user's message to the chatbot"
     )
-    thread_id: Optional[UUID] = Field(
+    conversation_id: Optional[UUID] = Field(
         default=None,
         description="Conversation thread ID"
     )
@@ -20,7 +20,7 @@ class ChatbotResponse(BaseModel):
     model_used: Optional[str]
     error: Optional[str]
     warnings: Optional[list[str]]
-    thread_id: Optional[str]
+    conversation_id: Optional[str]
 
 class HealthResponse(BaseModel):
     """Health check Response"""

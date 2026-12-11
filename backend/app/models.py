@@ -1,13 +1,25 @@
-from sqlalchemy.orm import DeclarativeBase
 from datetime import datetime, date
-from sqlalchemy import String, ForeignKey, DateTime, Index, func, Date
+from sqlalchemy import String, ForeignKey, DateTime, Index, func, Date, Enum, Text
 from sqlalchemy.dialects.postgresql import JSONB
-from sqlalchemy.orm import Mapped, mapped_column, relationship
+from sqlalchemy.orm import Mapped, mapped_column, relationship, DeclarativeBase
 from pgvector.sqlalchemy import Vector
 from app.core.config import get_settings
+import enum
 
 class Base(DeclarativeBase):
     pass
+
+
+#########################
+# Column Schema
+#########################
+class Role(enum.Enum):
+    HUMAN = "human"
+    AI = "ai"
+
+#########################
+# Table Models
+#########################
 
 class Document(Base):
     __tablename__ = "documents"
@@ -42,9 +54,31 @@ class Chunk(Base):
         ),
     )
 
-class Cache(Base):
+class User(Base):
+    __tablename__ = "users"
 
-    __tablename__ = "Cache"
+    id: Mapped[str] = mapped_column(primary_key=True)
+    username: Mapped[str] = mapped_column(String)
+    password: Mapped[str] = mapped_column(String)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
+    )
+
+class UserConversationHistory(Base):
+
+    __tablename__ = "userconversationhistory"
+
+    id: Mapped[str] = mapped_column(primary_key=True)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+
+class UserConversationHistoryMessages(Base):
+
+    __tablename__ = "userconversationhistorymessages"
 
     id: Mapped[int] = mapped_column(primary_key=True)
-    
+    conversation_id: Mapped[str] = mapped_column(ForeignKey("userconversationhistory.id", ondelete="CASCADE"))
+    role: Mapped[Role] = mapped_column(Enum(Role), nullable=False)
+    message: Mapped[str] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
+    )

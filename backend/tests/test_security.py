@@ -4,8 +4,8 @@ from unittest.mock import MagicMock, call
 
 import pytest
 
-from app.modules import security as security_module
-from app.modules.security import (
+from backend.app.modules.chatbot import security as security_module
+from backend.app.modules.chatbot.security import (
     InputSanitizer,
     OutputValidator,
     PIIDetector,

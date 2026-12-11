@@ -13,7 +13,7 @@ export function useChat() {
   const [messages, setMessages] = React.useState<ChatMessage[]>([])
   const [isLoading, setIsLoading] = React.useState(false)
   const [error, setError] = React.useState<string | null>(null)
-  const threadIdRef = React.useRef<string | null>(null)
+  const conversationIdRef = React.useRef<string | null>(null)
 
   const sendMessage = React.useCallback(async (text: string) => {
     setError(null)
@@ -27,13 +27,13 @@ export function useChat() {
       const res = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ query: text, thread_id: threadIdRef.current }),
+        body: JSON.stringify({ query: text, conversation_id: conversationIdRef.current }),
       })
       if (!res.ok) throw new Error(`Request failed (${res.status})`)
 
-      const data: { response: string, sources: Array<string>, thread_id:string } = await res.json()
-      if (data.thread_id){
-        threadIdRef.current = data.thread_id
+      const data: { response: string, sources: Array<string>, conversation_id:string } = await res.json()
+      if (data.conversation_id){
+        conversationIdRef.current = data.conversation_id
       }
       setMessages((prev) => [
         ...prev,
@@ -48,7 +48,7 @@ export function useChat() {
 
   {/* We can use it for a New Chat Button later */}
   const startNewConversation = React.useCallback(() => {
-    threadIdRef.current = null
+    conversationIdRef.current = null
     setMessages([])
     setError(null)
   }, [])

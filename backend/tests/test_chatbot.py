@@ -7,8 +7,8 @@ import pytest
 from langchain_core.messages import AIMessage
 from langchain_core.runnables import RunnableLambda
 
-from app.modules import chatbot as chatbot_module
-from app.modules.chatbot import AgentState, ChatBotAgent
+from backend.app.modules.chatbot import chatbot as chatbot_module
+from backend.app.modules.chatbot.chatbot import AgentState, ChatBotAgent
 
 QUERY = "What is the notice period?"
 VECTOR = [0.1, 0.2, 0.3]

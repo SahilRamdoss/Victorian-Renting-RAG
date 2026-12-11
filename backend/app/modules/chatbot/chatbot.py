@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session, selectinload
 from app.models import Chunk
 from app.schema import ChatbotResponse
 from sqlalchemy import select
-from app.modules.tokenbudget import TokenBudget
+from backend.app.modules.chatbot.tokenbudget import TokenBudget
 from typing import TypedDict, Annotated, Optional
 from langchain_core.messages import AIMessage, HumanMessage, BaseMessage, RemoveMessage, trim_messages
 from langchain_core.messages.utils import count_tokens_approximately
@@ -13,8 +13,8 @@ from langgraph.graph.message import add_messages
 from langgraph.checkpoint.memory import InMemorySaver
 from app.core.config import get_settings
 from langgraph.graph import StateGraph
-from app.modules.security import SecurityPipeline
-from app.modules.cache import CachingLayer
+from backend.app.modules.chatbot.security import SecurityPipeline
+from backend.app.modules.chatbot.cache import CachingLayer
 from langgraph.graph import START,END
 from langsmith import traceable
 from pydantic import SecretStr
@@ -810,7 +810,7 @@ class ChatBotAgent:
             model_used=result.get("model_used"),
             error=result.get("error"),
             warnings= result["extra_data"]["warnings"] if "warnings" in result["extra_data"] else None,
-            thread_id=thread_id
+            conversation_id=thread_id
         )
 
     def get_cache_stats(self):

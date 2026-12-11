@@ -4,7 +4,7 @@ from datetime import date
 from sqlalchemy import select, func
 from app.models import Document, Chunk
 from bs4 import BeautifulSoup
-from app.modules.ingestion import Ingester
+from backend.app.modules.ingestion_pipeline.ingestion import Ingester
 from app.core.config import get_settings
 import logging
 from langchain_openai import OpenAIEmbeddings

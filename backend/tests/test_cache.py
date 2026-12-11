@@ -3,8 +3,8 @@ from unittest.mock import MagicMock, call
 
 import pytest
 
-from app.modules import cache as cache_module
-from app.modules.cache import (
+from backend.app.modules.chatbot.chatbot import cache as cache_module
+from backend.app.modules.chatbot.cache import (
     CachingLayer,
     ExactMatchingCache,
     LFUTracker,
