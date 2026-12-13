@@ -1,11 +1,11 @@
 "use client"
 
-import { useChat } from "@/hooks/use-chat"
+import { useChatContext } from "@/hooks/chat-context"
 import { ChatInput } from "@/components/ChatbotInterface/chat-input"
 import { ChatMessages } from "@/components/ChatbotInterface/chat-messages"
 
 export function ChatInterface() {
-  const { messages, isLoading, error, sendMessage } = useChat()
+  const { messages, isLoading, error, sendMessage } = useChatContext()
 
   return (
     <section className="flex h-dvh w-full flex-col items-center bg-black">

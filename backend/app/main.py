@@ -8,16 +8,16 @@ from typing import Annotated
 from sqlalchemy.orm import Session
 from app.core.db import get_db
 from sqlalchemy import text
-from backend.app.modules.chatbot.chatbot import ChatBotAgent
+from app.modules.chatbot.chatbot import ChatBotAgent
 from slowapi import Limiter
 from slowapi.util import get_remote_address
 from slowapi.errors import RateLimitExceeded
 from app.schema import ChatbotResponse, UserQuery, HealthResponse
 from app.core.config import get_settings
 import os
-from backend.app.modules.chatbot.monitoring import get_logger
+from app.modules.chatbot.monitoring import get_logger
 from uuid import uuid4
-from backend.app.modules.chatbot.conversation_history_manager import ConversationHistoryManager
+from app.modules.chatbot.conversation_history_manager import ConversationHistoryManager
 from app.models import Role
 
 
@@ -65,18 +65,19 @@ os.environ["LANGSMITH_PROJECT"] = "victorian-rental-rag-chatbot"
 @app.post("/chat", response_model=ChatbotResponse)
 @limiter.limit(get_settings().rate_limit)
 def query_chatbot(request: Request,  response: Response, user_query: UserQuery, db: Annotated[Session, Depends(get_db)]):
+    # Obtain the conversatiion id
     conversation_id: str = str(user_query.conversation_id or uuid4())
     user_id: str = "1"
     query: str = user_query.query
     try: 
         # Add user message to conversation history
-        conversationHistoryManager.save_to_history(db=db, message_content=query, user_id=user_id, conversation_id=conversation_id, role=Role.HUMAN)
+        # conversationHistoryManager.save_to_history(db=db, message_content=query, user_id=user_id, conversation_id=conversation_id, role=Role.HUMAN)
         # Generate Chatbot response 
         chatBotResponse: ChatbotResponse = chatbot.invoke(db=db, query=query, thread_id=conversation_id)
         # Extract chatbot message
         model_message:str = chatBotResponse.response
         # Add chatbot message to the conversation history
-        conversationHistoryManager.save_to_history(db=db, message_content=model_message, user_id=user_id, conversation_id=conversation_id, role=Role.HUMAN)
+        # conversationHistoryManager.save_to_history(db=db, message_content=model_message, user_id=user_id, conversation_id=conversation_id, role=Role.AI)
 
         return chatBotResponse
       

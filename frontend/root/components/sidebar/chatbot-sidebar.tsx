@@ -14,6 +14,8 @@ import {
   SidebarMenuItem,
 } from "@/components/ui/sidebar"
 
+import { useChatContext } from "@/hooks/chat-context"
+
 type AppSidebarProps = {
   chatbotName: string
   user: {
@@ -32,8 +34,11 @@ function getInitials(name: string) {
 }
 
 export function AppSidebar({ chatbotName, user }: AppSidebarProps) {
+
+  const { startNewConversation } = useChatContext()
+
   const handleNewChat = () => {
-    // PASS
+    startNewConversation()
   }
 
   const handleSearch = () => {

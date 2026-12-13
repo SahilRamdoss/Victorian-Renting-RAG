@@ -70,6 +70,7 @@ class UserConversationHistory(Base):
 
     id: Mapped[str] = mapped_column(primary_key=True)
     user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    summary: Mapped[str] = mapped_column(String)
 
 class UserConversationHistoryMessages(Base):
 

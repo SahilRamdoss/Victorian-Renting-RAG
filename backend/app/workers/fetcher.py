@@ -12,7 +12,7 @@ from datetime import date
 import xml.etree.ElementTree as ET
 from time import sleep
 
-from backend.app.modules.ingestion_pipeline.db_worker import DB_Worker
+from app.modules.ingestion_pipeline.db_worker import DB_Worker
 
 logging.basicConfig(level=logging.INFO)
 log = logging.getLogger("ingestion")
