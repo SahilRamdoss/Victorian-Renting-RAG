@@ -1,5 +1,5 @@
 from contextlib import asynccontextmanager
-from fastapi import FastAPI, Depends, Request, Response
+from fastapi import FastAPI, Depends, Request, Response, HTTPException
 from fastapi.responses import JSONResponse
 from app.core.db import engine
 from app.models import Base
@@ -12,13 +12,12 @@ from app.modules.chatbot.chatbot import ChatBotAgent
 from slowapi import Limiter
 from slowapi.util import get_remote_address
 from slowapi.errors import RateLimitExceeded
-from app.schema import ChatbotResponse, UserQuery, HealthResponse
+from app.schema import ChatbotResponse, UserQuery, HealthResponse, ConversationHistoryResponse, ConversationHistoryRequest
 from app.core.config import get_settings
 import os
 from app.modules.chatbot.monitoring import get_logger
 from uuid import uuid4
 from app.modules.chatbot.conversation_history_manager import ConversationHistoryManager
-from app.models import Role
 
 
 
@@ -90,6 +89,15 @@ def query_chatbot(request: Request,  response: Response, user_query: UserQuery, 
             warnings=None,
             conversation_id=conversation_id
         )
+
+@app.post("/conversation_history", response_model=ConversationHistoryResponse)
+async def conversation_history(payload: ConversationHistoryRequest, db: Annotated[Session, Depends(get_db)]):
+    try:
+        return conversationHistoryManager.get_conversation_history(db=db, user_id=payload.user_id)
+    except Exception as e:
+        logger.exception("Failed to fetch conversation history")
+        raise HTTPException(status_code=500, detail="Could not fetch conversation history")
+
 
 @app.get("/health", response_model=HealthResponse)
 async def health():

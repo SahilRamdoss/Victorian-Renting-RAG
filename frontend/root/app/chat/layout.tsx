@@ -14,7 +14,7 @@ export default function ChatLayout({ children }: { children: React.ReactNode }) 
       }>
         <AppSidebar
           chatbotName="My Chatbot"
-          user={{ name: "Udhay Ramdoss", avatar: "/avatar.png" }}
+          user={{ name: "Test User", avatar: "/avatar.png" }}
         />
         <main className="flex-1">
           <SidebarTrigger />

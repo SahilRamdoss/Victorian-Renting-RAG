@@ -1,6 +1,6 @@
 "use client"
 
-import { Bot, Search, SquarePen } from "lucide-react"
+import { Bot, Search, SquarePen, Trash2 } from "lucide-react"
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import {
@@ -8,13 +8,19 @@ import {
   SidebarContent,
   SidebarFooter,
   SidebarGroup,
+  SidebarMenuAction,
   SidebarHeader,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
+  SidebarGroupLabel,
+  SidebarGroupContent
 } from "@/components/ui/sidebar"
 
 import { useChatContext } from "@/hooks/chat-context"
+import PastConversations from "@/hooks/get-history"
+import * as React from "react"
+import { Skeleton } from "../ui/skeleton"
 
 type AppSidebarProps = {
   chatbotName: string
@@ -36,6 +42,15 @@ function getInitials(name: string) {
 export function AppSidebar({ chatbotName, user }: AppSidebarProps) {
 
   const { startNewConversation } = useChatContext()
+  const { pastConversations, error, loading, getPastConversations } = PastConversations()
+
+  React.useEffect(() => {
+    getPastConversations()
+  }, [])
+
+  React.useEffect(() => {
+    if (error) console.error("Error fetching past conversations:", error)
+  }, [error])
 
   const handleNewChat = () => {
     startNewConversation()
@@ -74,7 +89,27 @@ export function AppSidebar({ chatbotName, user }: AppSidebarProps) {
       </SidebarHeader>
 
       <SidebarContent>
-        <SidebarGroup />
+        <SidebarGroup>
+          <SidebarGroupLabel>Recents</SidebarGroupLabel>
+          <SidebarGroupContent>
+            {loading ? (
+              <Skeleton className="h-6 w-full rounded-full" />
+            ) : (
+              <SidebarMenu>
+                {pastConversations.map((conversation) => (
+                  <SidebarMenuItem key={conversation.conversation_id}>
+                    <SidebarMenuButton className="hover:cursor-pointer">
+                      <span>{conversation.title}</span>
+                    </SidebarMenuButton>
+                    <SidebarMenuAction showOnHover aria-label="Delete conversation" className="hover:cursor-pointer">
+                      <Trash2 />
+                    </SidebarMenuAction>
+                  </SidebarMenuItem>
+                ))}
+              </SidebarMenu>
+            )}
+          </SidebarGroupContent>
+        </SidebarGroup>
       </SidebarContent>
 
       {/* User profile */}

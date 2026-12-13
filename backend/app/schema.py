@@ -22,6 +22,15 @@ class ChatbotResponse(BaseModel):
     warnings: Optional[list[str]]
     conversation_id: Optional[str]
 
+class ConversationHistoryRequest(BaseModel):
+    user_id: str
+
+class ConversationHistoryResponse(BaseModel):
+    user_id: str
+    conversation_ids: Optional[list[str]]
+    titles: Optional[list[str]]
+
+
 class HealthResponse(BaseModel):
     """Health check Response"""
     status: str = "healthy"

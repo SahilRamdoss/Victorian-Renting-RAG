@@ -6,6 +6,11 @@ from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 from app.core.config import get_settings
 from pydantic import SecretStr
+from app.schema import ConversationHistoryResponse
+from app.modules.chatbot.monitoring import get_logger
+from sqlalchemy import select
+
+logger = get_logger()
 
 class ConversationHistoryManager:
 
@@ -60,3 +65,30 @@ class ConversationHistoryManager:
         except Exception:
             db.rollback()
             raise
+
+
+    def get_conversation_history(self, db: Session, user_id: str) -> ConversationHistoryResponse:
+        try:
+            stmt = (
+                select(UserConversationHistory.id, UserConversationHistory.summary)
+                .where(UserConversationHistory.user_id == user_id)
+                .order_by(UserConversationHistory.created_at.desc())
+            )
+
+            rows = db.execute(stmt).all()
+
+            conversation_ids = [row.id for row in rows]
+            titles = [row.summary for row in rows]
+
+            return ConversationHistoryResponse(
+                user_id=user_id,
+                conversation_ids=conversation_ids,
+                titles=titles
+            )
+        except Exception as e:
+            logger.exception(e)
+            return ConversationHistoryResponse(
+                user_id=user_id,
+                conversation_ids=None,
+                titles=None
+            )
