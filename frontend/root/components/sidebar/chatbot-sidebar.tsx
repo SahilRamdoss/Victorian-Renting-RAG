@@ -41,7 +41,7 @@ function getInitials(name: string) {
 
 export function AppSidebar({ chatbotName, user }: AppSidebarProps) {
 
-  const { startNewConversation } = useChatContext()
+  const { startNewConversation, loadPreviousChat } = useChatContext()
   const { pastConversations, error, loading, getPastConversations } = PastConversations()
 
   React.useEffect(() => {
@@ -58,6 +58,14 @@ export function AppSidebar({ chatbotName, user }: AppSidebarProps) {
 
   const handleSearch = () => {
     // PASS
+  }
+
+  const handleChatClick = (conversationId: string) => {
+    loadPreviousChat(conversationId)
+  }
+
+  const handleChatDelete = (conversationId: string) => {
+
   }
 
   return (
@@ -97,11 +105,11 @@ export function AppSidebar({ chatbotName, user }: AppSidebarProps) {
             ) : (
               <SidebarMenu>
                 {pastConversations.map((conversation) => (
-                  <SidebarMenuItem key={conversation.conversation_id}>
-                    <SidebarMenuButton className="hover:cursor-pointer">
+                  <SidebarMenuItem key={conversation.conversationId}>
+                    <SidebarMenuButton className="hover:cursor-pointer" onClick={()=> handleChatClick(conversation.conversationId)}>
                       <span>{conversation.title}</span>
                     </SidebarMenuButton>
-                    <SidebarMenuAction showOnHover aria-label="Delete conversation" className="hover:cursor-pointer">
+                    <SidebarMenuAction showOnHover onClick={() => handleChatDelete(conversation.conversationId)} aria-label="Delete conversation" className="hover:cursor-pointer">
                       <Trash2 />
                     </SidebarMenuAction>
                   </SidebarMenuItem>

@@ -2,11 +2,21 @@
 
 import * as React from "react"
 
+type Role = "human" | "ai"
+
 export type ChatMessage = {
   id: string
-  role: "user" | "ai"
+  role: Role
   content: string
-  sources: Array<string>
+  sources: string[]
+}
+
+export type PastMessage = {
+  id: Number
+  role: Role
+  content: string
+  created_at: string
+  sources: string[]
 }
 
 export function useChat() {
@@ -20,7 +30,7 @@ export function useChat() {
     setError(null)
     setMessages((prev) => [
       ...prev,
-      { id: crypto.randomUUID(), role: "user", content: text, sources: [] },
+      { id: crypto.randomUUID(), role: "human", content: text, sources: [] },
     ])
     setIsLoading(true)
     const requestId = ++requestIdRef.current;
@@ -34,17 +44,28 @@ export function useChat() {
 
       if (!res.ok) throw new Error(`Request failed (${res.status})`)
 
-      const data: { response: string, sources: Array<string>, conversation_id:string } = await res.json()
+      const data = await res.json()
 
       if (requestId !== requestIdRef.current) return
 
-      if (data.conversation_id){
-        conversationIdRef.current = data.conversation_id
+      if ("error_reponse" in data) {
+        if (data.extra_data.conversation_id){
+          conversationIdRef.current = data.extra_data.conversation_id
+        }
+        setMessages((prev) => [
+          ...prev,
+          { id: crypto.randomUUID(), role: "ai", content: data.error_reponse, sources: [] },          
+        ])
+      } else {
+          if (data.conversation_id){
+            conversationIdRef.current = data.conversation_id
+          }
+          setMessages((prev) => [
+            ...prev,
+            { id: crypto.randomUUID(), role: "ai", content: data.response, sources: data.sources },
+          ])
       }
-      setMessages((prev) => [
-        ...prev,
-        { id: crypto.randomUUID(), role: "ai", content: data.response, sources: data.sources },
-      ])
+
     } catch (err) {
       if (requestId != requestIdRef.current) return
       setError(err instanceof Error ? err.message : "Something went wrong")
@@ -62,5 +83,50 @@ export function useChat() {
     setIsLoading(false)
   }, [])
 
-  return { messages, isLoading, error, sendMessage, startNewConversation }
+  const loadPreviousChat = async (conversationId: string) => {
+
+    setError(null)
+    setIsLoading(true)
+    const requestId = ++requestIdRef.current;
+    try {
+      const response = await fetch("api/pastConversation", {
+        "method": "POST",
+        "headers": {"Content-Type": "application/json"},
+        "body": JSON.stringify({
+          "conversation_id": conversationId
+        })
+      })
+
+      if (!response.ok) throw new Error(`Backend request failed: ${response.status}`)
+      
+      const data = await response.json()
+
+      if (requestId !== requestIdRef.current) return
+
+      if ("error_reponse" in data) {
+        setMessages(()=> [
+          { id: crypto.randomUUID(), role: "ai", content: data.error_reponse, sources: [] }
+        ])
+      } else {
+        setMessages(
+          (data as PastMessage[]).map((pastMessage) => ({
+            id: crypto.randomUUID(),
+            role: pastMessage.role,
+            content: pastMessage.content,
+            sources: pastMessage.sources
+          }))
+        )
+      }
+
+      conversationIdRef.current = conversationId
+
+    } catch (err) {
+      if (requestId !== requestIdRef.current) return
+      setError(err instanceof Error ? err.message : "Something went wrong")
+    } finally {
+      setIsLoading(false)
+    }
+  }
+
+  return { messages, isLoading, error, sendMessage, startNewConversation, loadPreviousChat }
 }

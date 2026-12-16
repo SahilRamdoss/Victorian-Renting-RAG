@@ -9,7 +9,6 @@ import enum
 class Base(DeclarativeBase):
     pass
 
-
 #########################
 # Column Schema
 #########################
@@ -40,9 +39,9 @@ class Chunk(Base):
     __tablename__ = "chunks"
 
     id: Mapped[int] = mapped_column(primary_key=True)
-    doc_id: Mapped[int] = mapped_column(ForeignKey("documents.id", ondelete="CASCADE"))
+    doc_id: Mapped[int] = mapped_column(ForeignKey("documents.id", ondelete="CASCADE"), index=True)
     content: Mapped[str] = mapped_column(String)
-    embedding = mapped_column(Vector(get_settings().embedding_dim))
+    embedding = mapped_column(Vector(get_settings().embedding_dim), nullable=False)
     meta: Mapped[dict] = mapped_column("metadata", JSONB, default=dict)
     document: Mapped["Document"] = relationship(back_populates="chunks")
 
@@ -57,32 +56,43 @@ class Chunk(Base):
 class User(Base):
     __tablename__ = "users"
 
-    id: Mapped[str] = mapped_column(primary_key=True)
-    username: Mapped[str] = mapped_column(String)
-    password: Mapped[str] = mapped_column(String)
+    id: Mapped[int] = mapped_column(primary_key=True)
+    username: Mapped[str] = mapped_column(String(64), unique=True)
+    password_hash: Mapped[str] = mapped_column(String(255))
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now()
     )
 
-class UserConversationHistory(Base):
+class Conversation(Base):
 
-    __tablename__ = "userconversationhistory"
+    __tablename__ = "conversations"
 
     id: Mapped[str] = mapped_column(primary_key=True)
-    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
-    summary: Mapped[str] = mapped_column(String)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    title: Mapped[str] = mapped_column(String)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now()
     )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
+    )
 
-class UserConversationHistoryMessages(Base):
+class Message(Base):
 
-    __tablename__ = "userconversationhistorymessages"
+    __tablename__ = "messages"
 
     id: Mapped[int] = mapped_column(primary_key=True)
-    conversation_id: Mapped[str] = mapped_column(ForeignKey("userconversationhistory.id", ondelete="CASCADE"))
+    conversation_id: Mapped[str] = mapped_column(ForeignKey("conversations.id", ondelete="CASCADE"), index=True)
     role: Mapped[Role] = mapped_column(Enum(Role), nullable=False)
-    message: Mapped[str] = mapped_column(Text)
+    content: Mapped[str] = mapped_column(Text)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now()
     )
+
+class MessageSource(Base):
+
+    __tablename__ = "message_sources"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    message_id: Mapped[int] = mapped_column(ForeignKey("messages.id", ondelete="CASCADE"), index=True)
+    source: Mapped[str] = mapped_column(String)

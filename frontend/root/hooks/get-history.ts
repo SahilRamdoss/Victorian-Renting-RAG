@@ -3,7 +3,7 @@
 import * as React from "react"
 
 export type ConversationPointer = {
-    conversation_id: string
+    conversationId: string
     title: string
 }
 
@@ -37,7 +37,7 @@ export default function PastConversations() {
 
             const new_convos: ConversationPointer[] = data.conversation_ids.map((id, index)=> {
                 return {
-                    "conversation_id":id,
+                    "conversationId":id,
                     "title":data.titles[index]
                 }
             })

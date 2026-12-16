@@ -27,7 +27,7 @@ export function ChatMessages({ messages, isLoading, error }: ChatMessagesProps) 
   return (
     <div className="mx-auto flex w-full flex-col gap-6 py-6">
       {messages.map((message) =>
-        message.role === "user" ? (
+        message.role === "human" ? (
           <div
             key={message.id}
             className="max-w-[80%] self-end whitespace-pre-wrap rounded-3xl bg-zinc-800 px-5 py-3 text-zinc-100"

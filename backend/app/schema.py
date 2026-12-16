@@ -1,6 +1,8 @@
 from pydantic import BaseModel, Field
 from typing import Optional
 from uuid import UUID
+from app.models import Role
+from datetime import datetime
 
 class UserQuery(BaseModel):
     query: str = Field(
@@ -30,9 +32,27 @@ class ConversationHistoryResponse(BaseModel):
     conversation_ids: Optional[list[str]]
     titles: Optional[list[str]]
 
+class ConversationMessage(BaseModel):
+    role: Role
+    message_content: str
+
 
 class HealthResponse(BaseModel):
     """Health check Response"""
     status: str = "healthy"
     version: str = "1.0.0"
     checks: dict = {}
+
+class PastMessage(BaseModel):
+    """Past conversation response schema"""
+    id: int
+    role: Role
+    content: str
+    created_at: datetime
+    sources: list[str | None]
+
+
+class ErrorResponse(BaseModel):
+    """Schema for error responses"""
+    error_response: str
+    extra_data: dict
