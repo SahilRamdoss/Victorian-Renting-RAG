@@ -1,5 +1,5 @@
 from datetime import datetime, date
-from sqlalchemy import String, ForeignKey, DateTime, Index, func, Date, Enum, Text
+from sqlalchemy import String, ForeignKey, DateTime, Index, func, Date, Enum, Text, text
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column, relationship, DeclarativeBase
 from pgvector.sqlalchemy import Vector
@@ -42,7 +42,7 @@ class Chunk(Base):
     doc_id: Mapped[int] = mapped_column(ForeignKey("documents.id", ondelete="CASCADE"), index=True)
     content: Mapped[str] = mapped_column(String)
     embedding = mapped_column(Vector(get_settings().embedding_dim), nullable=False)
-    meta: Mapped[dict] = mapped_column("metadata", JSONB, default=dict)
+    meta: Mapped[dict] = mapped_column("metadata", JSONB, default=dict, server_default=text("'{}'::jsonb"))
     document: Mapped["Document"] = relationship(back_populates="chunks")
 
     __table_args__ = (

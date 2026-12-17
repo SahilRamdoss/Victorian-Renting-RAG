@@ -19,3 +19,4 @@ pytest
 hnswlib
 langgraph
 pytest
+alembic
