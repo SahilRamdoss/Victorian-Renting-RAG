@@ -7,10 +7,7 @@ from langchain_core.output_parsers import StrOutputParser
 from app.core.config import get_settings
 from pydantic import SecretStr
 from app.schema import ConversationHistoryResponse, PastMessage
-from app.modules.chatbot.monitoring import get_logger
-from sqlalchemy import select
-
-logger = get_logger()
+from sqlalchemy import select, func
 
 class ConversationHistoryManager:
 
@@ -38,7 +35,7 @@ class ConversationHistoryManager:
 
         self.__rag_chain = prompt | llm | StrOutputParser()
 
-    def save_to_history(self, db: Session, message_content: str, user_id: str, conversation_id: str, role: Role) -> None:
+    def save_to_history(self, db: Session, message_content: str, user_id: int, conversation_id: str, role: Role, sources: set[str] | None = None) -> None:
         try:
             conversation  = db.get(Conversation, conversation_id)
 
@@ -51,14 +48,24 @@ class ConversationHistoryManager:
                 db.flush()
             elif conversation.user_id != user_id:
                 raise PermissionError("Conversation does not belong to this user!")
+            else:
+                # Move the conversation to the top of the history
+                conversation.updated_at = func.now()
 
             message = Message(
                 conversation_id=conversation_id,
                 role=role,
-                message=message_content
+                content=message_content
             )
 
             db.add(message)
+            db.flush() 
+
+            db.add_all(
+                MessageSource(message_id=message.id, source=source)
+                for source in sources or ()
+            )
+
             db.commit()
             db.refresh(message)
 
@@ -67,55 +74,49 @@ class ConversationHistoryManager:
             raise
 
 
-    def get_conversation_history(self, db: Session, user_id: str) -> ConversationHistoryResponse | None:
-        try:
-            stmt = (
-                select(Conversation.id, Conversation.title)
-                .where(Conversation.user_id == user_id)
-                .order_by(Conversation.updated_at.desc())
-            )
+    def get_conversation_history(self, db: Session, user_id: int) -> ConversationHistoryResponse | None:
+        stmt = (
+            select(Conversation.id, Conversation.title)
+            .where(Conversation.user_id == user_id)
+            .order_by(Conversation.updated_at.desc())
+        )
 
-            rows = db.execute(stmt).all()
+        rows = db.execute(stmt).all()
 
-            conversation_ids = [row.id for row in rows]
-            titles = [row.title for row in rows]
+        conversation_ids = [row.id for row in rows]
+        titles = [row.title for row in rows]
 
-            return ConversationHistoryResponse(
-                user_id=user_id,
-                conversation_ids=conversation_ids,
-                titles=titles
-            )
-        except Exception as e:
-            logger.exception(e)
-            raise
+        return ConversationHistoryResponse(
+            user_id=user_id,
+            conversation_ids=conversation_ids,
+            titles=titles
+        )
 
-    def get_past_conversation(self, db: Session, conversation_id: str) -> list[PastMessage] | None:
-        try:
-            stmt = (
-                select(Message, MessageSource.source)
-                .outerjoin(MessageSource, MessageSource.message_id == Message.id)
-                .where(Message.conversation_id == conversation_id)
-                .order_by(Message.created_at.asc(), Message.id.asc(), MessageSource.id.asc())
-            )
+    def get_past_conversation(self, db: Session, conversation_id: str) -> list[PastMessage]:
+        stmt = (
+            select(Message, MessageSource.source)
+            .outerjoin(MessageSource, MessageSource.message_id == Message.id)
+            .where(Message.conversation_id == conversation_id)
+            .order_by(Message.created_at.asc(), Message.id.asc(), MessageSource.id.asc())
+        )
 
-            rows = db.execute(stmt).all()
+        rows = db.execute(stmt).all()
 
-            messages: dict[int, PastMessage] = {}
+        messages: dict[int, PastMessage] = {}
 
-            for message, source in rows:
-                entry = messages.get(message.id)
-                if entry is None:
-                    entry = messages[message.id] = PastMessage(
-                        id=message.id,
-                        role=message.role,
-                        content=message.content,
-                        created_at=message.created_at,
-                        sources=[],
-                    )
-                if source is not None:
-                    entry.sources.append(source)
+        for message, source in rows:
+            entry = messages.get(message.id)
+            if entry is None:
+                entry = messages[message.id] = PastMessage(
+                    id=message.id,
+                    role=message.role,
+                    content=message.content,
+                    created_at=message.created_at,
+                    sources=[],
+                )
+            if source is not None:
+                entry.sources.append(source)
 
-            result: list[PastMessage] = list(messages.values())
-        except Exception as e:
-            logger.exception(e)
-            raise
+        result: list[PastMessage] = list(messages.values())
+
+        return result

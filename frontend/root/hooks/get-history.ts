@@ -20,7 +20,7 @@ export default function PastConversations() {
             const response = await fetch("/api/history", {
                 "method": "POST",
                 "headers": { "Content-Type" : "application/json"},
-                "body": JSON.stringify({"user_id": "1"})
+                "body": JSON.stringify({"user_id": 1})
             })
 
             if (!response.ok) throw new Error(`Request failed: ${response.status}`)

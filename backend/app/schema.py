@@ -25,10 +25,10 @@ class ChatbotResponse(BaseModel):
     conversation_id: Optional[str]
 
 class ConversationHistoryRequest(BaseModel):
-    user_id: str
+    user_id: int
 
 class ConversationHistoryResponse(BaseModel):
-    user_id: str
+    user_id: int
     conversation_ids: Optional[list[str]]
     titles: Optional[list[str]]
 
@@ -50,6 +50,9 @@ class PastMessage(BaseModel):
     content: str
     created_at: datetime
     sources: list[str | None]
+
+class PastConversationRequest(BaseModel):
+    conversation_id: str
 
 
 class ErrorResponse(BaseModel):

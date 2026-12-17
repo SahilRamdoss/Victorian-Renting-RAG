@@ -49,7 +49,7 @@ export function AppSidebar({ chatbotName, user }: AppSidebarProps) {
   }, [])
 
   React.useEffect(() => {
-    if (error) console.error("Error fetching past conversations:", error)
+    if (error) console.log("Error fetching past conversations:", error)
   }, [error])
 
   const handleNewChat = () => {

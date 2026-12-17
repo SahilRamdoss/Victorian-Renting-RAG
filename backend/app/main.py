@@ -2,7 +2,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, Depends, Request, Response, HTTPException
 from fastapi.responses import JSONResponse
 from app.core.db import engine
-from app.models import Base
+from app.models import Base, Role
 from app import models
 from typing import Annotated
 from sqlalchemy.orm import Session
@@ -12,16 +12,12 @@ from app.modules.chatbot.chatbot import ChatBotAgent
 from slowapi import Limiter
 from slowapi.util import get_remote_address
 from slowapi.errors import RateLimitExceeded
-from app.schema import ChatbotResponse, UserQuery, HealthResponse, ConversationHistoryResponse, ConversationHistoryRequest, ErrorResponse, PastMessage
+from app.schema import ChatbotResponse, UserQuery, HealthResponse, ConversationHistoryResponse, ConversationHistoryRequest, ErrorResponse, PastMessage, PastConversationRequest
 from app.core.config import get_settings
 import os
 from app.modules.chatbot.monitoring import get_logger
 from uuid import uuid4
 from app.modules.chatbot.conversation_history_manager import ConversationHistoryManager
-
-
-
-logger = get_logger()
 
 @asynccontextmanager
 async def lifespan(app:FastAPI):
@@ -55,28 +51,30 @@ app = FastAPI(
 # Initializing components
 chatbot = ChatBotAgent()
 conversationHistoryManager = ConversationHistoryManager()
+logger = get_logger()
 limiter = Limiter(key_func=get_remote_address, headers_enabled=True)
 app.state.limiter = limiter
 
 os.environ["LANGSMITH_TRACING"] = "true"
 os.environ["LANGSMITH_PROJECT"] = "victorian-rental-rag-chatbot"
 
-@app.post("/chat", response_model=ChatbotResponse or ErrorResponse)
+@app.post("/chat", response_model=ChatbotResponse | ErrorResponse)
 @limiter.limit(get_settings().rate_limit)
 def query_chatbot(request: Request,  response: Response, user_query: UserQuery, db: Annotated[Session, Depends(get_db)]):
     # Obtain the conversatiion id
     conversation_id: str = str(user_query.conversation_id or uuid4())
-    user_id: str = "1"
+    user_id: int = 1
     query: str = user_query.query
     try: 
         # Add user message to conversation history
-        # conversationHistoryManager.save_to_history(db=db, message_content=query, user_id=user_id, conversation_id=conversation_id, role=Role.HUMAN)
+        conversationHistoryManager.save_to_history(db=db, message_content=query, user_id=user_id, conversation_id=conversation_id, role=Role.HUMAN)
         # Generate Chatbot response 
         chatBotResponse: ChatbotResponse = chatbot.invoke(db=db, query=query, thread_id=conversation_id)
-        # Extract chatbot message
+        # Extract chatbot message and sources
         model_message:str = chatBotResponse.response
+        message_source : set[str] = chatBotResponse.sources
         # Add chatbot message to the conversation history
-        # conversationHistoryManager.save_to_history(db=db, message_content=model_message, user_id=user_id, conversation_id=conversation_id, role=Role.AI)
+        conversationHistoryManager.save_to_history(db=db, message_content=model_message, user_id=user_id, conversation_id=conversation_id, role=Role.AI, sources=message_source)
 
         return chatBotResponse
       
@@ -95,15 +93,17 @@ async def conversation_history(payload: ConversationHistoryRequest, db: Annotate
     try:
         return conversationHistoryManager.get_conversation_history(db=db, user_id=payload.user_id)
     except Exception as e:
+        logger.exception(e)
         raise HTTPException(status_code=500, detail="Could not fetch conversation history")
 
 
 @app.post("/pastConversation", response_model=list[PastMessage] | ErrorResponse)
 @limiter.limit(get_settings().rate_limit)
-async def getPastConversation(request: Request, response: Response, conversation_id: str, db: Annotated[Session, Depends(get_db)]):
+def getPastConversation(request: Request, response: Response, body: PastConversationRequest, db: Annotated[Session, Depends(get_db)]):
     try:
-        return conversationHistoryManager.get_past_conversation(conversation_id=conversation_id, db=db)
+        return conversationHistoryManager.get_past_conversation(conversation_id=body.conversation_id, db=db)
     except Exception as e:
+        logger.exception(e)
         return ErrorResponse(
             error_response="I'm sorry. I'm having trouble fetching your chat right now. Please try again in a moment.",
             extra_data=dict()
@@ -126,7 +126,10 @@ async def health():
 
 @app.get("/cache")
 async def cache_stats():
-    return chatbot.get_cache_stats()
+    try:
+        return chatbot.get_cache_stats()
+    except Exception as e:
+        logger.exception(e)
 
 async def rate_limit_handler(request: Request, exc: RateLimitExceeded) -> JSONResponse:
     logger.warning(

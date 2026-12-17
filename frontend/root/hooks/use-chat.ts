@@ -48,7 +48,7 @@ export function useChat() {
 
       if (requestId !== requestIdRef.current) return
 
-      if ("error_reponse" in data) {
+      if ("error_response" in data) {
         if (data.extra_data.conversation_id){
           conversationIdRef.current = data.extra_data.conversation_id
         }
@@ -103,7 +103,7 @@ export function useChat() {
 
       if (requestId !== requestIdRef.current) return
 
-      if ("error_reponse" in data) {
+      if ("error_response" in data) {
         setMessages(()=> [
           { id: crypto.randomUUID(), role: "ai", content: data.error_reponse, sources: [] }
         ])
