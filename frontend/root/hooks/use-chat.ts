@@ -1,5 +1,6 @@
 "use client"
 
+import { POST } from "@/app/api/chat/route"
 import * as React from "react"
 
 type Role = "human" | "ai"
@@ -42,7 +43,11 @@ export function useChat() {
         body: JSON.stringify({ query: text, conversation_id: conversationIdRef.current }),
       })
 
-      if (!res.ok) throw new Error(`Request failed (${res.status})`)
+      if (!res.ok) {
+        console.warn(`Request failed (${res.status})`)
+        setError("Failed to send message to backend")
+        return
+      }
 
       const data = await res.json()
 
@@ -83,7 +88,7 @@ export function useChat() {
     setIsLoading(false)
   }, [])
 
-  const loadPreviousChat = async (conversationId: string) => {
+  const loadPreviousChat = React.useCallback(async (conversationId: string) => {
 
     setError(null)
     setIsLoading(true)
@@ -93,11 +98,16 @@ export function useChat() {
         "method": "POST",
         "headers": {"Content-Type": "application/json"},
         "body": JSON.stringify({
+          "user_id": 1,
           "conversation_id": conversationId
         })
       })
 
-      if (!response.ok) throw new Error(`Backend request failed: ${response.status}`)
+      if (!response.ok) {
+        console.warn(`Backend request failed: ${response.status}`)
+        setError("Failed to load previous message")
+        return
+      }
       
       const data = await response.json()
 
@@ -122,11 +132,38 @@ export function useChat() {
 
     } catch (err) {
       if (requestId !== requestIdRef.current) return
-      setError(err instanceof Error ? err.message : "Something went wrong")
+      setError(err instanceof Error ? err.message : "Something went wrong when loading previous chat")
     } finally {
       setIsLoading(false)
     }
-  }
+  }, [])
 
-  return { messages, isLoading, error, sendMessage, startNewConversation, loadPreviousChat }
+  const deleteChat = React.useCallback(async (conversationId: string) => {
+    setError(null)
+    try {
+      const response = await fetch("api/deleteChat", {
+        "method": "POST",
+        "headers": {"Content-Type": "application/json"},
+        "body": JSON.stringify({
+          "user_id": 1,
+          "conversation_id": conversationId
+        })
+      })
+
+      if (!response.ok) {
+        console.warn(`Backend request failed: ${response.status}`)
+        setError("Failed to delete chat in backend")
+        return
+      }
+
+      if (conversationId == conversationIdRef.current) {
+        conversationIdRef.current = null
+        setMessages([])
+      }
+    } catch(err) {
+      setError(err instanceof Error ? err.message : "Something when wrong when deleting chat.")
+    }
+  },[])
+
+  return { messages, isLoading, error, sendMessage, startNewConversation, loadPreviousChat, deleteChat }
 }

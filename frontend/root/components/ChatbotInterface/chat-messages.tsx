@@ -63,7 +63,7 @@ export function ChatMessages({ messages, isLoading, error }: ChatMessagesProps) 
         )
       )}
 
-      {isLoading && <div className="animate-pulse text-zinc-500">Thinking…</div>}
+      {isLoading && <div className="animate-pulse text-zinc-500">Triangulating…</div>}
       {error && <div className="text-red-400">{error}</div>}
 
       <div ref={bottomRef} />

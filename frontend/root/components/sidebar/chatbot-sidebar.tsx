@@ -41,7 +41,7 @@ function getInitials(name: string) {
 
 export function AppSidebar({ chatbotName, user }: AppSidebarProps) {
 
-  const { startNewConversation, loadPreviousChat } = useChatContext()
+  const { startNewConversation, loadPreviousChat, deleteChat } = useChatContext()
   const { pastConversations, error, loading, getPastConversations } = PastConversations()
 
   React.useEffect(() => {
@@ -65,7 +65,7 @@ export function AppSidebar({ chatbotName, user }: AppSidebarProps) {
   }
 
   const handleChatDelete = (conversationId: string) => {
-
+    deleteChat(conversationId)
   }
 
   return (

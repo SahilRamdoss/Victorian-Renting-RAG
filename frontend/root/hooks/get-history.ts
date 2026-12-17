@@ -23,7 +23,10 @@ export default function PastConversations() {
                 "body": JSON.stringify({"user_id": 1})
             })
 
-            if (!response.ok) throw new Error(`Request failed: ${response.status}`)
+            if (!response.ok){
+                console.warn(`Request failed: ${response.status}`)
+                return
+            }
 
             const data: { conversation_ids: Array<string>, titles: Array<string> } = await response.json()
 

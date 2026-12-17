@@ -52,6 +52,11 @@ class PastMessage(BaseModel):
     sources: list[str | None]
 
 class PastConversationRequest(BaseModel):
+    user_id: int
+    conversation_id: str
+
+class DeleteConversationRequest(BaseModel):
+    user_id: int
     conversation_id: str
 
 

@@ -14,7 +14,7 @@ export async function POST(req: NextRequest) {
     const userId = body.user_id;
 
     if (typeof userId !== "number" || !Number.isInteger(userId)) {
-        return NextResponse.json({error: "User Id is required!"}, {status: 400})
+        return NextResponse.json({error: "User Id must be an integer!"}, {status: 400})
     }
 
     try {

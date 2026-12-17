@@ -92,11 +92,15 @@ class ConversationHistoryManager:
             titles=titles
         )
 
-    def get_past_conversation(self, db: Session, conversation_id: str) -> list[PastMessage]:
+    def get_past_conversation(self, db: Session, conversation_id: str, user_id: int) -> list[PastMessage]:
         stmt = (
             select(Message, MessageSource.source)
+            .join(Conversation, Conversation.id == Message.conversation_id)
             .outerjoin(MessageSource, MessageSource.message_id == Message.id)
-            .where(Message.conversation_id == conversation_id)
+            .where(
+                Message.conversation_id == conversation_id,
+                Conversation.user_id == user_id,
+            )
             .order_by(Message.created_at.asc(), Message.id.asc(), MessageSource.id.asc())
         )
 
@@ -120,3 +124,17 @@ class ConversationHistoryManager:
         result: list[PastMessage] = list(messages.values())
 
         return result
+
+    def delete_conversation(self, db: Session, conversation_id: str, user_id: int) -> None:
+        try:
+            conversation = db.get(Conversation, conversation_id)
+
+            if conversation is None or conversation.user_id != user_id:
+                raise ValueError("Conversation not found!")
+
+            db.delete(conversation)
+            db.commit()
+
+        except Exception:
+            db.rollback()
+            raise

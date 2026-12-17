@@ -12,7 +12,7 @@ from app.modules.chatbot.chatbot import ChatBotAgent
 from slowapi import Limiter
 from slowapi.util import get_remote_address
 from slowapi.errors import RateLimitExceeded
-from app.schema import ChatbotResponse, UserQuery, HealthResponse, ConversationHistoryResponse, ConversationHistoryRequest, ErrorResponse, PastMessage, PastConversationRequest
+from app.schema import ChatbotResponse, UserQuery, HealthResponse, ConversationHistoryResponse, ConversationHistoryRequest, ErrorResponse, PastMessage, PastConversationRequest, DeleteConversationRequest
 from app.core.config import get_settings
 import os
 from app.modules.chatbot.monitoring import get_logger
@@ -89,19 +89,32 @@ def query_chatbot(request: Request,  response: Response, user_query: UserQuery, 
         )
 
 @app.post("/conversation_history", response_model=ConversationHistoryResponse)
-async def conversation_history(payload: ConversationHistoryRequest, db: Annotated[Session, Depends(get_db)]):
+@limiter.limit(get_settings().rate_limit)
+async def conversation_history(request: Request, response: Response, payload: ConversationHistoryRequest, db: Annotated[Session, Depends(get_db)]):
     try:
         return conversationHistoryManager.get_conversation_history(db=db, user_id=payload.user_id)
     except Exception as e:
         logger.exception(e)
         raise HTTPException(status_code=500, detail="Could not fetch conversation history")
 
+@app.post("/deleteChat", status_code=204)
+@limiter.limit(get_settings().rate_limit)
+async def delete_conversation(request: Request, response: Response, body: DeleteConversationRequest, db: Annotated[Session, Depends(get_db)]):
+    try:
+        # Delete the conversation
+        conversationHistoryManager.delete_conversation(db=db, conversation_id=body.conversation_id, user_id=body.user_id)
+    except ValueError:
+        raise HTTPException(status_code=404, detail="Conversation not found")
+    except Exception as e:
+        logger.exception(e)
+        raise HTTPException(status_code=500, detail="Could not delete the chat. Please try again.")
+
 
 @app.post("/pastConversation", response_model=list[PastMessage] | ErrorResponse)
 @limiter.limit(get_settings().rate_limit)
 def getPastConversation(request: Request, response: Response, body: PastConversationRequest, db: Annotated[Session, Depends(get_db)]):
     try:
-        return conversationHistoryManager.get_past_conversation(conversation_id=body.conversation_id, db=db)
+        return conversationHistoryManager.get_past_conversation(conversation_id=body.conversation_id, db=db, user_id=body.user_id)
     except Exception as e:
         logger.exception(e)
         return ErrorResponse(
