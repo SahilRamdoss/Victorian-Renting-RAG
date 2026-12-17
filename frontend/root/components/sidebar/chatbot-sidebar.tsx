@@ -31,6 +31,8 @@ type AppSidebarProps = {
   }
 }
 
+const TRANSITION_DURATION = 300
+
 function getInitials(name: string) {
   return name
     .split(" ")
@@ -42,11 +44,12 @@ function getInitials(name: string) {
 
 export function AppSidebar({ chatbotName, user }: AppSidebarProps) {
 
-  const { startNewConversation, loadPreviousChat, deleteChat } = useChatContext()
+  const { startNewConversation, loadPreviousChat, deleteChat, historyVersion } = useChatContext()
   const { pastConversations, error, loading, getPastConversations } = PastConversations()
 
   const [isSearching, setIsSearching] = React.useState(false)
   const [searchQuery, setSearchQuery] = React.useState("")
+  const [deletingIds, setDeletingIds] = React.useState<string[]>([])
 
   const normalisedQuery = searchQuery.trim().toLowerCase()
   const filteredConversations = pastConversations.filter((conversation) =>
@@ -55,7 +58,7 @@ export function AppSidebar({ chatbotName, user }: AppSidebarProps) {
 
   React.useEffect(() => {
     getPastConversations()
-  }, [])
+  }, [historyVersion])
 
   React.useEffect(() => {
     if (error) console.log("Error fetching past conversations:", error)
@@ -83,7 +86,16 @@ export function AppSidebar({ chatbotName, user }: AppSidebarProps) {
   }
 
   const handleChatDelete = (conversationId: string) => {
-    deleteChat(conversationId)
+    setDeletingIds((ids) => [...ids, conversationId])
+
+    setTimeout(async () => {
+      try {
+        await deleteChat(conversationId)
+      } catch (deleteError) {
+        console.log("Error deleting conversation:", deleteError)
+        setDeletingIds((ids) => ids.filter((id) => id !== conversationId))
+      }
+    }, TRANSITION_DURATION)
   }
 
   return (
@@ -135,22 +147,31 @@ export function AppSidebar({ chatbotName, user }: AppSidebarProps) {
         <SidebarGroup>
           <SidebarGroupLabel>{normalisedQuery ? "Search results" : "Recents"}</SidebarGroupLabel>
           <SidebarGroupContent>
-            {loading ? (
+            {loading && pastConversations.length === 0 ? (
               <Skeleton className="h-6 w-full rounded-full" />
             ) : normalisedQuery && filteredConversations.length === 0 ? (
               <p className="px-2 py-1.5 text-sm text-muted-foreground">No chats found</p>
             ) : (
               <SidebarMenu>
-                {filteredConversations.map((conversation) => (
-                  <SidebarMenuItem key={conversation.conversationId}>
-                    <SidebarMenuButton className="hover:cursor-pointer" onClick={()=> handleChatClick(conversation.conversationId)}>
-                      <span>{conversation.title}</span>
-                    </SidebarMenuButton>
-                    <SidebarMenuAction showOnHover onClick={() => handleChatDelete(conversation.conversationId)} aria-label="Delete conversation" className="hover:cursor-pointer">
-                      <Trash2 />
-                    </SidebarMenuAction>
-                  </SidebarMenuItem>
-                ))}
+                {filteredConversations.map((conversation) => {
+                  const isDeleting = deletingIds.includes(conversation.conversationId)
+
+                  return (
+                    <SidebarMenuItem
+                      key={conversation.conversationId}
+                      className={`transition-all duration-300 animate-in fade-in slide-in-from-left-2 ${
+                        isDeleting ? "pointer-events-none -mt-1 max-h-0 overflow-hidden opacity-0" : "max-h-8 opacity-100"
+                      }`}
+                    >
+                      <SidebarMenuButton className="hover:cursor-pointer" onClick={()=> handleChatClick(conversation.conversationId)}>
+                        <span>{conversation.title}</span>
+                      </SidebarMenuButton>
+                      <SidebarMenuAction showOnHover onClick={() => handleChatDelete(conversation.conversationId)} aria-label="Delete conversation" className="hover:cursor-pointer">
+                        <Trash2 />
+                      </SidebarMenuAction>
+                    </SidebarMenuItem>
+                  )
+                })}
               </SidebarMenu>
             )}
           </SidebarGroupContent>

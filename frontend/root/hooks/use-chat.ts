@@ -26,6 +26,9 @@ export function useChat() {
   const [error, setError] = React.useState<string | null>(null)
   const conversationIdRef = React.useRef<string | null>(null)
   const requestIdRef = React.useRef<number>(0)
+  const [historyVersion, setHistoryVersion] = React.useState<number>(0)
+
+  const refreshHistory = () => setHistoryVersion((version) => version + 1)
 
   const sendMessage = React.useCallback(async (text: string) => {
     setError(null)
@@ -52,6 +55,10 @@ export function useChat() {
       const data = await res.json()
 
       if (requestId !== requestIdRef.current) return
+
+      if (conversationIdRef.current === null){
+        refreshHistory()
+      }
 
       if ("error_response" in data) {
         if (data.extra_data.conversation_id){
@@ -160,10 +167,12 @@ export function useChat() {
         conversationIdRef.current = null
         setMessages([])
       }
+
+      refreshHistory()
     } catch(err) {
       setError(err instanceof Error ? err.message : "Something when wrong when deleting chat.")
     }
   },[])
 
-  return { messages, isLoading, error, sendMessage, startNewConversation, loadPreviousChat, deleteChat }
+  return { messages, isLoading, error, historyVersion, sendMessage, startNewConversation, loadPreviousChat, deleteChat }
 }

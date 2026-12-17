@@ -52,6 +52,8 @@ class Ingester:
                 Resolve anything it leaves unclear, such as pronouns, acronyms, or unnamed products, people, or 
                 dates. Use only facts from the document, and don't repeat what the chunk already says.
 
+                THE GENERATED CONTEXT MUST NOT BE LONGER THAN THE CHUNK ITSELF!
+
                 YOU ALWAYS ANSWER ONLY WITH THE SUCCINCT CONTEXT AND NOTHING ELSE!
             """),
             ("human", f"""
