@@ -1,6 +1,6 @@
 "use client"
 
-import { Bot, Search, SquarePen, Trash2 } from "lucide-react"
+import { Bot, Search, SquarePen, Trash2, X } from "lucide-react"
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import {
@@ -14,7 +14,8 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarGroupLabel,
-  SidebarGroupContent
+  SidebarGroupContent,
+  SidebarInput
 } from "@/components/ui/sidebar"
 
 import { useChatContext } from "@/hooks/chat-context"
@@ -44,6 +45,14 @@ export function AppSidebar({ chatbotName, user }: AppSidebarProps) {
   const { startNewConversation, loadPreviousChat, deleteChat } = useChatContext()
   const { pastConversations, error, loading, getPastConversations } = PastConversations()
 
+  const [isSearching, setIsSearching] = React.useState(false)
+  const [searchQuery, setSearchQuery] = React.useState("")
+
+  const normalisedQuery = searchQuery.trim().toLowerCase()
+  const filteredConversations = pastConversations.filter((conversation) =>
+    conversation.title.toLowerCase().includes(normalisedQuery)
+  )
+
   React.useEffect(() => {
     getPastConversations()
   }, [])
@@ -57,7 +66,16 @@ export function AppSidebar({ chatbotName, user }: AppSidebarProps) {
   }
 
   const handleSearch = () => {
-    // PASS
+    setIsSearching(true)
+  }
+
+  const handleSearchClose = () => {
+    setIsSearching(false)
+    setSearchQuery("")
+  }
+
+  const handleSearchKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
+    if (event.key === "Escape") handleSearchClose()
   }
 
   const handleChatClick = (conversationId: string) => {
@@ -88,23 +106,42 @@ export function AppSidebar({ chatbotName, user }: AppSidebarProps) {
             </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
-            <SidebarMenuButton onClick={handleSearch} className="hover:cursor-pointer">
-              <Search />
-              <span>Search chats</span>
-            </SidebarMenuButton>
+            {isSearching ? (
+              <>
+                <SidebarInput
+                  autoFocus
+                  value={searchQuery}
+                  onChange={(event) => setSearchQuery(event.target.value)}
+                  onKeyDown={handleSearchKeyDown}
+                  placeholder="Search chats..."
+                  aria-label="Search chats"
+                  className="pr-8"
+                />
+                <SidebarMenuAction onClick={handleSearchClose} aria-label="Close search" className="hover:cursor-pointer">
+                  <X />
+                </SidebarMenuAction>
+              </>
+            ) : (
+              <SidebarMenuButton onClick={handleSearch} className="hover:cursor-pointer">
+                <Search />
+                <span>Search chats</span>
+              </SidebarMenuButton>
+            )}
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarHeader>
 
       <SidebarContent>
         <SidebarGroup>
-          <SidebarGroupLabel>Recents</SidebarGroupLabel>
+          <SidebarGroupLabel>{normalisedQuery ? "Search results" : "Recents"}</SidebarGroupLabel>
           <SidebarGroupContent>
             {loading ? (
               <Skeleton className="h-6 w-full rounded-full" />
+            ) : normalisedQuery && filteredConversations.length === 0 ? (
+              <p className="px-2 py-1.5 text-sm text-muted-foreground">No chats found</p>
             ) : (
               <SidebarMenu>
-                {pastConversations.map((conversation) => (
+                {filteredConversations.map((conversation) => (
                   <SidebarMenuItem key={conversation.conversationId}>
                     <SidebarMenuButton className="hover:cursor-pointer" onClick={()=> handleChatClick(conversation.conversationId)}>
                       <span>{conversation.title}</span>
