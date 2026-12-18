@@ -1,0 +1,65 @@
+from typing import Annotated
+from fastapi import APIRouter, Depends, HTTPException, Request, Response
+from sqlalchemy.orm import Session
+
+from app.core.db import get_db
+from app.core.config import get_settings
+from app.core.limiter import limiter
+from app.core.dependencies import conversation_history_manager, logger
+from app.schema import (
+    ConversationHistoryRequest, ConversationHistoryResponse, DeleteConversationRequest,
+    ErrorResponse, PastConversationRequest, PastMessage,
+)
+
+router = APIRouter(tags=["conversations"])
+
+
+@router.post("/conversation_history", response_model=ConversationHistoryResponse)
+@limiter.limit(get_settings().rate_limit)
+async def conversation_history(
+    request: Request, response: Response,
+    payload: ConversationHistoryRequest,
+    db: Annotated[Session, Depends(get_db)],
+):
+    try:
+        return conversation_history_manager.get_conversation_history(db=db, user_id=payload.user_id)
+    except Exception as e:
+        logger.exception(e)
+        raise HTTPException(status_code=500, detail="Could not fetch conversation history")
+
+
+@router.post("/deleteChat", status_code=204)
+@limiter.limit(get_settings().rate_limit)
+async def delete_conversation(
+    request: Request, response: Response,
+    body: DeleteConversationRequest,
+    db: Annotated[Session, Depends(get_db)],
+):
+    try:
+        conversation_history_manager.delete_conversation(
+            db=db, conversation_id=body.conversation_id, user_id=body.user_id
+        )
+    except ValueError:
+        raise HTTPException(status_code=404, detail="Conversation not found")
+    except Exception as e:
+        logger.exception(e)
+        raise HTTPException(status_code=500, detail="Could not delete the chat. Please try again.")
+
+
+@router.post("/pastConversation", response_model=list[PastMessage] | ErrorResponse)
+@limiter.limit(get_settings().rate_limit)
+def get_past_conversation(
+    request: Request, response: Response,
+    body: PastConversationRequest,
+    db: Annotated[Session, Depends(get_db)],
+):
+    try:
+        return conversation_history_manager.get_past_conversation(
+            conversation_id=body.conversation_id, db=db, user_id=body.user_id
+        )
+    except Exception as e:
+        logger.exception(e)
+        return ErrorResponse(
+            error_response="I'm sorry. I'm having trouble fetching your chat right now. Please try again in a moment.",
+            extra_data={},
+        )
