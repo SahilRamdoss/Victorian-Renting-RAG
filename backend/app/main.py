@@ -9,13 +9,15 @@ from sqlalchemy import text
 
 from app.core.config import get_settings
 from app.core.db import engine
-from app.core.dependencies import logger
+from app.core.monitoring import get_logger
 from app.core.limiter import limiter
 from app.models import Base
-from app.routes import chat, conversations, health
+from app.routes import chat, conversations, health, auth
 
 os.environ["LANGSMITH_TRACING"] = "true"
 os.environ["LANGSMITH_PROJECT"] = "victorian-rental-rag-chatbot"
+
+logger = get_logger()
 
 
 @asynccontextmanager
@@ -71,3 +73,4 @@ app.add_exception_handler(RateLimitExceeded, rate_limit_handler)  # type: ignore
 app.include_router(chat.router)
 app.include_router(conversations.router)
 app.include_router(health.router)
+app.include_router(auth.router)

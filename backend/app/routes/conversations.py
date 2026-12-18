@@ -5,13 +5,16 @@ from sqlalchemy.orm import Session
 from app.core.db import get_db
 from app.core.config import get_settings
 from app.core.limiter import limiter
-from app.core.dependencies import conversation_history_manager, logger
+from app.core.dependencies import conversation_history_manager
+from app.core.monitoring import get_logger
 from app.schema import (
     ConversationHistoryRequest, ConversationHistoryResponse, DeleteConversationRequest,
     ErrorResponse, PastConversationRequest, PastMessage,
 )
 
 router = APIRouter(tags=["conversations"])
+
+logger = get_logger()
 
 
 @router.post("/conversation_history", response_model=ConversationHistoryResponse)

@@ -1,7 +1,7 @@
 from app.modules.chatbot.chatbot import ChatBotAgent
 from app.modules.chatbot.conversation_history_manager import ConversationHistoryManager
-from app.modules.chatbot.monitoring import get_logger
+from app.modules.authentication.auth_manager import AuthManager
 
-logger = get_logger()
 chatbot = ChatBotAgent()
 conversation_history_manager = ConversationHistoryManager()
+auth_manager = AuthManager()

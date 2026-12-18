@@ -6,12 +6,14 @@ from sqlalchemy.orm import Session
 from app.core.db import get_db
 from app.core.config import get_settings
 from app.core.limiter import limiter
-from app.core.dependencies import chatbot, conversation_history_manager, logger
+from app.core.dependencies import chatbot, conversation_history_manager
+from app.core.monitoring import get_logger
 from app.models import Role
 from app.schema import ChatbotResponse, ErrorResponse, UserQuery
 
 router = APIRouter(tags=["chat"])
 
+logger = get_logger()
 
 @router.post("/chat", response_model=ChatbotResponse | ErrorResponse)
 @limiter.limit(get_settings().rate_limit)

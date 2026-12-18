@@ -59,6 +59,9 @@ class DeleteConversationRequest(BaseModel):
     user_id: int
     conversation_id: str
 
+class AuthRequest(BaseModel):
+    username: str
+    password: str
 
 class ErrorResponse(BaseModel):
     """Schema for error responses"""
