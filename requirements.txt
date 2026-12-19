@@ -20,3 +20,4 @@ hnswlib
 langgraph
 pytest
 alembic
+redis[hiredis]

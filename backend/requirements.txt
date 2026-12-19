@@ -16,4 +16,5 @@ langgraph
 slowapi
 alembic
 argon2-cffi
-pyjwt
+redis[hiredis]
+numpy

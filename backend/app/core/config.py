@@ -30,6 +30,11 @@ class Settings(BaseSettings):
     rate_limit: str = "20/minute"
     cache_ttl_seconds: int = 300
 
+    # Redis configurations
+    redis_url: str
+    session_ttl_seconds: int = 60 * 60 * 24 * 7
+    cookie_secure: bool = False
+
     model_config = {
         "env_file": ".env",
         "extra": "ignore"

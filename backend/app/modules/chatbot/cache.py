@@ -3,13 +3,18 @@
 #####################
 
 import hashlib
-import time
-from typing import Optional
+from typing import cast, Any
 from app.core.config import get_settings
-import hnswlib
-from collections import defaultdict, OrderedDict
 import numpy as np
 from langchain_openai import OpenAIEmbeddings
+import json
+from app.core.redis_client import redis_client
+import numpy as np
+from redis.commands.search.field import VectorField, TextField
+from redis.commands.search.index_definition import IndexDefinition, IndexType
+from redis.commands.search.query import Query
+from redis.exceptions import ResponseError
+from redis.commands.search.result import Result
 
 """
 In-memory cache with ttl (time-to-live)
@@ -46,175 +51,108 @@ class CachingLayer:
         }
 
 class ExactMatchingCache:
+    PREFIX = "cache:exact:"
 
     def __init__(self, ttl_seconds: int = 6000):
         self.__ttl = ttl_seconds
-        self.__cache: dict[str, dict] = {}
-        self.__hits = 0
-        self.__misses = 0
 
     def __make_key(self, query: str) -> str:
-        """We create the key by hashing the normalized query itself"""
-        normalized_query = query.lower().strip()
-        return hashlib.sha256(normalized_query.encode()).hexdigest()
+        normalized = query.lower().strip()
+        return self.PREFIX + hashlib.sha256(normalized.encode()).hexdigest()
 
-    def get(self, query: str) -> Optional[tuple[str, list[str]]]:
-        """
-        Get cached response if it exists and has not expired yet.
-        Returns None on cache miss
-        """
+    def get(self, query):
+        raw = redis_client.get(self.__make_key(query))
 
-        key = self.__make_key(query)
+        if raw is None:
+            redis_client.incr("stats:exact:misses")
+            return None
 
-        if key in self.__cache:
-            entry = self.__cache[key]
+        redis_client.incr("stats:exact:hits")
+        data = json.loads(raw)
 
-            if time.time() - entry["timestamp"] < self.__ttl:
-                self.__hits += 1
-                return entry["response"], entry["sources"]
-            else:
-                del self.__cache[key]
+        return data["response"], data["sources"]
 
-        self.__misses +=1
-        return None
-
-    def set(self, query: str, response: str, sources: list[str]) -> None:
-        """Cache a response"""
-        key = self.__make_key(query)
-        self.__cache[key] = {
-            "query": query,
-            "response": response,
-            "sources": sources,
-            "timestamp": time.time()
-        }
+    def set(self, query, response, sources):
+        payload = json.dumps({"query": query, "response": response, "sources": sources})
+        redis_client.set(self.__make_key(query), payload, ex=self.__ttl)
 
     @property
-    def stats(self) -> dict:
-        """Cache performance statistics"""
-        total = self.__hits + self.__misses
-        hit_rate = self.__hits / total if total > 0 else 0.0
-        return {
-            "hits": self.__hits,
-            "misses": self.__misses,
-            "hit_rate": f"{hit_rate:.1%}",
-            "cached_entries": len(self.__cache)
-        }
+    def stats(self):
+        hits = int(redis_client.get("stats:exact:hits") or 0)
+        misses = int(redis_client.get("stats:exact:misses") or 0)
+        total = hits + misses
+        return {"hits": hits, "misses": misses,
+                "hit_rate": f"{(hits / total if total else 0):.1%}"}
 
 
 class SemanticCache:
+    INDEX = "idx:cache:semantic"
+    PREFIX = "cache:sem:"
 
-    def __init__(self, ttl_seconds: int = 6000, capacity: int = 10000, threshold: float = 0.90, ef_s: int = 100, ef_c: int = 100, max_neighbours: int = 16):
-        self.__capacity = capacity
-        self.__threshold = threshold
+    def __init__(self, ttl_seconds=6000, threshold=0.90):
         self.__ttl = ttl_seconds
-        self.__index = hnswlib.Index(space='cosine', dim=get_settings().embedding_dim)
-        self.__index.init_index(max_elements=self.__capacity, ef_construction=100, allow_replace_deleted=True)
-        self.__index.set_ef(ef_s)
+        self.__threshold = threshold
         self.__embedder = OpenAIEmbeddings(model=get_settings().embedding_model)
-        self.__cache = {}
-        self.__lfu = LFUTracker()
-        self.__next_label = 0
-        self.__hits = 0
-        self.__miss = 0
+        self.__create_index()
 
-    def set(self, query: str, response: str, sources: list[str]) -> None:
-        """Cache a response"""
+    def __create_index(self):
+        try:
+            redis_client.ft(self.INDEX).info()
+        except ResponseError:
+            redis_client.ft(self.INDEX).create_index(
+                fields=[
+                    TextField("response"),
+                    VectorField("embedding", "HNSW", {
+                        "TYPE": "FLOAT32",
+                        "DIM": get_settings().embedding_dim,
+                        "DISTANCE_METRIC": "COSINE",
+                        "M": 16, "EF_CONSTRUCTION": 100,
+                    }),
+                ],
+                definition=IndexDefinition(prefix=[self.PREFIX], index_type=IndexType.HASH),
+            )
 
-        embedding = np.asarray(self.__embedder.embed_query(query), dtype=np.float32)
-        replace = False
-        if len(self.__cache) >= self.__capacity:
-            victim = self.__lfu.evict()
-            self.__index.mark_deleted(victim)
-            self.__cache.pop(victim)
-            replace = True
-
-        label = self.__next_label
-        self.__next_label += 1
-
-        self.__cache[label] = {
+    def set(self, query, response, sources):
+        emb = np.asarray(self.__embedder.embed_query(query), dtype=np.float32)
+        key = self.PREFIX + hashlib.sha256(query.encode()).hexdigest()
+        redis_client.hset(key, mapping={
             "query": query,
             "response": response,
-            "sources": sources,
-            "timestamp": time.time()
-        }
+            "sources": json.dumps(sources),
+            "embedding": emb.tobytes(),
+        })
+        redis_client.expire(key, self.__ttl)
 
-        self.__index.add_items(embedding.reshape(1,-1), [label], replace_deleted=replace)
-        self.__lfu.add(label)
-
-    def get(self, query: str) -> Optional[tuple[str,list[str]]]:
-        if not self.__cache:
+    def get(self, query):
+        emb = np.asarray(self.__embedder.embed_query(query), dtype=np.float32)
+        q = (Query("(*)=>[KNN 1 @embedding $vec AS dist]")
+             .return_fields("response", "sources", "dist")   # not "embedding": it's binary
+             .dialect(2))
+        res = cast(Result, redis_client.ft(self.INDEX).search(q, query_params={"vec": emb.tobytes()}))
+        if not res.docs or 1 - float(res.docs[0].dist) < self.__threshold:
+            redis_client.incr("stats:semantic:misses")
             return None
-
-        embedding = np.asarray(self.__embedder.embed_query(query), dtype=np.float32)
-        labels, distances = self.__index.knn_query(embedding.reshape(1,-1), k=1)
-        label, dist = int(labels[0][0]), float(distances[0][0])
-
-        if 1 - dist < self.__threshold:
-            self.__miss +=1
-            return None
-
-        entry = self.__cache[label]
-        if time.time() - entry["timestamp"] > self.__ttl:
-            self.__lfu.remove(label)
-            self.__index.mark_deleted(label)
-            del self.__cache[label]
-            self.__miss +=1
-            return None
-
-        self.__lfu.touch(label)
-        self.__hits += 1
-        return entry["response"], entry["sources"]
+        redis_client.incr("stats:semantic:hits")
+        doc = res.docs[0]
+        return doc.response, json.loads(doc.sources)
 
     @property
     def stats(self) -> dict:
         """Cache performance statistics"""
-        total = self.__hits + self.__miss
-        hit_rate = self.__hits / total if total > 0 else 0.0
+        hits, misses = redis_client.mget("stats:semantic:hits", "stats:semantic:misses")
+        hits, misses = int(hits or 0), int(misses or 0)
+        total = hits + misses
+        hit_rate = hits / total if total > 0 else 0.0
+
+        try:
+            info = cast(dict[str, Any], redis_client.ft(self.INDEX).info())
+            cached_entries = int(info["num_docs"])
+        except (ResponseError, KeyError):
+            cached_entries = 0
+
         return {
-            "hits": self.__hits,
-            "misses": self.__miss,
+            "hits": hits,
+            "misses": misses,
             "hit_rate": f"{hit_rate:.1%}",
-            "cached_entries": len(self.__cache)
+            "cached_entries": cached_entries,
         }
-
-
-class LFUTracker:
-
-    def __init__(self):
-        self.__freq_of = {}
-        self.__buckets = defaultdict(OrderedDict)
-        self.__min_freq = 0
-
-    def add(self, label: int) -> None:
-        self.__freq_of[label] = 1
-        self.__buckets[1][label] = None
-        self.__min_freq = 1
-
-    def touch(self, label: int) -> None:
-        freq = self.__freq_of[label]
-        del self.__buckets[freq][label]
-        if not self.__buckets[freq]:
-            del self.__buckets[freq]
-            if self.__min_freq == freq:
-                self.__min_freq +=1
-
-        self.__freq_of[label] = freq + 1
-        self.__buckets[freq + 1][label] = None
-
-    def evict(self) -> int:
-        """Remove and return the least frequently used label (oldest among ties)"""
-        bucket = self.__buckets[self.__min_freq]
-        label, _ = bucket.popitem(last=False)
-        if not bucket:
-            del self.__buckets[self.__min_freq]
-            self.__min_freq = min(self.__buckets, default=0)
-        del self.__freq_of[label]
-        return label
-
-    def remove(self, label: int) -> None:
-        freq = self.__freq_of.pop(label)
-        del self.__buckets[freq][label]
-        if not self.__buckets[freq]:
-            del self.__buckets[freq]
-            if self.__min_freq == freq:
-                self.__min_freq = min(self.__buckets, default=0)
