@@ -1,8 +1,5 @@
-import { error } from "console";
-import { Certificate } from "lucide-react";
 import { NextRequest, NextResponse } from "next/server";
-
-const API_URL = process.env.API_URL ?? "http://localhost:8000";
+import { backendFetch } from "@/lib/backend";
 
 export async function POST(req: NextRequest) {
     let body;
@@ -14,22 +11,16 @@ export async function POST(req: NextRequest) {
     }
 
     const conversation_id = body.conversation_id;
-    const user_id = body.user_id;
 
     if (typeof conversation_id !== "string" || !conversation_id.trim()){
-        return NextResponse.json({error: "Query is required!"}, {status: 400})
-    }
-
-    if (typeof user_id !== "number" || !Number.isInteger(user_id)) {
-        return NextResponse.json({error: "User Id must be an Integer"}, {status: 400})
+        return NextResponse.json({error: "Conversation id is required!"}, {status: 400})
     }
 
     try {
-        const response = await fetch(`${API_URL}/deleteChat`, {
+        const response = await backendFetch(req, "/deleteChat", {
             "method": "POST",
             "headers": {"Content-Type": "application/json"},
-            "body": JSON.stringify({user_id, conversation_id}),
-            "signal": AbortSignal.timeout(60000)
+            "body": JSON.stringify({conversation_id}),
         })
 
         if (!response.ok) {

@@ -7,8 +7,9 @@ from app.core.config import get_settings
 from app.core.limiter import limiter
 from app.core.dependencies import conversation_history_manager
 from app.core.monitoring import get_logger
+from app.core.sessions import get_current_user
 from app.schema import (
-    ConversationHistoryRequest, ConversationHistoryResponse, DeleteConversationRequest,
+    ConversationHistoryResponse, DeleteConversationRequest,
     ErrorResponse, PastConversationRequest, PastMessage,
 )
 
@@ -21,11 +22,11 @@ logger = get_logger()
 @limiter.limit(get_settings().rate_limit)
 async def conversation_history(
     request: Request, response: Response,
-    payload: ConversationHistoryRequest,
+    user: Annotated[dict, Depends(get_current_user)],
     db: Annotated[Session, Depends(get_db)],
 ):
     try:
-        return conversation_history_manager.get_conversation_history(db=db, user_id=payload.user_id)
+        return conversation_history_manager.get_conversation_history(db=db, user_id=user["user_id"])
     except Exception as e:
         logger.exception(e)
         raise HTTPException(status_code=500, detail="Could not fetch conversation history")
@@ -36,11 +37,12 @@ async def conversation_history(
 async def delete_conversation(
     request: Request, response: Response,
     body: DeleteConversationRequest,
+    user: Annotated[dict, Depends(get_current_user)],
     db: Annotated[Session, Depends(get_db)],
 ):
     try:
         conversation_history_manager.delete_conversation(
-            db=db, conversation_id=body.conversation_id, user_id=body.user_id
+            db=db, conversation_id=body.conversation_id, user_id=user["user_id"]
         )
     except ValueError:
         raise HTTPException(status_code=404, detail="Conversation not found")
@@ -54,11 +56,12 @@ async def delete_conversation(
 def get_past_conversation(
     request: Request, response: Response,
     body: PastConversationRequest,
+    user: Annotated[dict, Depends(get_current_user)],
     db: Annotated[Session, Depends(get_db)],
 ):
     try:
         return conversation_history_manager.get_past_conversation(
-            conversation_id=body.conversation_id, db=db, user_id=body.user_id
+            conversation_id=body.conversation_id, db=db, user_id=user["user_id"]
         )
     except Exception as e:
         logger.exception(e)

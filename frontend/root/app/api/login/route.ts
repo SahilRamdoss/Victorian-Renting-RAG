@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-
-const API_URL = process.env.API_URL ?? "http://localhost:8000";
+import { backendFetch, forwardSetCookie } from "@/lib/backend";
 
 export async function POST(req: NextRequest) {
 
@@ -19,32 +18,31 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({error: "Username is required!"}, {status: 400})
     }
 
-    
+
     if (typeof password !== "string" || !password.trim()){
         return NextResponse.json({error: "Password is required!"}, {status: 400})
     }
 
     try {
-        const resp = await fetch(`${API_URL}/login`, {
+        const resp = await backendFetch(req, "/login", {
             method: "POST",
             headers: {"content-type": "application/json"},
             body: JSON.stringify({
                 "username":username,
                 "password":password
             }),
-            signal: AbortSignal.timeout(60000),
         })
 
         const data = await resp.json().catch(()=> null)
 
         if (!resp.ok) {
             return NextResponse.json(
-                { error: data?.detail ?? "Backend error" },
+                { error: typeof data?.detail === "string" ? data.detail : "Request failed" },
                 { status: resp.status },
             )
         }
 
-        return NextResponse.json(data)
+        return forwardSetCookie(resp, NextResponse.json(data))
     } catch (err) {
          return NextResponse.json({ error: "Could not reach the chatbot backend" }, { status: 502 });
     }

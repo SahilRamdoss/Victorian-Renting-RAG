@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { useRouter } from "next/navigation";
+import { LOGIN_PATH, requestLogout } from "@/lib/auth-redirect";
 
 export function UseAuth() {
 
@@ -15,7 +16,7 @@ export function UseAuth() {
         let navigating = false
 
         try {
-            const response = await fetch("api/login", {
+            const response = await fetch("/api/login", {
                 "method": "POST",
                 "headers": {"Content-Type": "application/json"},
                 "body": JSON.stringify({
@@ -26,24 +27,17 @@ export function UseAuth() {
 
             if (!response.ok) {
                 console.warn(`Request failed (${response.status})`)
-                setError("Failed to send login")
+                const data = await response.json().catch(() => null)
+                setError(data?.error ?? "Failed to log in")
                 return
             }
-
-            const data = await response.json()
-
-            if (data && "error_response" in data) {
-                setError(data.error_response)
-                setIsLoading(false)
-                return
-            }  
 
             navigating = true
             router.push('/chat')
             router.refresh()
 
         } catch(err) {
-            console.error(err instanceof Error ? err.message : "Could login to website");
+            console.error(err instanceof Error ? err.message : "Could not login to website");
             setError("Could not login to website.")
         } finally {
             if (!navigating) setIsLoading(false);
@@ -56,7 +50,7 @@ export function UseAuth() {
         let navigating = false
 
         try {
-            const response = await fetch("api/signup", {
+            const response = await fetch("/api/signup", {
                 "method": "POST",
                 "headers": {"Content-Type": "application/json"},
                 "body": JSON.stringify({
@@ -67,15 +61,8 @@ export function UseAuth() {
 
             if (!response.ok) {
                 console.warn(`Request failed (${response.status})`)
-                setError("Failed to sign up")
-                return
-            }
-
-            const data = await response.json()
-
-            if (data && "error_response" in data) {
-                setError(data.error_response)
-                setIsLoading(false)
+                const data = await response.json().catch(() => null)
+                setError(data?.error ?? "Failed to sign up")
                 return
             }
 
@@ -83,14 +70,20 @@ export function UseAuth() {
             router.push('/chat')
             router.refresh()
         } catch(err) {
-            console.error(err instanceof Error ? err.message : "Could login to website");
+            console.error(err instanceof Error ? err.message : "Could not signup to website");
             setError("Could not signup to website.")
         } finally {
             if (!navigating) setIsLoading(false);
         }
     }, [router])
 
+    const logout = React.useCallback(async () => {
+        await requestLogout()
+        router.push(LOGIN_PATH)
+        router.refresh()
+    }, [router])
+
     const clearError = React.useCallback(() => setError(null), [])
 
-    return { isLoading, error, login, signup, clearError}
+    return { isLoading, error, login, signup, logout, clearError}
 }

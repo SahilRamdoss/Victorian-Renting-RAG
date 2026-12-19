@@ -1,6 +1,5 @@
 "use client"
 
-import { Playwrite_CA_Guides } from "next/font/google"
 import {useId, type ComponentProps} from "react";
 
 
@@ -20,7 +19,7 @@ export default function AuthInput({
     const autoId = useId();
     const inputId = id ?? autoId;
     const errorId = `${inputId}-error`;
-    
+
     return (
     <div className="flex flex-col gap-1.5">
       <label htmlFor={inputId} className="text-sm font-medium text-zinc-300">
@@ -30,6 +29,7 @@ export default function AuthInput({
       <input
         id={inputId}
         type={type}
+        suppressHydrationWarning
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? errorId : undefined}
         className={`

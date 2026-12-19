@@ -1,7 +1,8 @@
 "use client"
 
-import { POST } from "@/app/api/chat/route"
 import * as React from "react"
+import { useRouter } from "next/navigation"
+import { sessionExpired } from "@/lib/auth-redirect"
 
 type Role = "human" | "ai"
 
@@ -27,6 +28,7 @@ export function useChat() {
   const conversationIdRef = React.useRef<string | null>(null)
   const requestIdRef = React.useRef<number>(0)
   const [historyVersion, setHistoryVersion] = React.useState<number>(0)
+  const router = useRouter()
 
   const refreshHistory = () => setHistoryVersion((version) => version + 1)
 
@@ -45,6 +47,11 @@ export function useChat() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ query: text, conversation_id: conversationIdRef.current }),
       })
+
+      if (res.status === 401) {
+        await sessionExpired(router)
+        return
+      }
 
       if (!res.ok) {
         console.warn(`Request failed (${res.status})`)
@@ -66,7 +73,7 @@ export function useChat() {
         }
         setMessages((prev) => [
           ...prev,
-          { id: crypto.randomUUID(), role: "ai", content: data.error_reponse, sources: [] },          
+          { id: crypto.randomUUID(), role: "ai", content: data.error_response, sources: [] },
         ])
       } else {
           if (data.conversation_id){
@@ -84,7 +91,7 @@ export function useChat() {
     } finally {
       setIsLoading(false)
     }
-  }, [])
+  }, [router])
 
 
   const startNewConversation = React.useCallback(() => {
@@ -101,28 +108,32 @@ export function useChat() {
     setIsLoading(true)
     const requestId = ++requestIdRef.current;
     try {
-      const response = await fetch("api/pastConversation", {
+      const response = await fetch("/api/pastConversation", {
         "method": "POST",
         "headers": {"Content-Type": "application/json"},
         "body": JSON.stringify({
-          "user_id": 1,
           "conversation_id": conversationId
         })
       })
+
+      if (response.status === 401) {
+        await sessionExpired(router)
+        return
+      }
 
       if (!response.ok) {
         console.warn(`Backend request failed: ${response.status}`)
         setError("Failed to load previous message")
         return
       }
-      
+
       const data = await response.json()
 
       if (requestId !== requestIdRef.current) return
 
       if ("error_response" in data) {
         setMessages(()=> [
-          { id: crypto.randomUUID(), role: "ai", content: data.error_reponse, sources: [] }
+          { id: crypto.randomUUID(), role: "ai", content: data.error_response, sources: [] }
         ])
       } else {
         setMessages(
@@ -143,19 +154,23 @@ export function useChat() {
     } finally {
       setIsLoading(false)
     }
-  }, [])
+  }, [router])
 
   const deleteChat = React.useCallback(async (conversationId: string) => {
     setError(null)
     try {
-      const response = await fetch("api/deleteChat", {
+      const response = await fetch("/api/deleteChat", {
         "method": "POST",
         "headers": {"Content-Type": "application/json"},
         "body": JSON.stringify({
-          "user_id": 1,
           "conversation_id": conversationId
         })
       })
+
+      if (response.status === 401) {
+        await sessionExpired(router)
+        return
+      }
 
       if (!response.ok) {
         console.warn(`Backend request failed: ${response.status}`)
@@ -172,7 +187,7 @@ export function useChat() {
     } catch(err) {
       setError(err instanceof Error ? err.message : "Something when wrong when deleting chat.")
     }
-  },[])
+  },[router])
 
   return { messages, isLoading, error, historyVersion, sendMessage, startNewConversation, loadPreviousChat, deleteChat }
 }

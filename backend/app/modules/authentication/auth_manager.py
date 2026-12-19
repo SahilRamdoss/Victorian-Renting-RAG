@@ -13,39 +13,42 @@ class InvalidCredentialsError(Exception):
 
 
 class AuthManager:
-    def login(self, username: str, password: str, db: Session) -> bool:
+    def login(self, username: str, password: str, db: Session) -> User | None:
         user = db.query(User).filter(User.username == username).first()
 
         stored_hash = user.password_hash if user else DUMMY_HASH
         password_ok = verify_password(stored_hash, password)
 
         if user is None or not password_ok:
-            return False
+            return None
 
         if needs_rehash(user.password_hash):
             try:
                 user.password_hash = hash_password(password)
                 db.commit()
+                db.refresh(user)
             except Exception:
                 db.rollback()
                 logger.warning("Password rehash failed", exc_info=True)
 
-        return True
+        return user
 
 
-    def signup(self, username: str, password: str, db: Session) -> bool:
+    def signup(self, username: str, password: str, db: Session) -> User | None:
         try:
-            user = db.query(User).filter(User.username == username).first()
+            existing = db.query(User).filter(User.username == username).first()
 
-            if user is not None:
-                return False
+            if existing is not None:
+                return None
 
             password_hash = hash_password(password=password)
 
-            db.add(User(username=username, password_hash=password_hash))
+            user = User(username=username, password_hash=password_hash)
+            db.add(user)
             db.commit()
+            db.refresh(user)
 
-            return True
+            return user
         except Exception as e:
             db.rollback()
             raise e

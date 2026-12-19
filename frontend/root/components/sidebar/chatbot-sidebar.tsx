@@ -1,6 +1,6 @@
 "use client"
 
-import { Bot, Search, SquarePen, Trash2, X } from "lucide-react"
+import { Bot, LogOut, Search, SquarePen, Trash2, X } from "lucide-react"
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import {
@@ -20,13 +20,14 @@ import {
 
 import { useChatContext } from "@/hooks/chat-context"
 import PastConversations from "@/hooks/get-history"
+import { UseAuth } from "@/hooks/use-auth"
+import { useCurrentUser } from "@/hooks/use-current-user"
 import * as React from "react"
 import { Skeleton } from "../ui/skeleton"
 
 type AppSidebarProps = {
   chatbotName: string
   user: {
-    name: string
     avatar: string
   }
 }
@@ -46,7 +47,11 @@ export function AppSidebar({ chatbotName, user }: AppSidebarProps) {
 
   const { startNewConversation, loadPreviousChat, deleteChat, historyVersion } = useChatContext()
   const { pastConversations, error, loading, getPastConversations } = PastConversations()
+  const { logout } = UseAuth()
+  const { username } = useCurrentUser()
+  const displayName = username ?? ""
 
+  const [isLoggingOut, setIsLoggingOut] = React.useState(false)
   const [isSearching, setIsSearching] = React.useState(false)
   const [searchQuery, setSearchQuery] = React.useState("")
   const [deletingIds, setDeletingIds] = React.useState<string[]>([])
@@ -66,6 +71,14 @@ export function AppSidebar({ chatbotName, user }: AppSidebarProps) {
 
   const handleNewChat = () => {
     startNewConversation()
+  }
+
+  const handleLogout = async () => {
+    if (isLoggingOut) return
+    setIsLoggingOut(true)
+    // Clear the in-memory chat first so the next person to log in on this browser never sees it
+    startNewConversation()
+    await logout()
   }
 
   const handleSearch = () => {
@@ -182,15 +195,32 @@ export function AppSidebar({ chatbotName, user }: AppSidebarProps) {
       <SidebarFooter>
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton size="lg">
-              <Avatar className="size-8 rounded-lg">
-                <AvatarImage src={user.avatar} alt={user.name} />
-                <AvatarFallback className="rounded-lg">
-                  {getInitials(user.name)}
-                </AvatarFallback>
-              </Avatar>
-              <span className="truncate font-medium">{user.name}</span>
-            </SidebarMenuButton>
+            <div className="flex items-center gap-1">
+              {/* Round log out button, to the left of the user's profile */}
+              <button
+                type="button"
+                onClick={handleLogout}
+                disabled={isLoggingOut}
+                aria-label="Log out"
+                title="Log out"
+                className="flex size-9 shrink-0 items-center justify-center rounded-full text-sidebar-foreground transition-colors hover:cursor-pointer hover:bg-sidebar-accent hover:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50"
+              >
+                <LogOut className="size-4" />
+              </button>
+              <SidebarMenuButton size="lg" className="flex-1">
+                <Avatar className="size-8 rounded-lg">
+                  <AvatarImage src={user.avatar} alt={displayName} />
+                  <AvatarFallback className="rounded-lg">
+                    {getInitials(displayName)}
+                  </AvatarFallback>
+                </Avatar>
+                {username ? (
+                  <span className="truncate font-medium">{username}</span>
+                ) : (
+                  <Skeleton className="h-4 w-24" />
+                )}
+              </SidebarMenuButton>
+            </div>
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarFooter>

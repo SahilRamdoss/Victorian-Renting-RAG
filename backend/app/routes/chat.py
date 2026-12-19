@@ -8,6 +8,7 @@ from app.core.config import get_settings
 from app.core.limiter import limiter
 from app.core.dependencies import chatbot, conversation_history_manager
 from app.core.monitoring import get_logger
+from app.core.sessions import get_current_user
 from app.models import Role
 from app.schema import ChatbotResponse, ErrorResponse, UserQuery
 
@@ -22,9 +23,10 @@ def query_chatbot(
     response: Response,
     user_query: UserQuery,
     db: Annotated[Session, Depends(get_db)],
+    user: Annotated[dict, Depends(get_current_user)],
 ):
     conversation_id = str(user_query.conversation_id or uuid4())
-    user_id = 1
+    user_id = user["user_id"]  # from the Redis session, never from the client
     query = user_query.query
     try:
         conversation_history_manager.save_to_history(

@@ -1,6 +1,8 @@
 "use client"
 
 import * as React from "react"
+import { useRouter } from "next/navigation"
+import { sessionExpired } from "@/lib/auth-redirect"
 
 export type ConversationPointer = {
     conversationId: string
@@ -11,6 +13,7 @@ export default function PastConversations() {
     const [pastConversations, setPastConversations] = React.useState<ConversationPointer[]>([])
     const [error, setError] = React.useState<String | null>(null)
     const [loading, setLoading] = React.useState<Boolean>(false)
+    const router = useRouter()
 
     const getPastConversations = React.useCallback( async () => {
         setError(null)
@@ -18,10 +21,13 @@ export default function PastConversations() {
 
         try {
             const response = await fetch("/api/history", {
-                "method": "POST",
-                "headers": { "Content-Type" : "application/json"},
-                "body": JSON.stringify({"user_id": 1})
+                "method": "POST"
             })
+
+            if (response.status === 401) {
+                await sessionExpired(router)
+                return
+            }
 
             if (!response.ok){
                 console.warn(`Request failed: ${response.status}`)
@@ -31,7 +37,7 @@ export default function PastConversations() {
             const data: { conversation_ids: Array<string>, titles: Array<string> } = await response.json()
 
             if (!data.conversation_ids) {
-                return 
+                return
             }
 
             if (data.conversation_ids.length != data.titles.length) {
@@ -52,7 +58,7 @@ export default function PastConversations() {
         } finally {
             setLoading(false)
         }
-    }, [])
+    }, [router])
 
 
     return { pastConversations, error, loading, getPastConversations }

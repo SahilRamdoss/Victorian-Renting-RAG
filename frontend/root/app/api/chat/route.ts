@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-
-const API_URL = process.env.API_URL ?? "http://localhost:8000";
+import { backendFetch } from "@/lib/backend";
 
 export async function POST(req: NextRequest) {
     let body;
@@ -19,18 +18,17 @@ export async function POST(req: NextRequest) {
     }
 
     try {
-        const res = await fetch(`${API_URL}/chat`, {
+        const res = await backendFetch(req, "/chat", {
             method: "POST",
             headers: { "Content-Type" : "application/json" },
             body: JSON.stringify({ query, conversation_id }),
-            signal: AbortSignal.timeout(60000),
         })
 
         const data = await res.json().catch(() => null);
 
         if (!res.ok) {
             return NextResponse.json(
-                { error: data?.detail ?? "Backend error" },
+                { error: typeof data?.detail === "string" ? data.detail : "Backend error" },
                 { status: res.status },
             )
         }

@@ -5,7 +5,7 @@ import { ChatProvider } from "@/hooks/chat-context"
 export default function ChatLayout({ children }: { children: React.ReactNode }) {
   return (
     <ChatProvider>
-      <SidebarProvider 
+      <SidebarProvider
         style={
         {
           "--sidebar-width": "20rem",
@@ -14,7 +14,7 @@ export default function ChatLayout({ children }: { children: React.ReactNode }) 
       }>
         <AppSidebar
           chatbotName="My Chatbot"
-          user={{ name: "Test User", avatar: "/avatar.png" }}
+          user={{ avatar: "/avatar.png" }}
         />
         <main className="flex-1">
           <SidebarTrigger />
