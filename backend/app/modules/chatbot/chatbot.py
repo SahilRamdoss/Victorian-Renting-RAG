@@ -2,14 +2,14 @@ from langchain_openai import ChatOpenAI
 from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 from langchain_core.output_parsers import StrOutputParser
 from sqlalchemy.orm import Session, selectinload
-from app.models import Chunk
-from app.schema import ChatbotResponse
+from app.models import Chunk, Role
+from app.schema import ChatbotResponse, PastMessage
 from sqlalchemy import select
 from app.modules.chatbot.tokenbudget import TokenBudget
 from typing import TypedDict, Annotated, Optional
 from langchain_core.messages import AIMessage, HumanMessage, BaseMessage, RemoveMessage, trim_messages
 from langchain_core.messages.utils import count_tokens_approximately
-from langgraph.graph.message import add_messages
+from langgraph.graph.message import add_messages, REMOVE_ALL_MESSAGES
 from langgraph.checkpoint.memory import InMemorySaver
 from app.core.config import get_settings
 from langgraph.graph import StateGraph
@@ -812,6 +812,29 @@ class ChatBotAgent:
             warnings= result["extra_data"]["warnings"] if "warnings" in result["extra_data"] else None,
             conversation_id=thread_id
         )
+
+    def load_past_conversation(self, conversation_id: str, past_messages: list[PastMessage]):
+        past_conversation = list()
+        for past_message in past_messages:
+            if past_message.role == Role.HUMAN:
+                past_conversation.append(HumanMessage(content=past_message.content))
+            elif past_message.role == Role.AI:
+                past_conversation.append(AIMessage(content=past_message.content))
+
+        if not past_conversation:
+            return
+
+        self.__graph.update_state(
+            config={"configurable": {
+                "thread_id": conversation_id
+            }},
+            values={"messages": [RemoveMessage(id=REMOVE_ALL_MESSAGES), *past_conversation]},
+            as_node="validate_output"
+        )
+
+    def delete_conversation_memory(self, conversation_id: str) -> None:
+        """Remove all checkpoints held for this conversation."""
+        self.__checkpointer.delete_thread(conversation_id)
 
     def get_cache_stats(self):
         return self.__cache.stats

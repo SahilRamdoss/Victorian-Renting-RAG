@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 from app.core.db import get_db
 from app.core.config import get_settings
 from app.core.limiter import limiter
-from app.core.dependencies import conversation_history_manager
+from app.core.dependencies import conversation_history_manager, chatbot
 from app.core.monitoring import get_logger
 from app.core.sessions import get_current_user
 from app.schema import (
@@ -44,6 +44,7 @@ async def delete_conversation(
         conversation_history_manager.delete_conversation(
             db=db, conversation_id=body.conversation_id, user_id=user["user_id"]
         )
+        chatbot.delete_conversation_memory(conversation_id=str(body.conversation_id))
     except ValueError:
         raise HTTPException(status_code=404, detail="Conversation not found")
     except Exception as e:
@@ -60,9 +61,13 @@ def get_past_conversation(
     db: Annotated[Session, Depends(get_db)],
 ):
     try:
-        return conversation_history_manager.get_past_conversation(
+        past_conversation: list[PastMessage] = conversation_history_manager.get_past_conversation(
             conversation_id=body.conversation_id, db=db, user_id=user["user_id"]
         )
+
+        chatbot.load_past_conversation(conversation_id=body.conversation_id, past_messages=past_conversation)
+
+        return past_conversation
     except Exception as e:
         logger.exception(e)
         return ErrorResponse(
