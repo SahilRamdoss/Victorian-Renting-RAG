@@ -438,7 +438,7 @@ class ChatBotAgent:
 
         def use_primary_model(state: AgentState) -> dict:
             try:
-                query = state["query"]
+                query = state["standalone_query"]
                 context = "\n\n".join(state["context_docs"])
                 history = self.__history_window(state)
 
@@ -468,7 +468,7 @@ class ChatBotAgent:
 
         def use_fallback_model(state: AgentState) -> dict:
             try:
-                query = state["query"]
+                query = state["standalone_query"]
                 context = "\n\n".join(state["context_docs"])
                 history = self.__history_window(state)
 
