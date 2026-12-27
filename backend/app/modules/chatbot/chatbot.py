@@ -338,7 +338,7 @@ class ChatBotAgent:
 
         def get_context(state: AgentState, config: RunnableConfig) -> dict:
             try:
-                query = str(state["standalone_query"])
+                query = str(state["retrieval_query"])
                 search_vector = self.__embedder.embed_query(query)
                 context_docs: list[str] = list()
                 sources:list[str] = list()
@@ -438,7 +438,7 @@ class ChatBotAgent:
 
         def use_primary_model(state: AgentState) -> dict:
             try:
-                query = state["standalone_query"]
+                query = state["retrieval_query"]
                 context = "\n\n".join(state["context_docs"])
                 history = self.__history_window(state)
 
@@ -468,7 +468,7 @@ class ChatBotAgent:
 
         def use_fallback_model(state: AgentState) -> dict:
             try:
-                query = state["standalone_query"]
+                query = state["retrieval_query"]
                 context = "\n\n".join(state["context_docs"])
                 history = self.__history_window(state)
 
@@ -532,6 +532,7 @@ class ChatBotAgent:
                 ],
                 "model_used": "error_handler",
                 "extra_data": {
+                    **state["extra_data"],
                     "sources": [""]
                 }
             }
@@ -545,6 +546,7 @@ class ChatBotAgent:
                     ],
                     "model_used": "",
                     "extra_data": {
+                        **state["extra_data"],
                         "sources": [""]
                     }
                 }

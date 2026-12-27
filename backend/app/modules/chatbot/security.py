@@ -111,6 +111,11 @@ class PIIDetector:
                 (?:\(\d{1,4}\)[\s.-]?)?
                 \d{2,4}(?:[\s.-]?\d{2,4}){1,4} 
               |
+                04\d{2}[\s.-]?\d{3}[\s.-]?\d{3}                    # AU mobile
+              |
+                (?:\+61[\s.-]?(?:\(0\)[\s.-]?)?[2378]|\(0[2378]\)|0[2378])
+                [\s.-]?\d{4}[\s.-]?\d{4}                             # AU landline
+              |
                 (?:\(\d{3}\)\s?|\d{3}[-.\s]?)
                 \d{3}[-.\s]?\d{4}
             )
@@ -161,7 +166,11 @@ class OutputValidator:
         "google_api_key": r"\bAIza[0-9A-Za-z_-]{35}\b",
         "stripe_key": r"\b[sr]k_(?:live|test)_[0-9A-Za-z]{16,}\b",
         "jwt": r"\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\b",
-        "private_key_block": r"-----BEGIN (?:[A-Z]+ )*PRIVATE KEY-----",
+        # Header, body and footer. With no footer (truncated reply), redact to the end.
+        "private_key_block": (
+            r"-----BEGIN (?:[A-Z]+ )*PRIVATE KEY-----"
+            r"(?:[\s\S]*?-----END (?:[A-Z]+ )*PRIVATE KEY-----|[\s\S]*)"
+        ),
         "bearer_token": r"\b(?i:bearer)\s+[A-Za-z0-9\-._~+/]{20,}=*",
         "db_connection_string": (
             r"\b(?:postgres(?:ql)?|mysql|mongodb(?:\+srv)?|redis|amqp)"
@@ -220,5 +229,3 @@ class OutputValidator:
             warnings.append(f"PII masked: {list(pii_found.keys())}")
 
         return  output, warnings
-
-    

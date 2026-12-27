@@ -18,3 +18,4 @@ alembic
 argon2-cffi
 redis[hiredis]
 numpy
+# Use for running tests: pytest

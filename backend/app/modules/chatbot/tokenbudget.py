@@ -13,10 +13,10 @@ class TokenBudget:
         }
 
     def get_token_count(self, text: str) -> int:
-        return len(self.__encoding.encode(text))
+        return len(self.__encoding.encode_ordinary(text))
 
-    def check_budget(self, text:str) -> Tuple[bool, int]:
-        token_count = len(self.__encoding.encode(text))
+    def check_budget(self, text: str) -> Tuple[bool, int]:
+        token_count = self.get_token_count(text)
 
         return (token_count <= self.__max_tokens_per_request, token_count)
 
