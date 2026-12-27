@@ -32,7 +32,7 @@ class Settings(BaseSettings):
 
     # Redis configurations
     redis_url: str
-    session_ttl_seconds: int = 60 * 60 * 24 * 7
+    session_ttl_seconds: int = 60 * 60
     cookie_secure: bool = False
 
     model_config = {
