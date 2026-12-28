@@ -23,3 +23,6 @@
 **/.pnpm-debug.log*
 **/.vercel
 **/*.tsbuildinfo
+
+root/__tests__
+root/vitest.config.mts
