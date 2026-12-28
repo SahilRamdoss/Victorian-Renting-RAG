@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { backendFetch } from "@/lib/backend";
+import { errorMessage } from "@/lib/errorMessage";
 
 export async function POST(req: NextRequest) {
     let body;
@@ -10,8 +11,8 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({error: "Invalid JSON"}, {status: 400});
     }
 
-    const query = body.query;
-    const conversation_id = typeof body.conversation_id === "string" && body.conversation_id ? body.conversation_id : null;
+    const query = body?.query;
+    const conversation_id = typeof body?.conversation_id === "string" && body?.conversation_id ? body?.conversation_id : null;
 
     if (typeof query !=="string" || !query.trim()) {
         return NextResponse.json({error: "Query is required!"}, {status: 400})
@@ -28,7 +29,7 @@ export async function POST(req: NextRequest) {
 
         if (!res.ok) {
             return NextResponse.json(
-                { error: typeof data?.detail === "string" ? data.detail : "Backend error" },
+                { error: errorMessage(res.status, data, "Backend error") },
                 { status: res.status },
             )
         }

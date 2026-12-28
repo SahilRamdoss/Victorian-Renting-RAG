@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { backendFetch } from "@/lib/backend";
+import { errorMessage } from "@/lib/errorMessage";
 
 // The user is identified by the session cookie, so no user_id is sent.
 export async function POST(req: NextRequest) {
@@ -12,7 +13,7 @@ export async function POST(req: NextRequest) {
 
         if (!resp.ok) {
             return NextResponse.json(
-                { error: typeof data?.detail === "string" ? data.detail : "Backend error" },
+                { error: errorMessage(resp.status, data, "Backend error") },
                 { status: resp.status },
             )
         }
@@ -20,7 +21,8 @@ export async function POST(req: NextRequest) {
         return NextResponse.json(data)
 
     } catch(err) {
-        return NextResponse.json({error: err instanceof Error ? err.message: "backend fetch failed"}, {status: 502})
+        console.error("conversation_history failed:", err)
+        return NextResponse.json({ error: "Could not reach the chatbot backend" }, { status: 502 })
     }
 
 }

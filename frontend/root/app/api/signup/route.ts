@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { backendFetch, forwardSetCookie } from "@/lib/backend";
+import { errorMessage } from "@/lib/errorMessage";
 
 export async function POST(req: NextRequest) {
 
@@ -11,8 +12,8 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({error: "Invalid JSON"}, {status: 400})
     }
 
-    const username = body.username;
-    const password = body.password;
+    const username = body?.username;
+    const password = body?.password;
 
     if (typeof username !== "string" || !username.trim()){
         return NextResponse.json({error: "Username is required!"}, {status: 400})
@@ -37,7 +38,7 @@ export async function POST(req: NextRequest) {
 
         if (!resp.ok) {
             return NextResponse.json(
-                { error: typeof data?.detail === "string" ? data.detail : "Request failed" },
+                { error: errorMessage(resp.status, data, "Request failed") },
                 { status: resp.status },
             )
         }
