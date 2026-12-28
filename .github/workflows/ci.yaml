@@ -1,0 +1,56 @@
+# The name shown in the repository's Actions tab
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+  # Allows you to run this workflow manually from the actions tab
+  workflow_dispatch:
+
+jobs:
+  frontend_tests:
+    runs-on: ubuntu-latest
+    # Settings shared by the steps in this job
+    defaults:
+      # Applies to "run" steps only, not "uses" steps
+      run:
+        # Set the working directory for "run" steps to "frontend/root"
+        working-directory: frontend/root
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v6
+      - name: Install Node.js 
+        uses: actions/setup-node@v6
+        # Options for that action
+        with:
+          # Same node version as in DockerFile
+          node-version: 22
+          # Save npm's download cache between runs to speed up installs
+          cache: npm
+          # The cache is renewed when this lock file changes
+          cache-dependency-path: frontend/root/package-lock.json
+      - name: Install exactly what the lock file lists
+        run: npm ci
+      - name: Run the test once, without watching for changes
+        run: npx vitest run
+  
+  backend_tests:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - name: Download the repository
+        uses: actions/checkout@v6
+      - name: Install Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install the app's dependencies and pytest
+        run: pip install -r requirements.txt pytest
+      - name: Run the backend_tests
+        run: python -m pytest tests 
+
