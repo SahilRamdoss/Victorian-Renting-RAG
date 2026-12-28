@@ -36,7 +36,9 @@ export function ChatInput({ onSend, disabled = false }: ChatInputProps) {
           placeholder="Ask anything"
           className="max-h-48 p-4"
           onKeyDown={(event) => {
-            if (event.key === "Enter" && !event.shiftKey) {
+            // keyCode 229: Safari reports the Enter that confirms a word this way.
+            const composing = event.nativeEvent.isComposing || event.keyCode === 229
+            if (event.key === "Enter" && !event.shiftKey && !composing) {
               event.preventDefault()
               formRef.current?.requestSubmit()
             }

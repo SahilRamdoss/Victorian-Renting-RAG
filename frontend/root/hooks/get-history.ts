@@ -31,6 +31,7 @@ export default function PastConversations() {
 
             if (!response.ok){
                 console.warn(`Request failed: ${response.status}`)
+                setError(`Request failed: ${response.status}`)
                 return
             }
 
