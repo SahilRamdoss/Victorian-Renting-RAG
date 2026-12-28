@@ -15,6 +15,7 @@ from redis.commands.search.index_definition import IndexDefinition, IndexType
 from redis.commands.search.query import Query
 from redis.exceptions import ResponseError
 from redis.commands.search.result import Result
+from app.core.config import get_settings
 
 """
 In-memory cache with ttl (time-to-live)
@@ -28,8 +29,8 @@ In tru production environment, we should replace this with Redis for:
 class CachingLayer:
 
     def __init__(self):
-        self.__exact_match_cache = ExactMatchingCache()
-        self.__semantic_cache = SemanticCache()
+        self.__exact_match_cache = ExactMatchingCache(ttl_seconds=get_settings().cache_ttl_seconds)
+        self.__semantic_cache = SemanticCache(ttl_seconds=get_settings().cache_ttl_seconds)
 
     def set(self, query: str, response: str, sources: list[str]):
         self.__exact_match_cache.set(query=query, response=response, sources=sources)

@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Request, Response, Depends, HTTPException
+from fastapi import APIRouter, Request, Response, Depends, HTTPException, status
 from app.schema import AuthRequest
 from app.core.db import get_db
 from typing import Annotated
@@ -50,7 +50,22 @@ def login(request: Request, response: Response, body: AuthRequest, db: Annotated
 @limiter.limit(get_settings().rate_limit)
 def signup(request: Request, response: Response, body: AuthRequest, db: Annotated[Session, Depends(get_db)]):
     try:
-        user = auth_manager.signup(username=body.username, password=body.password, db=db)
+        username = body.username
+        password = body.password
+
+        if not username or not password:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Username and password are required"
+            )
+
+        if len(username) > 64:
+            raise HTTPException(
+                status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+                detail="Username must not exceed 64 characters"
+            )
+
+        user = auth_manager.signup(username=username, password=password, db=db)
 
         if user is None:
             raise HTTPException(status_code=409, detail="Account with Username already exists")

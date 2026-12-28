@@ -49,7 +49,8 @@ def embedder(monkeypatch):
     mock.embed_query.return_value = [0.1, 0.2, 0.3]
     monkeypatch.setattr(cache, "OpenAIEmbeddings", lambda **_: mock)
     monkeypatch.setattr(cache, "get_settings",
-                        lambda: SimpleNamespace(embedding_model="m", embedding_dim=3))
+                        lambda: SimpleNamespace(embedding_model="m", embedding_dim=3,
+                                                cache_ttl_seconds=300))
     return mock
 
 

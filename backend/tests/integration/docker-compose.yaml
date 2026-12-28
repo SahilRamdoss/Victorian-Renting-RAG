@@ -1,0 +1,26 @@
+# Throwaway services for the integration tests. Separate project name, ports and
+# containers from your main docker-compose.yaml, and no volumes.
+name: rag-integration-tests
+
+services:
+  test-db:
+    image: pgvector/pgvector:pg19-trixie
+    environment:
+      POSTGRES_USER: test
+      POSTGRES_PASSWORD: test
+      POSTGRES_DB: rag_integration_test
+    ports: ["127.0.0.1:55432:5432"]
+    tmpfs: ["/var/lib/postgresql"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U test -d rag_integration_test"]
+      interval: 2s
+      retries: 30
+
+  test-redis:
+    image: redis:8  
+    command: ["redis-server", "--save", ""]
+    ports: ["127.0.0.1:56379:6379"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      retries: 30
